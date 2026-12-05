@@ -7,6 +7,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
+<meta name="rating" content="adult">
 <meta name="theme-color" content="#2a0f45">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -132,11 +133,13 @@ body.climax .meters,body.climax .hudTop span{display:none}
 .msg.pop{animation:pop .45s cubic-bezier(.3,1.8,.5,1)}
 .hint{font-size:15px;font-weight:600;opacity:.9;margin-top:4px}
 .best{font-size:14px;margin-top:6px;opacity:.9}
+.legalrow{font-size:13px;opacity:.75;margin-top:6px}.legalrow button{background:none;border:0;color:#fff;font:600 13px Fredoka,sans-serif;text-decoration:underline;padding:6px 4px;cursor:pointer}
 .warn{font-size:15px;font-weight:700;color:var(--yel);margin-top:6px;line-height:1.3}
 </style>
   <footer class="foot">
     <p class="msg" id="msg">¡Agárralo fuerte y dale!</p>
-    <p class="warn">No nos hacemos responsables de pantallas rotas ni de miradas raras en el metro.</p>
+    <p class="warn" id="warnTxt">App de humor para mayores de 18. No nos hacemos responsables de pantallas rotas ni de miradas raras en el metro.</p>
+    <p class="legalrow"><button id="legalBtn">Aviso legal</button> · v1.0</p>
   </footer>
 </div>
 
@@ -177,9 +180,9 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:6}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:380px}
 .btn.ghost{min-height:50px;font-size:17px;background:transparent;border:2px solid var(--line);box-shadow:none}
 .btn.ghost:active{transform:translateY(2px)}
-#arch{justify-content:flex-start;overflow-y:auto;gap:16px;padding:calc(env(safe-area-inset-top) + 40px) 18px 0;background:radial-gradient(120% 60% at 50% 0%,#5a2290,#1a0a2c 70%)}
+#arch{justify-content:flex-start;overflow:hidden;gap:14px;padding:calc(env(safe-area-inset-top) + 40px) 18px 0;background:radial-gradient(120% 60% at 50% 0%,#5a2290,#1a0a2c 70%)}
 #arch h2{font:clamp(42px,12vw,54px)/1 'Caveat Brush',cursive;color:var(--yel);transform:rotate(-3deg);text-shadow:0 4px 0 var(--pink),0 0 24px rgba(255,214,10,.35)}
-.hero{position:relative;width:100%;max-width:440px;display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:22px;border:3px solid var(--yel);background:linear-gradient(135deg,rgba(255,214,10,.22),rgba(255,46,147,.18));box-shadow:0 0 28px rgba(255,214,10,.3);text-align:left;overflow:hidden}
+.hero{position:relative;z-index:3;transition:padding .2s;width:100%;max-width:440px;display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:22px;border:3px solid var(--yel);background:linear-gradient(135deg,rgba(255,214,10,.22),rgba(255,46,147,.18)),#2c0f4a;box-shadow:0 0 28px rgba(255,214,10,.3),0 10px 24px rgba(10,0,20,.6);text-align:left;overflow:hidden}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.18) 50%,transparent 65%);animation:shine 3.2s ease-in-out infinite}
 @keyframes shine{0%,60%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
 .cup{flex:none;width:72px;height:72px;filter:drop-shadow(0 4px 0 rgba(0,0,0,.35));animation:bobc 1.6s ease-in-out infinite}
@@ -187,6 +190,12 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:6}
 .hl{display:block;font:24px/1 'Caveat Brush',cursive;color:#fff}
 .hero b{display:block;font-size:clamp(48px,14vw,62px);line-height:1;font-weight:700;color:var(--yel);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-shadow:0 4px 0 var(--pink)}
 .hv{display:flex;align-items:baseline;gap:8px}.hv em{font-style:normal;font-size:20px;font-weight:700;color:#fff}
+.hero.mini{padding:8px 16px}
+.hero.mini .cup{width:44px;height:44px}
+.hero.mini .hl{font-size:18px}
+.hero.mini b{font-size:36px;-webkit-text-stroke:1.5px var(--ink);text-shadow:0 3px 0 var(--pink)}
+.hero.mini .hv em{font-size:16px}
+.hero.mini .hd{display:none}
 .hd{display:block;font-size:13px;font-weight:600;opacity:.9;margin-top:4px}
 .sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;max-width:440px}
 .sum div{position:relative;overflow:hidden;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 6px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
@@ -213,7 +222,9 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:6}
 .bar i{display:block;height:8px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
 .bar i b{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--pink),var(--yel))}
 .empty{opacity:.9;padding:24px 0;font:26px/1.2 'Caveat Brush',cursive;text-align:center;color:var(--yel)}
-#arch .row2{position:sticky;bottom:0;max-width:440px;padding:16px 0 calc(env(safe-area-inset-bottom) + 18px);background:linear-gradient(transparent,#1a0a2c 35%);margin-top:auto}
+#arch .row2{max-width:440px;padding:6px 0 calc(env(safe-area-inset-bottom) + 18px)}
+.ascroll{flex:1 1 auto!important;min-height:0;width:100%;max-width:440px;overflow-y:auto;display:flex;flex-direction:column;align-items:center;gap:16px;padding:6px 2px 16px;-webkit-mask-image:linear-gradient(transparent,#000 14px,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(transparent,#000 14px,#000 calc(100% - 18px),transparent)}
+.ascroll>*{flex-shrink:0}
 .danger{color:#ffb3d1;border-color:#ff2e93!important}
 </style>
 <div class="over" id="arch" role="dialog" aria-label="Archivo de meneos">
@@ -222,6 +233,7 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:6}
     <svg class="cup" viewBox="0 0 24 24"><path d="M7 3h10v3h3a3 3 0 0 1-3 5 5 5 0 0 1-4 3v3h3v3H8v-3h3v-3a5 5 0 0 1-4-3 3 3 0 0 1-3-5h3z" fill="#ffd60a" stroke="#12051f" stroke-width="1.2" stroke-linejoin="round"/><path d="M7 6H5.5a1.5 1.5 0 0 0 1.6 3M17 6h1.5a1.5 1.5 0 0 1-1.6 3" fill="none" stroke="#12051f" stroke-width="1"/></svg>
     <div class="hx"><span class="hl">El récord</span><div class="hv"><b id="aBest">0</b><em>vigores</em></div><span class="hd" id="aBestInfo"></span></div>
   </div>
+  <div class="ascroll" id="ascroll">
   <div class="sum">
     <div class="k1"><b id="aGames">0</b><span>meneos</span><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"><path d="M2 12c3-7 6 7 10 0s7 7 10 0"/></svg></div>
     <div class="k3"><b id="aFast">–</b><span>éxtasis<br>más rápido</span><svg viewBox="0 0 24 24" fill="none" stroke="#ff2e93" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="14" r="7.5"/><path d="M12 14V10M10 3h4"/></svg></div>
@@ -229,13 +241,63 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:6}
   </div>
   <p class="lt">¡Los meneos!</p>
   <div class="list" id="aList"></div>
+  </div>
   <div class="row2"><button class="btn ghost danger" id="aClear">Borrar archivo</button><button class="btn ghost" id="aClose">Cerrar</button></div>
+</div>
+
+<style>
+.age{display:flex;flex-direction:column;align-items:center;gap:16px;width:100%;max-width:380px}
+.b18{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#ff5aa8,#c2005e);border:5px solid var(--yel);box-shadow:0 0 30px rgba(255,46,147,.6),0 6px 0 #6b0034;font:700 50px/1 Fredoka,sans-serif;color:#fff;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;transform:rotate(-8deg)}
+.age h3{font:clamp(34px,10vw,44px)/1 'Caveat Brush',cursive;color:var(--yel);text-shadow:0 3px 0 var(--pink)}
+.age p{font-size:16px;font-weight:600;line-height:1.4}
+.age .btn.ghost{min-height:52px}
+#ageNo{display:none}
+</style>
+<style>
+#legal{justify-content:flex-start;overflow:hidden;gap:12px;padding:calc(env(safe-area-inset-top) + 40px) 18px 0;background:radial-gradient(120% 60% at 50% 0%,#5a2290,#1a0a2c 70%)}
+#legal h2{font:clamp(40px,11vw,50px)/1 'Caveat Brush',cursive;color:var(--yel);transform:rotate(-3deg);text-shadow:0 4px 0 var(--pink)}
+.lscroll{flex:1;min-height:0;width:100%;max-width:440px;overflow-y:auto;text-align:left;padding:4px 2px 16px}
+.lscroll h4{font-size:17px;color:var(--yel);margin:16px 0 4px}
+.lscroll p{font-size:15px;line-height:1.5;opacity:.95}
+.lver{font-size:13px;opacity:.7;margin-top:18px;text-align:center}
+#legal .btn{max-width:440px;margin-bottom:calc(env(safe-area-inset-bottom) + 18px);flex:none}
+</style>
+<div class="over" id="legal" role="dialog" aria-label="Aviso legal">
+  <h2>Aviso legal</h2>
+  <div class="lscroll">
+    <h4>Qué es el Meneómetro</h4>
+    <p>Una aplicación de entretenimiento y humor de doble sentido, pensada exclusivamente para mayores de 18 años. No tiene ningún fin sexual, médico ni deportivo: es una broma.</p>
+    <h4>Uso responsable</h4>
+    <p>Sujeta bien el móvil y úsalo en un lugar seguro, lejos de personas, mascotas y objetos frágiles. No nos hacemos responsables de móviles caídos o rotos, lesiones, desperfectos, ni de miradas raras en el metro.</p>
+    <h4>Mediciones</h4>
+    <p>Los vigores, la técnica, la constancia y demás datos se calculan con los sensores del móvil y son orientativos y de broma. No tienen ningún valor científico.</p>
+    <h4>Tus datos</h4>
+    <p>El Meneómetro no pide registro ni recoge datos personales. Los sensores de movimiento solo se usan en tu dispositivo, mientras juegas. El archivo de meneos, el récord y tus ajustes se guardan solo en el navegador de este móvil y no se envían a ningún servidor; puedes borrarlos desde el archivo o eliminando la webapp. Las tipografías se cargan desde Google Fonts, lo que supone una conexión con los servidores de Google.</p>
+    <h4>Propiedad</h4>
+    <p>El nombre, el diseño, las ilustraciones y el código del Meneómetro pertenecen a sus autores. No se permite copiarlos ni distribuirlos sin permiso.</p>
+    <p class="lver">Meneómetro v1.0 · © 2026</p>
+  </div>
+  <button class="btn" id="legalClose">Cerrar</button>
 </div>
 
 <div class="over" id="perm">
   <img class="logo" src="logo.png" alt="" width="900" height="300">
-  <p id="permTxt">Toca una vez para activar el sonido. Después, solo menear.</p>
-  <button class="btn" id="permBtn">ACTIVAR EL MENEÓMETRO</button>
+  <div class="age" id="ageAsk">
+    <div class="b18">+18</div>
+    <h3>Solo para adultos</h3>
+    <p>Esta app es humor de doble sentido para mayores de 18 años. ¿Eres mayor de edad?</p>
+    <button class="btn" id="ageYes">SÍ, SOY MAYOR DE 18</button>
+    <button class="btn ghost" id="ageNoBtn">No</button>
+  </div>
+  <div class="age" id="ageNo">
+    <div class="b18">+18</div>
+    <h3>¡Vuelve cuando seas mayor!</h3>
+    <p>El Meneómetro es solo para mayores de 18 años. Mientras tanto, a guardar la muñeca 😉</p>
+  </div>
+  <div class="age" id="ageOk" style="display:none">
+    <p id="permTxt">Toca una vez para activar el sonido. Después, solo menear.</p>
+    <button class="btn" id="permBtn">ACTIVAR EL MENEÓMETRO</button>
+  </div>
 </div>
 <canvas id="cv"></canvas>
 
@@ -319,7 +381,7 @@ function onMotion(e){
   }
 }
 function fullStroke(peakV,len){
-  if(state==='done'||menuOpen||cool)return;
+  if(state==='done'||menuOpen||cool||$('perm').classList.contains('on'))return;
   const now=performance.now();
   if(state==='idle'){if(peakV<.15)return;start()}
   if(state!=='play')return;
@@ -446,9 +508,14 @@ function renderArchive(){
   });
 }
 let clearArmed=false;
-function openArchive(){menuOpen=true;clearArmed=false;$('aClear').textContent='Borrar archivo';renderArchive();$('arch').classList.add('on');$('arch').scrollTop=0}
+function openArchive(){menuOpen=true;clearArmed=false;$('aClear').textContent='Borrar archivo';renderArchive();$('arch').classList.add('on');$('ascroll').scrollTop=0;document.querySelector('.hero').classList.remove('mini')}
+let heroT=0;
+$('ascroll').addEventListener('scroll',()=>{const a=$('ascroll'),hr=document.querySelector('.hero');
+  if(a.scrollTop>24)hr.classList.add('mini');else if(a.scrollTop<4)hr.classList.remove('mini')},{passive:true});
 function closeArchive(){menuOpen=false;$('arch').classList.remove('on')}
 $('archBtn').addEventListener('click',openArchive);
+$('legalBtn').addEventListener('click',()=>{menuOpen=true;$('legal').classList.add('on');$('legal').querySelector('.lscroll').scrollTop=0});
+$('legalClose').addEventListener('click',()=>{menuOpen=false;$('legal').classList.remove('on')});
 $('toArch').addEventListener('click',()=>{$('over').classList.remove('on');openArchive()});
 $('closeRes').addEventListener('click',()=>{$('over').classList.remove('on')});
 $('aClose').addEventListener('click',closeArchive);
@@ -540,6 +607,12 @@ const embMsg='Aquí dentro el sensor está bloqueado. Ábrelo en Safari o Chrome
 const needPerm=typeof DeviceMotionEvent!=='undefined'&&typeof DeviceMotionEvent.requestPermission==='function';
 if(needPerm)$('permTxt').textContent='Toca una vez para activar el sonido y el sensor de movimiento. Después, solo menear.';
 $('perm').classList.add('on');
+// aviso +18 (se recuerda una vez aceptado)
+let adult=false;try{adult=localStorage.getItem('meneo_18')==='1'}catch(e){}
+const showOk=()=>{$('ageAsk').style.display='none';$('ageNo').style.display='none';$('ageOk').style.display='flex'};
+if(adult)showOk();
+$('ageNoBtn').addEventListener('click',()=>{$('ageAsk').style.display='none';$('ageNo').style.display='flex'});
+$('ageYes').addEventListener('click',()=>{try{localStorage.setItem('meneo_18','1')}catch(e){};adult=true;showOk();$('permBtn').click()});
 $('permBtn').addEventListener('click',async()=>{
   audioOn();
   if(!needPerm){$('perm').classList.remove('on');return}
