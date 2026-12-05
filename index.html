@@ -161,7 +161,7 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:6}
   <div class="boom" style="font-size:clamp(40px,12vw,60px)">¡Resultado!</div>
   <div><div class="score" id="fScore">0</div><div class="lbl">vigores</div></div>
   <div class="grid">
-    <div><b id="fTime">0</b><span>segundos</span></div>
+    <div><b id="fTime">0</b><span>seg. hasta el éxtasis</span></div>
     <div><b id="fTotal">0</b><span>sacudidas</span></div>
     <div><b id="fPeak">0</b><span>ritmo máx. (sacudidas/s)</span></div>
     <div><b id="fForce">0%</b><span>fuerza media</span></div>
@@ -186,13 +186,14 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:6}
 @keyframes bobc{50%{transform:translateY(-4px) rotate(-4deg)}}
 .hl{display:block;font:24px/1 'Caveat Brush',cursive;color:#fff}
 .hero b{display:block;font-size:clamp(48px,14vw,62px);line-height:1;font-weight:700;color:var(--yel);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-shadow:0 4px 0 var(--pink)}
+.hv{display:flex;align-items:baseline;gap:8px}.hv em{font-style:normal;font-size:20px;font-weight:700;color:#fff}
 .hd{display:block;font-size:13px;font-weight:600;opacity:.9;margin-top:4px}
-.sum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;max-width:440px}
-.sum div{position:relative;overflow:hidden;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 12px 10px;text-align:left}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;max-width:440px}
+.sum div{position:relative;overflow:hidden;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 6px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
 #arch>*{flex-shrink:0}
-.sum svg{position:absolute;right:-8px;top:-8px;width:44px;height:44px;opacity:.18}
+.sum svg{order:-1;width:26px;height:26px;opacity:1}
 .sum b{display:block;font-size:clamp(22px,6.5vw,30px);line-height:1.05;white-space:nowrap}
-.sum span{display:block;font-size:12px;font-weight:600;opacity:.9;line-height:1.2}
+.sum span{display:block;font-size:14px;font-weight:600;line-height:1.2;color:#fff}
 .sum .k1 b{color:#fff}.sum .k2{border-color:var(--yel)}.sum .k2 b{color:var(--yel)}.sum .k3 b{color:#ff6fb5}.sum .k4 b{color:#c4b5fd}
 .lt{width:100%;max-width:440px;font:26px/1 'Caveat Brush',cursive;color:#fff;text-align:left;margin-top:4px}
 .list{width:100%;max-width:440px;display:flex;flex-direction:column;gap:10px;text-align:left}
@@ -203,6 +204,7 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:6}
 .md.n{color:#fff}
 .it .d{font-size:16px;font-weight:700}
 .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.chips i.ex{background:rgba(255,46,147,.4)}
 .chips i{font-style:normal;font-size:13px;font-weight:600;background:rgba(139,92,246,.28);border-radius:99px;padding:2px 9px;white-space:nowrap}
 .it .s{text-align:right;font-size:30px;font-weight:700;line-height:1;color:var(--yel);white-space:nowrap}
 .it .s small{display:block;font-size:12px;font-weight:600;color:#fff;opacity:.75}
@@ -218,11 +220,12 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:6}
   <h2>Archivo de meneos</h2>
   <div class="hero">
     <svg class="cup" viewBox="0 0 24 24"><path d="M7 3h10v3h3a3 3 0 0 1-3 5 5 5 0 0 1-4 3v3h3v3H8v-3h3v-3a5 5 0 0 1-4-3 3 3 0 0 1-3-5h3z" fill="#ffd60a" stroke="#12051f" stroke-width="1.2" stroke-linejoin="round"/><path d="M7 6H5.5a1.5 1.5 0 0 0 1.6 3M17 6h1.5a1.5 1.5 0 0 1-1.6 3" fill="none" stroke="#12051f" stroke-width="1"/></svg>
-    <div class="hx"><span class="hl">El récord</span><b id="aBest">0</b><span class="hd" id="aBestInfo"></span></div>
+    <div class="hx"><span class="hl">El récord</span><div class="hv"><b id="aBest">0</b><em>vigores</em></div><span class="hd" id="aBestInfo"></span></div>
   </div>
   <div class="sum">
-    <div class="k1"><b id="aGames">0</b><span>meneos</span><svg viewBox="0 0 24 24" fill="#fff"><path d="M3 5h18v4H3zM5 10h14v9H5z"/></svg></div>
-    <div class="k4"><b id="aPeak">0</b><span>mejor ritmo (sacudidas/s)</span><svg viewBox="0 0 24 24" fill="#c4b5fd"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
+    <div class="k1"><b id="aGames">0</b><span>meneos</span><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"><path d="M2 12c3-7 6 7 10 0s7 7 10 0"/></svg></div>
+    <div class="k3"><b id="aFast">–</b><span>éxtasis<br>más rápido</span><svg viewBox="0 0 24 24" fill="none" stroke="#ff2e93" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="14" r="7.5"/><path d="M12 14V10M10 3h4"/></svg></div>
+    <div class="k4"><b id="aPeak">0</b><span>mejor ritmo<br>(sacud./s)</span><svg viewBox="0 0 24 24" fill="#c4b5fd"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
   </div>
   <p class="lt">¡Los meneos!</p>
   <div class="list" id="aList"></div>
@@ -377,7 +380,7 @@ function finish(now){
   if(record){best=score;try{localStorage.setItem('meneo_best',best)}catch(e){}}
   archive.push({d:Date.now(),s:score,t:+secs.toFixed(1),n:strokes,p:peak,f:Math.round(mF*100),q:Math.round(mT*100),c:Math.round(mC*100)});saveArchive();
   $('fForce').textContent=Math.round(mF*100)+'%';$('fTech').textContent=Math.round(mT*100)+'%';$('fCons').textContent=Math.round(mC*100)+'%';
-  $('fScore').textContent=score.toLocaleString('es-ES');$('fTime').textContent=fmt(secs);
+  $('fScore').textContent=score.toLocaleString('es-ES');$('fTime').textContent=fmt(secs)+' s';
   $('fTotal').textContent=strokes;$('fPeak').textContent=fmt(peak);
   let r=RANKS[0][1];for(const[k,txt]of RANKS)if(score>=k)r=txt;
   $('fRank').textContent=r+(record?' · ¡nuevo récord!':'');
@@ -415,7 +418,8 @@ function renderArchive(){
   $('aGames').textContent=archive.length;
   $('aBest').textContent=top.toLocaleString('es-ES');
   const bg=archive.find(g=>g.s===top);
-  $('aBestInfo').textContent=bg?`${fdate(bg.d)} · ${fmt(Number(bg.t))} s · ${bg.n} sacudidas`:'Aún sin récord. ¡A por él!';
+  $('aBestInfo').textContent=bg?`${fdate(bg.d)} · éxtasis en ${fmt(Number(bg.t))} s`:'Aún sin récord. ¡A por él!';
+  $('aFast').textContent=archive.length?fmt(Math.min(...archive.map(g=>Number(g.t)||99)))+' s':'–';
   $('aPeak').textContent=fmt(archive.reduce((m,g)=>Math.max(m,Number(g.p)||0),0));
   const L=$('aList');L.textContent='';
   if(!archive.length){const p=document.createElement('p');p.className='empty';p.textContent='Aún no hay meneos archivados. ¡Ponte a ello!';L.append(p);return}
@@ -427,7 +431,7 @@ function renderArchive(){
     const it=el('div','it'+(r===1?' top':''));
     const md=el('div','md '+(r<=3?'m'+r:'n'),r);
     const mid=el('div');mid.append(el('div','d',fdate(g.d)));
-    const ch=el('div','chips');ch.append(el('i',null,fmt(Number(g.t))+' s'),el('i',null,g.n+' sacudidas'),el('i',null,fmt(Number(g.p))+'/s'));mid.append(ch);
+    const ch=el('div','chips');ch.append(el('i','ex','éxtasis '+fmt(Number(g.t))+' s'),el('i',null,g.n+' sacudidas'));mid.append(ch);
     const s=el('div','s',Number(g.s).toLocaleString('es-ES'));s.append(el('small',null,'vigores'));
     it.append(md,mid,s);
     if(g.q!=null){
