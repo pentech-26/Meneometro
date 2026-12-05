@@ -58,7 +58,7 @@ body:not(.playing) .thermo{animation:bob .62s ease-in-out infinite}
 @keyframes wig{0%,100%{opacity:.25;translate:0 -10px}50%{opacity:1;translate:0 10px}}
 body.playing .wig{display:none}
 .thermo img{position:absolute;inset:0;width:100%;height:100%}
-.liquid{position:absolute;inset:0;background:linear-gradient(to top,#0f9a35 0%,#2fbf45 22%,#8fd71f 40%,#ffd000 58%,#ff7a00 76%,#f01f1f 90%,#d6004a 100%);-webkit-mask:url(mascara.png) center/100% 100% no-repeat;mask:url(mascara.png) center/100% 100% no-repeat;mix-blend-mode:hard-light;clip-path:inset(95.3% 0 0 0);transition:clip-path .12s linear}
+.liquid{position:absolute;inset:0;background:linear-gradient(to top,#0f9a35 0%,#2fbf45 22%,#8fd71f 40%,#ffd000 58%,#ff7a00 76%,#f01f1f 90%,#d6004a 100%);-webkit-mask:url(mascara.png) center/100% 100% no-repeat;mask:url(mascara.png) center/100% 100% no-repeat;mix-blend-mode:hard-light;clip-path:inset(100% 0 0 0);transition:clip-path .12s linear}
 .thermo.shake{animation:wob .11s infinite}
 .thermo.hot img{filter:drop-shadow(0 0 14px rgba(255,46,147,.7))}
 @keyframes wob{25%{transform:translateX(-3px) rotate(-1.5deg)}75%{transform:translateX(3px) rotate(1.5deg)}}
@@ -72,9 +72,9 @@ body.playing .wig{display:none}
 .hud{display:none;text-align:center}
 .thermo{transition:height .45s cubic-bezier(.3,1.3,.5,1)}
 body.playing .head,body.playing .cards,body.playing .foot,body.playing .mute{opacity:0;pointer-events:none}
-body.playing .main{position:fixed;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:6px;padding:max(env(safe-area-inset-top),14px) 16px max(env(safe-area-inset-bottom),14px);background:radial-gradient(110% 70% at 50% 45%,#5a2290,#14061f)}
+body.playing .main{position:fixed;top:0;left:0;right:0;bottom:calc(-1 * env(safe-area-inset-bottom));z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:6px;padding:calc(env(safe-area-inset-top) + 44px) 16px calc(env(safe-area-inset-bottom) * 2 + 14px);background:radial-gradient(110% 70% at 50% 45%,#5a2290,#1a0a2c)}
 body.playing .cards{display:none}
-body.playing .thermo{height:min(66vh,640px)}
+body.playing .thermo{height:min(58vh,600px)}
 body.playing .hud{display:block}
 .hudTop b{display:block;font-weight:700;font-size:clamp(56px,18vw,84px);line-height:1;color:var(--yel);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:0 5px 0 var(--pink)}
 .hudTop span{font-size:16px;font-weight:600;opacity:.9}
@@ -85,9 +85,9 @@ body.playing .meters{display:grid}
 .mt i b{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--pink),var(--yel));transition:width .15s}
 .hudMsg{font:clamp(30px,9vw,42px)/1.05 'Caveat Brush',cursive;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.5);transform:rotate(-2deg);min-height:44px}
 body.climax .hudTop b{animation:pop .5s cubic-bezier(.3,1.8,.5,1)}
-body.climax .thermo{height:min(72vh,700px);animation:throb .55s ease-in-out infinite}
+body.climax .thermo{height:min(63vh,640px);animation:throb .55s ease-in-out infinite}
 body.climax .thermo img{filter:drop-shadow(0 0 30px rgba(255,214,10,.95)) drop-shadow(0 0 60px rgba(255,46,147,.6))}
-body.climax .meters{display:none}
+body.climax .meters,body.climax .hudTop span{display:none}
 @keyframes throb{0%,100%{transform:scale(1) rotate(-1.5deg)}50%{transform:scale(1.07) rotate(1.5deg)}}
 #over.on{animation:fadeIn .5s ease-out}
 @keyframes fadeIn{from{opacity:0;transform:scale(.96)}}
@@ -141,7 +141,7 @@ body.climax .meters{display:none}
 </div>
 
 <style>
-.over{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(18,5,31,.86);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:24px;text-align:center;z-index:5}
+.over{position:fixed;top:0;left:0;right:0;bottom:calc(-1 * env(safe-area-inset-bottom));display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(18,5,31,.86);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:24px;text-align:center;z-index:5}
 .over.on{display:flex}
 .boom{font-weight:700;font-size:clamp(52px,17vw,88px);line-height:1;color:var(--yel);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:0 6px 0 var(--pink);animation:pop .5s cubic-bezier(.3,1.8,.5,1)}
 @keyframes pop{from{transform:scale(.2) rotate(-12deg)}}
@@ -228,7 +228,7 @@ let menuOpen=false,cool=false;
 const fmt=n=>n.toFixed(1).replace('.',',');
 
 function setLevel(p){
-  liquid.style.clipPath=`inset(${BOTTOM-(BOTTOM-TOP)*p/100}% 0 0 0)`;
+  liquid.style.clipPath=p<=0?'inset(100% 0 0 0)':`inset(${BOTTOM-(BOTTOM-TOP)*p/100}% 0 0 0)`;
   $('sPow').textContent=$('hPow').textContent=Math.round(p)+'%';
 }
 // ===== MOTOR DE FÍSICAS =====
