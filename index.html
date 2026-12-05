@@ -3,113 +3,150 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>El Meneómetro</title>
+<title>Meneómetro</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
-<meta name="theme-color" content="#c8102e">
+<meta name="theme-color" content="#2a0f45">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Meneómetro">
-<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Caveat+Brush&display=swap" rel="stylesheet">
 <style>
-/* VOICE: gamberro de feria, cartel de máquina recreativa
-   IDEA: medidor de fuerza de feria ("pon a prueba tu potencia")
-   PICTURE: termómetro gigante que se llena y explota en espuma
-   COLOUR/TYPE: rojo feria, amarillo bombilla, crema; Bungee + Rubik
-   LAYOUT: una sola pantalla, medidor centrado, botón grande abajo */
-:root{--bg:#c8102e;--deep:#7a0019;--yel:#ffd23f;--cream:#fff6e5;--ink:#1a0006}
-*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+/* VOICE: gamberro de bar, noche de colegas
+   IDEA: termómetro-medidor de feria con doble sentido (arte de Davito)
+   PICTURE: el termómetro se llena de verde a rojo según la potencia
+   COLOUR/TYPE: morado noche, amarillo, rosa chicle; Fredoka + Caveat Brush
+   LAYOUT: logo arriba, termómetro a la izquierda, tarjetas a la derecha, frase abajo */
+:root{--bg1:#4a1a78;--bg2:#1a0a2c;--card:rgba(40,16,70,.72);--line:#8b5cf6;--yel:#ffd60a;--pink:#ff2e93;--cream:#fff;--ink:#12051f}
+*{box-sizing:border-box;margin:0;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
-body{background:radial-gradient(circle at 50% 30%,var(--bg),var(--deep));color:var(--cream);font:16px/1.4 Rubik,system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom)}
-.app{height:100%;max-width:480px;margin:auto;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:18px 0}
-h1{font-family:Bungee,sans-serif;font-size:clamp(30px,9vw,44px);line-height:1;color:var(--yel);text-shadow:3px 3px 0 var(--ink);text-align:center}
-.sub{font-size:14px;opacity:.85;text-align:center;margin-top:6px}
-.bulbs{display:flex;gap:10px;margin:10px 0 0}.bulbs i{width:10px;height:10px;border-radius:50%;background:var(--yel);box-shadow:0 0 8px var(--yel);animation:blink 1s infinite alternate}
-.bulbs i:nth-child(even){animation-delay:.5s}
-@keyframes blink{to{opacity:.25;box-shadow:none}}
-.stage{flex:1;display:flex;align-items:center;justify-content:center;gap:22px;width:100%;margin:12px 0}
-.tube{position:relative;width:74px;height:min(52vh,420px);border:6px solid var(--cream);border-radius:40px 40px 50px 50px;background:var(--ink);overflow:hidden;box-shadow:inset 0 0 0 4px rgba(0,0,0,.4),6px 6px 0 var(--ink)}
-.fill{position:absolute;left:0;right:0;bottom:0;height:0%;background:linear-gradient(to top,var(--yel),#ff8a00 60%,#fff);transition:height .12s linear}
-.tube.shake{animation:wob .12s infinite}
-@keyframes wob{25%{transform:translateX(-3px) rotate(-1deg)}75%{transform:translateX(3px) rotate(1deg)}}
-.ticks{height:min(52vh,420px);display:flex;flex-direction:column;justify-content:space-between;font-family:Bungee,sans-serif;font-size:13px;color:var(--yel)}
-.stats{display:flex;flex-direction:column;gap:14px;min-width:96px}
-.stat b{display:block;font-family:Bungee,sans-serif;font-size:28px;color:var(--cream);line-height:1}
-.stat span{font-size:12px;opacity:.8}
-.msg{font-weight:800;font-size:19px;text-align:center;min-height:52px;color:var(--yel);text-shadow:2px 2px 0 var(--ink)}
-.btn{width:100%;min-height:64px;border:0;border-radius:18px;background:var(--yel);color:var(--ink);font-family:Bungee,sans-serif;font-size:22px;box-shadow:0 6px 0 #b38600,0 10px 20px rgba(0,0,0,.35);cursor:pointer}
-.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #b38600}
-.btn:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
-.warn{font-size:12px;opacity:.75;text-align:center;margin-top:10px}
-.best{font-size:13px;margin-top:6px;opacity:.9}
-.over{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(26,0,6,.82);padding:24px;text-align:center;z-index:5}
-.over.on{display:flex}
-.boom{font-family:Bungee,sans-serif;font-size:clamp(46px,16vw,80px);color:var(--yel);text-shadow:4px 4px 0 var(--bg);animation:pop .5s cubic-bezier(.3,1.8,.5,1)}
-@keyframes pop{from{transform:scale(.2) rotate(-12deg)}}
-.score{font-family:Bungee,sans-serif;font-size:56px;line-height:1}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;max-width:360px}
-.grid div{background:rgba(255,255,255,.08);border-radius:12px;padding:10px 4px}.grid b{display:block;font-size:20px}.grid span{font-size:11px;opacity:.8}
-.rank{font-weight:800;font-size:18px;color:var(--yel)}
-canvas{position:fixed;inset:0;pointer-events:none;z-index:6}
+body{background:radial-gradient(120% 80% at 50% 25%,var(--bg1),var(--bg2));color:var(--cream);font:16px/1.3 Fredoka,system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation;padding:max(env(safe-area-inset-top),10px) 14px max(env(safe-area-inset-bottom),10px)}
+body::before{content:"";position:fixed;inset:-20%;background:radial-gradient(30% 25% at 15% 70%,rgba(160,90,255,.25),transparent),radial-gradient(35% 30% at 85% 35%,rgba(255,46,147,.14),transparent);filter:blur(30px);pointer-events:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<style>
+.app{position:relative;height:100%;max-width:520px;margin:auto;display:flex;flex-direction:column;align-items:center}
+.head{width:100%;display:flex;flex-direction:column;align-items:center;padding-top:4px}
+.logo{width:min(88%,420px);height:auto;filter:drop-shadow(0 4px 0 rgba(0,0,0,.35))}
+.brush{margin-top:-4px;transform:rotate(-3deg);background:var(--pink);color:var(--ink);font:24px/1 'Caveat Brush',cursive;padding:4px 20px 6px;clip-path:polygon(2% 12%,98% 0,100% 80%,96% 100%,4% 92%,0 40%)}
+</style>
 <div class="app">
-  <div style="display:flex;flex-direction:column;align-items:center">
-    <h1>EL MENEÓMETRO</h1>
-    <p class="sub">Pon a prueba tu potencia de muñeca</p>
-    <div class="bulbs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  </div>
+  <header class="head">
+    <img class="logo" src="logo.png" alt="Meneómetro" width="900" height="300">
+    <div class="brush">Mide la potencia de tus meneos</div>
+  </header>
 
-  <div class="stage">
-    <div class="ticks"><span>¡FIU!</span><span>75</span><span>50</span><span>25</span><span>0</span></div>
-    <div class="tube" id="tube"><div class="fill" id="fill"></div></div>
-    <div class="stats">
-      <div class="stat"><b id="sRitmo">0</b><span>meneos/seg</span></div>
-      <div class="stat"><b id="sTotal">0</b><span>meneos</span></div>
-      <div class="stat"><b id="sTime">0.0</b><span>segundos</span></div>
+<style>
+.main{flex:1;width:100%;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:12px;align-items:center;padding:10px 0}
+.thermo{position:relative;height:min(54vh,460px);max-width:100%;aspect-ratio:520/1234;justify-self:center;isolation:isolate}
+.thermo img{position:absolute;inset:0;width:100%;height:100%}
+.liquid{position:absolute;inset:0;background:linear-gradient(to top,#0f9a35 0%,#2fbf45 22%,#8fd71f 40%,#ffd000 58%,#ff7a00 76%,#f01f1f 90%,#d6004a 100%);-webkit-mask:url(mascara.png) center/100% 100% no-repeat;mask:url(mascara.png) center/100% 100% no-repeat;mix-blend-mode:hard-light;clip-path:inset(95.3% 0 0 0);transition:clip-path .12s linear}
+.thermo.shake{animation:wob .11s infinite}
+.thermo.hot img{filter:drop-shadow(0 0 14px rgba(255,46,147,.7))}
+@keyframes wob{25%{transform:translateX(-3px) rotate(-1.5deg)}75%{transform:translateX(3px) rotate(1.5deg)}}
+.cards{display:flex;flex-direction:column;gap:10px}
+.card{display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:9px 12px;box-shadow:0 0 14px rgba(139,92,246,.35)}
+.card svg{flex:none;width:34px;height:34px}
+.card span{display:block;font-size:13px;font-weight:600;opacity:.95}
+.card b{display:block;font-size:clamp(24px,7vw,32px);line-height:1.05;font-weight:700;white-space:nowrap}
+.card.big b{color:var(--yel);text-shadow:0 2px 0 rgba(0,0,0,.4)}
+</style>
+  <main class="main">
+    <div class="thermo" id="thermo">
+      <img src="termometro.png" alt="Termómetro del Meneómetro" width="520" height="1234">
+      <div class="liquid" id="liquid"></div>
     </div>
-  </div>
+    <div class="cards">
+      <div class="card big">
+        <svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="#ffd60a" stroke="#12051f" stroke-width="1.4" stroke-linejoin="round"/></svg>
+        <div><span>Potencia de muñeca</span><b id="sPow">0%</b></div>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 24 24"><path d="M3 12c3-6 6 6 9 0s6 6 9 0" fill="none" stroke="#ff2e93" stroke-width="2.6" stroke-linecap="round"/></svg>
+        <div><span>Meneos totales</span><b id="sTotal">0</b></div>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 24 24"><path d="M3 17a9 9 0 0 1 18 0" fill="none" stroke="#ffd60a" stroke-width="2.4" stroke-linecap="round"/><path d="M12 17l4-6" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17" r="2" fill="#fff"/></svg>
+        <div><span>Meneos / segundo</span><b id="sRate">0</b></div>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="14" r="7.5" fill="none" stroke="#ffd60a" stroke-width="2.4"/><path d="M12 14V10M10 3h4M12 3v3.5" stroke="#ffd60a" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <div><span>Tiempo</span><b id="sTime">0,0 s</b></div>
+      </div>
+    </div>
+  </main>
 
-  <div style="width:100%;display:flex;flex-direction:column;align-items:center">
-    <p class="msg" id="msg">Agarra el móvil fuerte y… ¡empieza a menear!</p>
+<style>
+.foot{width:100%;text-align:center;padding-bottom:4px}
+.msg{font:clamp(28px,8.5vw,38px)/1.05 'Caveat Brush',cursive;color:var(--yel);text-shadow:0 3px 0 rgba(0,0,0,.45);min-height:44px;transform:rotate(-2deg)}
+.best{font-size:14px;margin-top:6px;opacity:.9}
+.warn{font-size:12px;opacity:.65;margin-top:4px}
+</style>
+  <footer class="foot">
+    <p class="msg" id="msg">¡Agárralo fuerte y empieza a menear!</p>
     <p class="best" id="best"></p>
-    <p class="warn">Agárralo bien. No nos hacemos responsables de pantallas rotas ni de miradas raras en el metro.</p>
-  </div>
+    <p class="warn">No nos hacemos responsables de pantallas rotas ni de miradas raras en el metro.</p>
+  </footer>
 </div>
 
+<style>
+.over{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(18,5,31,.86);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:24px;text-align:center;z-index:5}
+.over.on{display:flex}
+.boom{font-weight:700;font-size:clamp(52px,17vw,88px);line-height:1;color:var(--yel);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:0 6px 0 var(--pink);animation:pop .5s cubic-bezier(.3,1.8,.5,1)}
+@keyframes pop{from{transform:scale(.2) rotate(-12deg)}}
+.score{font-weight:700;font-size:64px;line-height:1;color:#fff}
+.lbl{font-size:14px;opacity:.85}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%;max-width:380px}
+.grid div{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 4px}
+.grid b{display:block;font-size:22px;white-space:nowrap}.grid span{font-size:12px;opacity:.85}
+.rank{font:30px/1.1 'Caveat Brush',cursive;color:var(--pink)}
+.again{font:26px/1.1 'Caveat Brush',cursive;color:var(--yel);min-height:30px}
+.btn{width:100%;max-width:380px;min-height:62px;border:0;border-radius:999px;background:var(--pink);color:#fff;font:700 22px Fredoka,sans-serif;box-shadow:0 6px 0 #a3125c,0 0 24px rgba(255,46,147,.5);cursor:pointer}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #a3125c}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:6}
+</style>
 <div class="over" id="over">
   <div class="boom">¡FIUUUM!</div>
-  <div><div class="score" id="fScore">0</div><span>puntos de potencia</span></div>
+  <div><div class="score" id="fScore">0</div><div class="lbl">puntos de potencia</div></div>
   <div class="grid">
     <div><b id="fTime">0</b><span>segundos</span></div>
     <div><b id="fTotal">0</b><span>meneos</span></div>
-    <div><b id="fPeak">0</b><span>ritmo máx.</span></div>
+    <div><b id="fPeak">0</b><span>ritmo máx. (meneos/s)</span></div>
   </div>
   <p class="rank" id="fRank"></p>
-  <p class="msg" id="againMsg"></p>
+  <p class="again" id="again"></p>
 </div>
+
 <div class="over" id="perm">
-  <div class="boom" style="font-size:44px">¿LISTO?</div>
-  <p>Tu iPhone pide permiso para usar el sensor de movimiento. Solo hay que tocar una vez.</p>
-  <button class="btn" id="permBtn" style="max-width:360px">ACTIVAR EL MENEÓMETRO</button>
+  <img class="logo" src="logo.png" alt="" width="900" height="300">
+  <p id="permTxt">Tu iPhone pide permiso para usar el sensor de movimiento. Solo hay que tocar una vez.</p>
+  <button class="btn" id="permBtn">ACTIVAR EL MENEÓMETRO</button>
 </div>
 <canvas id="cv"></canvas>
 
 <script>
 {
 const $=id=>document.getElementById(id);
-const fill=$('fill'),tube=$('tube'),msg=$('msg');
-const PHRASES=[[0,'Calentando motores…'],[15,'Eso es, cogiendo ritmo'],[35,'¡Uy, que esto se anima!'],[55,'¡Que no se te escape el móvil!'],[75,'¡Ya casi, ya casi!'],[90,'¡¡AGUANTA!!']];
-const RANKS=[[0,'Nivel: Mano de seda 🪶'],[400,'Nivel: Aficionado con ganas'],[700,'Nivel: Muñeca de acero'],[1000,'Nivel: Leyenda del Maresme 🏆']];
+const liquid=$('liquid'),thermo=$('thermo'),msg=$('msg');
+// zona rellenable del termómetro (en % de la altura de la imagen)
+const TOP=13.0,BOTTOM=95.3;
+const PHRASES=[[0,'¡Sigue meneando!'],[15,'Eso es, cogiendo ritmo'],[35,'¡Uy, que esto se anima!'],[55,'¡Que no se te escape el móvil!'],[75,'¡Ya casi, ya casi!'],[90,'¡¡AGUANTA!!']];
+const RANKS=[[0,'Mano de seda'],[400,'Aficionado con ganas'],[700,'Muñeca de acero'],[1000,'Leyenda del meneo']];
 let state='idle',power=0,strokes=0,t0=0,last=0,peak=0,motionSeen=false;
-let lastSign=0,lastStroke=0,strokeTimes=[],raf=0;
+let lastSign=0,lastStroke=0,strokeTimes=[];
 let best=0;try{best=+localStorage.getItem('meneo_best')||0}catch(e){}
 const showBest=()=>{$('best').textContent=best?`Tu récord: ${best} puntos`:''};showBest();
+const fmt=n=>n.toFixed(1).replace('.',',');
 
+function setLevel(p){
+  liquid.style.clipPath=`inset(${BOTTOM-(BOTTOM-TOP)*p/100}% 0 0 0)`;
+  $('sPow').textContent=Math.round(p)+'%';
+}
 function stroke(intensity){
   const now=performance.now();
   if(now-lastStroke<70)return; // filtro de rebotes
@@ -117,12 +154,12 @@ function stroke(intensity){
   power=Math.min(100,power+Math.min(4,0.8+intensity*0.12));
 }
 function onMotion(e){
-  const a=e.acceleration&&e.acceleration.y!=null?e.acceleration:e.accelerationIncludingGravity;
+  const lin=e.acceleration&&e.acceleration.y!=null;
+  const a=lin?e.acceleration:e.accelerationIncludingGravity;
   if(!a)return;motionSeen=true;
   if(state==='done')return;
-  // eje dominante del meneo: y (arriba-abajo con el móvil en la mano)
   const v=(a.y||0),mag=Math.hypot(a.x||0,a.y||0,a.z||0);
-  const th=e.acceleration&&e.acceleration.y!=null?6:15;
+  const th=lin?6:15;
   const s=v>th?1:v<-th?-1:0;
   if(s&&s!==lastSign){
     if(lastSign!==0){
@@ -134,75 +171,80 @@ function onMotion(e){
 }
 window.addEventListener('devicemotion',onMotion);
 
+function start(){
+  power=0;strokes=0;peak=0;strokeTimes=[];
+  state='play';t0=last=lastStroke=performance.now();
+  requestAnimationFrame(loop);
+}
 function loop(now){
   if(state!=='play')return;
   const dt=(now-last)/1000;last=now;
   strokeTimes=strokeTimes.filter(t=>now-t<1000);
   const rate=strokeTimes.length;peak=Math.max(peak,rate);
-  if(now-lastStroke>400)power=Math.max(0,power-dt*6); // si paras, se baja
-  fill.style.height=power+'%';
-  tube.classList.toggle('shake',rate>3);
-  $('sRitmo').textContent=rate;$('sTotal').textContent=strokes;
-  $('sTime').textContent=((now-t0)/1000).toFixed(1);
+  if(now-lastStroke>400)power=Math.max(0,power-dt*6); // si paras, baja
+  setLevel(power);
+  thermo.classList.toggle('shake',rate>3);
+  thermo.classList.toggle('hot',power>75);
+  $('sTotal').textContent=strokes;$('sRate').textContent=rate;
+  $('sTime').textContent=fmt((now-t0)/1000)+' s';
   let p=PHRASES[0][1];for(const[k,txt]of PHRASES)if(power>=k)p=txt;
   msg.textContent=p;
   if(power<=0&&now-lastStroke>3000){reset();return}
   if(power>=100)return finish(now);
-  raf=requestAnimationFrame(loop);
-}
-
-function start(){
-  power=0;strokes=0;peak=0;strokeTimes=[];
-  state='play';t0=last=lastStroke=performance.now();
-  raf=requestAnimationFrame(loop);
+  requestAnimationFrame(loop);
 }
 function finish(now){
-  state='done';tube.classList.remove('shake');
+  state='done';thermo.classList.remove('shake');setLevel(100);
   const secs=(now-t0)/1000;
   const score=Math.round(Math.max(50,1200-secs*40)+peak*15);
   if(score>best){best=score;try{localStorage.setItem('meneo_best',best)}catch(e){}}
-  $('fScore').textContent=score;$('fTime').textContent=secs.toFixed(1);
-  $('fTotal').textContent=strokes;$('fPeak').textContent=peak+'/s';
+  $('fScore').textContent=score.toLocaleString('es-ES');$('fTime').textContent=fmt(secs);
+  $('fTotal').textContent=strokes;$('fPeak').textContent=peak;
   let r=RANKS[0][1];for(const[k,txt]of RANKS)if(score>=k)r=txt;
-  $('fRank').textContent=r+(score===best?' · ¡NUEVO RÉCORD!':'');
+  $('fRank').textContent=r+(score===best?' · ¡nuevo récord!':'');
   $('over').classList.add('on');
   try{navigator.vibrate&&navigator.vibrate([200,80,400])}catch(e){}
-  foam();
-  let n=3;$('againMsg').textContent=`Recupera el aliento… ${n}`;
-  const iv=setInterval(()=>{n--;if(n>0){$('againMsg').textContent=`Recupera el aliento… ${n}`}else{clearInterval(iv);$('againMsg').textContent='Menea otra vez para repetir';$('over').classList.remove('on');state='idle';power=0;fill.style.height='0%';msg.textContent='¡Menea para la revancha!';showBest()}},1000);
+  burst();
+  let n=3;$('again').textContent=`Recupera el aliento… ${n}`;
+  const iv=setInterval(()=>{n--;
+    if(n>0){$('again').textContent=`Recupera el aliento… ${n}`;return}
+    clearInterval(iv);$('again').textContent='';$('over').classList.remove('on');reset();msg.textContent='¡Menea para la revancha!';
+  },1000);
 }
 function reset(){
-  state='idle';power=0;fill.style.height='0%';tube.classList.remove('shake');
-  msg.textContent='Agarra el móvil fuerte y… ¡empieza a menear!';showBest();
+  state='idle';power=0;setLevel(0);thermo.classList.remove('shake','hot');
+  msg.textContent='¡Agárralo fuerte y empieza a menear!';showBest();
 }
 
-// explosión de espuma
-function foam(){
+// confeti desde la punta del termómetro
+function burst(){
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   const cv=$('cv'),c=cv.getContext('2d'),W=cv.width=innerWidth,H=cv.height=innerHeight;
-  const ps=Array.from({length:180},()=>({x:W/2,y:H*.75,vx:(Math.random()-.5)*9,vy:-Math.random()*18-6,r:Math.random()*7+3,c:Math.random()<.7?'#fff6e5':'#ffd23f'}));
+  const r=thermo.getBoundingClientRect(),ox=r.left+r.width/2,oy=r.top+r.height*.06;
+  const cols=['#ffffff','#ffd60a','#ff2e93','#c4b5fd'];
+  const ps=Array.from({length:200},()=>({x:ox,y:oy,vx:(Math.random()-.5)*12,vy:-Math.random()*16-4,r:Math.random()*6+3,c:cols[Math.random()*4|0]}));
   let f=0;
   (function anim(){
     c.clearRect(0,0,W,H);
-    for(const p of ps){p.vy+=.45;p.x+=p.vx;p.y+=p.vy;c.globalAlpha=Math.max(0,1-f/110);c.fillStyle=p.c;c.beginPath();c.arc(p.x,p.y,p.r,0,7);c.fill()}
-    if(++f<110)requestAnimationFrame(anim);else c.clearRect(0,0,W,H);
+    for(const p of ps){p.vy+=.42;p.x+=p.vx;p.y+=p.vy;c.globalAlpha=Math.max(0,1-f/120);c.fillStyle=p.c;c.beginPath();c.arc(p.x,p.y,p.r,0,7);c.fill()}
+    if(++f<120)requestAnimationFrame(anim);else c.clearRect(0,0,W,H);
   })();
 }
 
-// dentro de un visor embebido (como el de Claude) el sensor está bloqueado
+// visor embebido (como el de Claude): el sensor está bloqueado
 let embedded=false;try{embedded=window.self!==window.top}catch(e){embedded=true}
-const embMsg='Aquí dentro el sensor está bloqueado. Abre la página directamente en Safari o Chrome (por HTTPS) y menea.';
+const embMsg='Aquí dentro el sensor está bloqueado. Ábrelo en Safari o Chrome.';
 // iPhone: permiso una sola vez
 if(typeof DeviceMotionEvent!=='undefined'&&typeof DeviceMotionEvent.requestPermission==='function'){
   $('perm').classList.add('on');
   $('permBtn').addEventListener('click',async()=>{
     try{const r=await DeviceMotionEvent.requestPermission();
-      if(r==='granted'){$('perm').classList.remove('on')}
-      else $('perm').querySelector('p').textContent='Sin permiso no hay meneo. Recarga la página y acepta.';
-    }catch(e){$('perm').querySelector('p').textContent=embedded?embMsg:'No se pudo activar el sensor. ¿Estás abriendo la página por HTTPS?'}
+      if(r==='granted')$('perm').classList.remove('on');
+      else $('permTxt').textContent='Sin permiso no hay meneo. Recarga la página y acepta.';
+    }catch(e){$('permTxt').textContent=embedded?embMsg:'No se pudo activar el sensor. ¿Estás abriendo la página por HTTPS?'}
   });
 }
-setTimeout(()=>{if(!motionSeen)msg.textContent=embedded?embMsg:'No detecto sensor de movimiento. Ábrelo desde el móvil y por HTTPS.'},2500);
+setTimeout(()=>{if(!motionSeen)msg.textContent=embedded?embMsg:'No detecto el sensor. Ábrelo desde el móvil y por HTTPS.'},2500);
 }
 </script>
 </body>
