@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>El Meneómetro</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#c8102e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Meneómetro">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: gamberro de feria, cartel de máquina recreativa
+   IDEA: medidor de fuerza de feria ("pon a prueba tu potencia")
+   PICTURE: termómetro gigante que se llena y explota en espuma
+   COLOUR/TYPE: rojo feria, amarillo bombilla, crema; Bungee + Rubik
+   LAYOUT: una sola pantalla, medidor centrado, botón grande abajo */
+:root{--bg:#c8102e;--deep:#7a0019;--yel:#ffd23f;--cream:#fff6e5;--ink:#1a0006}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:radial-gradient(circle at 50% 30%,var(--bg),var(--deep));color:var(--cream);font:16px/1.4 Rubik,system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom)}
+.app{height:100%;max-width:480px;margin:auto;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:18px 0}
+h1{font-family:Bungee,sans-serif;font-size:clamp(30px,9vw,44px);line-height:1;color:var(--yel);text-shadow:3px 3px 0 var(--ink);text-align:center}
+.sub{font-size:14px;opacity:.85;text-align:center;margin-top:6px}
+.bulbs{display:flex;gap:10px;margin:10px 0 0}.bulbs i{width:10px;height:10px;border-radius:50%;background:var(--yel);box-shadow:0 0 8px var(--yel);animation:blink 1s infinite alternate}
+.bulbs i:nth-child(even){animation-delay:.5s}
+@keyframes blink{to{opacity:.25;box-shadow:none}}
+.stage{flex:1;display:flex;align-items:center;justify-content:center;gap:22px;width:100%;margin:12px 0}
+.tube{position:relative;width:74px;height:min(52vh,420px);border:6px solid var(--cream);border-radius:40px 40px 50px 50px;background:var(--ink);overflow:hidden;box-shadow:inset 0 0 0 4px rgba(0,0,0,.4),6px 6px 0 var(--ink)}
+.fill{position:absolute;left:0;right:0;bottom:0;height:0%;background:linear-gradient(to top,var(--yel),#ff8a00 60%,#fff);transition:height .12s linear}
+.tube.shake{animation:wob .12s infinite}
+@keyframes wob{25%{transform:translateX(-3px) rotate(-1deg)}75%{transform:translateX(3px) rotate(1deg)}}
+.ticks{height:min(52vh,420px);display:flex;flex-direction:column;justify-content:space-between;font-family:Bungee,sans-serif;font-size:13px;color:var(--yel)}
+.stats{display:flex;flex-direction:column;gap:14px;min-width:96px}
+.stat b{display:block;font-family:Bungee,sans-serif;font-size:28px;color:var(--cream);line-height:1}
+.stat span{font-size:12px;opacity:.8}
+.msg{font-weight:800;font-size:19px;text-align:center;min-height:52px;color:var(--yel);text-shadow:2px 2px 0 var(--ink)}
+.btn{width:100%;min-height:64px;border:0;border-radius:18px;background:var(--yel);color:var(--ink);font-family:Bungee,sans-serif;font-size:22px;box-shadow:0 6px 0 #b38600,0 10px 20px rgba(0,0,0,.35);cursor:pointer}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #b38600}
+.btn:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
+.warn{font-size:12px;opacity:.75;text-align:center;margin-top:10px}
+.best{font-size:13px;margin-top:6px;opacity:.9}
+.over{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(26,0,6,.82);padding:24px;text-align:center;z-index:5}
+.over.on{display:flex}
+.boom{font-family:Bungee,sans-serif;font-size:clamp(46px,16vw,80px);color:var(--yel);text-shadow:4px 4px 0 var(--bg);animation:pop .5s cubic-bezier(.3,1.8,.5,1)}
+@keyframes pop{from{transform:scale(.2) rotate(-12deg)}}
+.score{font-family:Bungee,sans-serif;font-size:56px;line-height:1}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;max-width:360px}
+.grid div{background:rgba(255,255,255,.08);border-radius:12px;padding:10px 4px}.grid b{display:block;font-size:20px}.grid span{font-size:11px;opacity:.8}
+.rank{font-weight:800;font-size:18px;color:var(--yel)}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:6}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div style="display:flex;flex-direction:column;align-items:center">
+    <h1>EL MENEÓMETRO</h1>
+    <p class="sub">Pon a prueba tu potencia de muñeca</p>
+    <div class="bulbs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+
+  <div class="stage">
+    <div class="ticks"><span>¡FIU!</span><span>75</span><span>50</span><span>25</span><span>0</span></div>
+    <div class="tube" id="tube"><div class="fill" id="fill"></div></div>
+    <div class="stats">
+      <div class="stat"><b id="sRitmo">0</b><span>meneos/seg</span></div>
+      <div class="stat"><b id="sTotal">0</b><span>meneos</span></div>
+      <div class="stat"><b id="sTime">0.0</b><span>segundos</span></div>
+    </div>
+  </div>
+
+  <div style="width:100%;display:flex;flex-direction:column;align-items:center">
+    <p class="msg" id="msg">Agarra el móvil fuerte y… ¡empieza a menear!</p>
+    <p class="best" id="best"></p>
+    <p class="warn">Agárralo bien. No nos hacemos responsables de pantallas rotas ni de miradas raras en el metro.</p>
+  </div>
+</div>
+
+<div class="over" id="over">
+  <div class="boom">¡FIUUUM!</div>
+  <div><div class="score" id="fScore">0</div><span>puntos de potencia</span></div>
+  <div class="grid">
+    <div><b id="fTime">0</b><span>segundos</span></div>
+    <div><b id="fTotal">0</b><span>meneos</span></div>
+    <div><b id="fPeak">0</b><span>ritmo máx.</span></div>
+  </div>
+  <p class="rank" id="fRank"></p>
+  <p class="msg" id="againMsg"></p>
+</div>
+<div class="over" id="perm">
+  <div class="boom" style="font-size:44px">¿LISTO?</div>
+  <p>Tu iPhone pide permiso para usar el sensor de movimiento. Solo hay que tocar una vez.</p>
+  <button class="btn" id="permBtn" style="max-width:360px">ACTIVAR EL MENEÓMETRO</button>
+</div>
+<canvas id="cv"></canvas>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const fill=$('fill'),tube=$('tube'),msg=$('msg');
+const PHRASES=[[0,'Calentando motores…'],[15,'Eso es, cogiendo ritmo'],[35,'¡Uy, que esto se anima!'],[55,'¡Que no se te escape el móvil!'],[75,'¡Ya casi, ya casi!'],[90,'¡¡AGUANTA!!']];
+const RANKS=[[0,'Nivel: Mano de seda 🪶'],[400,'Nivel: Aficionado con ganas'],[700,'Nivel: Muñeca de acero'],[1000,'Nivel: Leyenda del Maresme 🏆']];
+let state='idle',power=0,strokes=0,t0=0,last=0,peak=0,motionSeen=false;
+let lastSign=0,lastStroke=0,strokeTimes=[],raf=0;
+let best=0;try{best=+localStorage.getItem('meneo_best')||0}catch(e){}
+const showBest=()=>{$('best').textContent=best?`Tu récord: ${best} puntos`:''};showBest();
+
+function stroke(intensity){
+  const now=performance.now();
+  if(now-lastStroke<70)return; // filtro de rebotes
+  lastStroke=now;strokes++;strokeTimes.push(now);
+  power=Math.min(100,power+Math.min(4,0.8+intensity*0.12));
+}
+function onMotion(e){
+  const a=e.acceleration&&e.acceleration.y!=null?e.acceleration:e.accelerationIncludingGravity;
+  if(!a)return;motionSeen=true;
+  if(state==='done')return;
+  // eje dominante del meneo: y (arriba-abajo con el móvil en la mano)
+  const v=(a.y||0),mag=Math.hypot(a.x||0,a.y||0,a.z||0);
+  const th=e.acceleration&&e.acceleration.y!=null?6:15;
+  const s=v>th?1:v<-th?-1:0;
+  if(s&&s!==lastSign){
+    if(lastSign!==0){
+      if(state==='idle')start();
+      if(state==='play')stroke(mag);
+    }
+    lastSign=s;
+  }
+}
+window.addEventListener('devicemotion',onMotion);
+
+function loop(now){
+  if(state!=='play')return;
+  const dt=(now-last)/1000;last=now;
+  strokeTimes=strokeTimes.filter(t=>now-t<1000);
+  const rate=strokeTimes.length;peak=Math.max(peak,rate);
+  if(now-lastStroke>400)power=Math.max(0,power-dt*6); // si paras, se baja
+  fill.style.height=power+'%';
+  tube.classList.toggle('shake',rate>3);
+  $('sRitmo').textContent=rate;$('sTotal').textContent=strokes;
+  $('sTime').textContent=((now-t0)/1000).toFixed(1);
+  let p=PHRASES[0][1];for(const[k,txt]of PHRASES)if(power>=k)p=txt;
+  msg.textContent=p;
+  if(power<=0&&now-lastStroke>3000){reset();return}
+  if(power>=100)return finish(now);
+  raf=requestAnimationFrame(loop);
+}
+
+function start(){
+  power=0;strokes=0;peak=0;strokeTimes=[];
+  state='play';t0=last=lastStroke=performance.now();
+  raf=requestAnimationFrame(loop);
+}
+function finish(now){
+  state='done';tube.classList.remove('shake');
+  const secs=(now-t0)/1000;
+  const score=Math.round(Math.max(50,1200-secs*40)+peak*15);
+  if(score>best){best=score;try{localStorage.setItem('meneo_best',best)}catch(e){}}
+  $('fScore').textContent=score;$('fTime').textContent=secs.toFixed(1);
+  $('fTotal').textContent=strokes;$('fPeak').textContent=peak+'/s';
+  let r=RANKS[0][1];for(const[k,txt]of RANKS)if(score>=k)r=txt;
+  $('fRank').textContent=r+(score===best?' · ¡NUEVO RÉCORD!':'');
+  $('over').classList.add('on');
+  try{navigator.vibrate&&navigator.vibrate([200,80,400])}catch(e){}
+  foam();
+  let n=3;$('againMsg').textContent=`Recupera el aliento… ${n}`;
+  const iv=setInterval(()=>{n--;if(n>0){$('againMsg').textContent=`Recupera el aliento… ${n}`}else{clearInterval(iv);$('againMsg').textContent='Menea otra vez para repetir';$('over').classList.remove('on');state='idle';power=0;fill.style.height='0%';msg.textContent='¡Menea para la revancha!';showBest()}},1000);
+}
+function reset(){
+  state='idle';power=0;fill.style.height='0%';tube.classList.remove('shake');
+  msg.textContent='Agarra el móvil fuerte y… ¡empieza a menear!';showBest();
+}
+
+// explosión de espuma
+function foam(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const cv=$('cv'),c=cv.getContext('2d'),W=cv.width=innerWidth,H=cv.height=innerHeight;
+  const ps=Array.from({length:180},()=>({x:W/2,y:H*.75,vx:(Math.random()-.5)*9,vy:-Math.random()*18-6,r:Math.random()*7+3,c:Math.random()<.7?'#fff6e5':'#ffd23f'}));
+  let f=0;
+  (function anim(){
+    c.clearRect(0,0,W,H);
+    for(const p of ps){p.vy+=.45;p.x+=p.vx;p.y+=p.vy;c.globalAlpha=Math.max(0,1-f/110);c.fillStyle=p.c;c.beginPath();c.arc(p.x,p.y,p.r,0,7);c.fill()}
+    if(++f<110)requestAnimationFrame(anim);else c.clearRect(0,0,W,H);
+  })();
+}
+
+// dentro de un visor embebido (como el de Claude) el sensor está bloqueado
+let embedded=false;try{embedded=window.self!==window.top}catch(e){embedded=true}
+const embMsg='Aquí dentro el sensor está bloqueado. Abre la página directamente en Safari o Chrome (por HTTPS) y menea.';
+// iPhone: permiso una sola vez
+if(typeof DeviceMotionEvent!=='undefined'&&typeof DeviceMotionEvent.requestPermission==='function'){
+  $('perm').classList.add('on');
+  $('permBtn').addEventListener('click',async()=>{
+    try{const r=await DeviceMotionEvent.requestPermission();
+      if(r==='granted'){$('perm').classList.remove('on')}
+      else $('perm').querySelector('p').textContent='Sin permiso no hay meneo. Recarga la página y acepta.';
+    }catch(e){$('perm').querySelector('p').textContent=embedded?embMsg:'No se pudo activar el sensor. ¿Estás abriendo la página por HTTPS?'}
+  });
+}
+setTimeout(()=>{if(!motionSeen)msg.textContent=embedded?embMsg:'No detecto sensor de movimiento. Ábrelo desde el móvil y por HTTPS.'},2500);
+}
+</script>
+</body>
+</html>
