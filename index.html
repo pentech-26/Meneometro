@@ -85,7 +85,12 @@ body.playing .meters{display:grid}
 .mt i b{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--pink),var(--yel));transition:width .15s}
 .hudMsg{font:clamp(30px,9vw,42px)/1.05 'Caveat Brush',cursive;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.5);transform:rotate(-2deg);min-height:44px}
 body.climax .hudTop b{animation:pop .5s cubic-bezier(.3,1.8,.5,1)}
-body.climax .thermo img{filter:drop-shadow(0 0 28px rgba(255,214,10,.9))}
+body.climax .thermo{height:min(72vh,700px);animation:throb .55s ease-in-out infinite}
+body.climax .thermo img{filter:drop-shadow(0 0 30px rgba(255,214,10,.95)) drop-shadow(0 0 60px rgba(255,46,147,.6))}
+body.climax .meters{display:none}
+@keyframes throb{0%,100%{transform:scale(1) rotate(-1.5deg)}50%{transform:scale(1.07) rotate(1.5deg)}}
+#over.on{animation:fadeIn .5s ease-out}
+@keyframes fadeIn{from{opacity:0;transform:scale(.96)}}
 </style>
   <main class="main">
     <div class="hud hudTop"><b id="hPow">0%</b><span id="hRate">0 meneos/seg</span></div>
@@ -352,7 +357,7 @@ function finish(now){
   // éxtasis a pantalla completa
   document.body.classList.add('climax');$('hPow').textContent='¡FIUUUM!';$('hMsg').textContent='¡¡ÉXTASIS!!';
   try{navigator.vibrate&&navigator.vibrate([200,80,400])}catch(e){}
-  burst();sndClimax();
+  burst();sndClimax();setTimeout(burst,1600);
   // luego, estadísticas
   setTimeout(()=>{
     document.body.classList.remove('playing','climax');
@@ -363,7 +368,7 @@ function finish(now){
       clearInterval(iv);cool=false;state='idle';power=0;setLevel(0);
       $('again').textContent='Menea otra vez para la revancha';msg.textContent='¡Menea para la revancha!';showBest();
     },1000);
-  },2200);
+  },4500);
 }
 const TEASE=['¡Agárralo fuerte y dale!','Tu muñeca te está esperando','¿A qué esperas? ¡Menea!','Sin vergüenza, que nadie mira','Esto no se va a menear solo','¡Demuestra lo que vales!','Calienta la muñeca…','¡Arriba y abajo, campeón!'];
 let teaseI=0;
