@@ -250,6 +250,7 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:6}
 .b18{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#ff5aa8,#c2005e);border:5px solid var(--yel);box-shadow:0 0 30px rgba(255,46,147,.6),0 6px 0 #6b0034;font:700 50px/1 Fredoka,sans-serif;color:#fff;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;transform:rotate(-8deg)}
 .age h3{font:clamp(34px,10vw,44px)/1 'Caveat Brush',cursive;color:var(--yel);text-shadow:0 3px 0 var(--pink)}
 .age p{font-size:16px;font-weight:600;line-height:1.4}
+#permTxt{font:clamp(26px,7.5vw,32px)/1.15 'Caveat Brush',cursive;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.45);transform:rotate(-2deg)}
 .age .btn.ghost{min-height:52px}
 #ageNo{display:none}
 </style>
@@ -295,8 +296,8 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:6}
     <p>El Meneómetro es solo para mayores de 18 años. Mientras tanto, a guardar la muñeca 😉</p>
   </div>
   <div class="age" id="ageOk" style="display:none">
-    <p id="permTxt">Toca una vez para activar el sonido. Después, solo menear.</p>
-    <button class="btn" id="permBtn">ACTIVAR EL MENEÓMETRO</button>
+    <p id="permTxt">Un toquecito para despertar el sonido. Lo demás… es cosa de tu muñeca 😏</p>
+    <button class="btn" id="permBtn">¡QUE EMPIECE EL MENEO!</button>
   </div>
 </div>
 <canvas id="cv"></canvas>
@@ -605,7 +606,7 @@ let embedded=false;try{embedded=window.self!==window.top}catch(e){embedded=true}
 const embMsg='Aquí dentro el sensor está bloqueado. Ábrelo en Safari o Chrome.';
 // pantalla de inicio: un solo toque (desbloquea el sonido y, en iPhone, pide el sensor)
 const needPerm=typeof DeviceMotionEvent!=='undefined'&&typeof DeviceMotionEvent.requestPermission==='function';
-if(needPerm)$('permTxt').textContent='Toca una vez para activar el sonido y el sensor de movimiento. Después, solo menear.';
+if(needPerm)$('permTxt').textContent='Un toquecito para despertar el sonido y los sensores. Lo demás… es cosa de tu muñeca 😏';
 $('perm').classList.add('on');
 // aviso +18 (se recuerda una vez aceptado)
 let adult=false;try{adult=localStorage.getItem('meneo_18')==='1'}catch(e){}
