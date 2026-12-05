@@ -93,7 +93,7 @@ body.climax .meters,body.climax .hudTop span{display:none}
 @keyframes fadeIn{from{opacity:0;transform:scale(.96)}}
 </style>
   <main class="main">
-    <div class="hud hudTop"><b id="hPow">0%</b><span id="hRate">0 meneos/seg</span></div>
+    <div class="hud hudTop"><b id="hPow">0%</b><span id="hRate">0 sacudidas/seg</span></div>
     <div class="thermo" id="thermo">
       <img src="termometro.png" alt="Termómetro del Meneómetro" width="520" height="1234">
       <div class="liquid" id="liquid"></div>
@@ -113,11 +113,11 @@ body.climax .meters,body.climax .hudTop span{display:none}
       </div>
       <div class="card">
         <svg viewBox="0 0 24 24"><path d="M3 12c3-6 6 6 9 0s6 6 9 0" fill="none" stroke="#ff2e93" stroke-width="2.6" stroke-linecap="round"/></svg>
-        <div><span>Meneos totales</span><b id="sTotal">0</b></div>
+        <div><span>Sacudidas</span><b id="sTotal">0</b></div>
       </div>
       <div class="card">
         <svg viewBox="0 0 24 24"><path d="M3 17a9 9 0 0 1 18 0" fill="none" stroke="#ffd60a" stroke-width="2.4" stroke-linecap="round"/><path d="M12 17l4-6" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17" r="2" fill="#fff"/></svg>
-        <div><span>Meneos / segundo</span><b id="sRate">0</b></div>
+        <div><span>Sacudidas / segundo</span><b id="sRate">0</b></div>
       </div>
       <div class="card">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="14" r="7.5" fill="none" stroke="#ffd60a" stroke-width="2.4"/><path d="M12 14V10M10 3h4M12 3v3.5" stroke="#ffd60a" stroke-width="2.4" stroke-linecap="round"/></svg>
@@ -159,11 +159,11 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:6}
 </style>
 <div class="over" id="over">
   <div class="boom" style="font-size:clamp(40px,12vw,60px)">¡Resultado!</div>
-  <div><div class="score" id="fScore">0</div><div class="lbl">puntos de potencia</div></div>
+  <div><div class="score" id="fScore">0</div><div class="lbl">vigores</div></div>
   <div class="grid">
     <div><b id="fTime">0</b><span>segundos</span></div>
-    <div><b id="fTotal">0</b><span>meneos</span></div>
-    <div><b id="fPeak">0</b><span>ritmo máx. (meneos/s)</span></div>
+    <div><b id="fTotal">0</b><span>sacudidas</span></div>
+    <div><b id="fPeak">0</b><span>ritmo máx. (sacudidas/s)</span></div>
     <div><b id="fForce">0%</b><span>fuerza media</span></div>
     <div><b id="fTech">0%</b><span>técnica</span></div>
     <div><b id="fCons">0%</b><span>constancia</span></div>
@@ -177,27 +177,54 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:6}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:380px}
 .btn.ghost{min-height:50px;font-size:17px;background:transparent;border:2px solid var(--line);box-shadow:none}
 .btn.ghost:active{transform:translateY(2px)}
-#arch{justify-content:flex-start;overflow-y:auto;padding-top:max(env(safe-area-inset-top),22px)}
-#arch h2{font:38px/1 'Caveat Brush',cursive;color:var(--yel);transform:rotate(-2deg)}
-.sum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;max-width:420px}
-.sum div{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 6px}
-.sum b{display:block;font-size:24px;white-space:nowrap}.sum span{font-size:12px;opacity:.85}
-.list{width:100%;max-width:420px;display:flex;flex-direction:column;gap:8px;text-align:left}
-.it{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 10px;background:rgba(255,255,255,.05);border-radius:12px;padding:10px 12px}
-.it.top{border:2px solid var(--yel)}
-.it .d{font-size:14px;font-weight:600}.it .x{grid-column:1;font-size:12px;opacity:.8}
-.it .s{grid-row:1/3;grid-column:2;font-size:24px;font-weight:700;color:var(--yel);white-space:nowrap}
-.empty{opacity:.8;padding:20px 0}
+#arch{justify-content:flex-start;overflow-y:auto;gap:16px;padding:calc(env(safe-area-inset-top) + 40px) 18px 0;background:radial-gradient(120% 60% at 50% 0%,#5a2290,#1a0a2c 70%)}
+#arch h2{font:clamp(42px,12vw,54px)/1 'Caveat Brush',cursive;color:var(--yel);transform:rotate(-3deg);text-shadow:0 4px 0 var(--pink),0 0 24px rgba(255,214,10,.35)}
+.hero{position:relative;width:100%;max-width:440px;display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:22px;border:3px solid var(--yel);background:linear-gradient(135deg,rgba(255,214,10,.22),rgba(255,46,147,.18));box-shadow:0 0 28px rgba(255,214,10,.3);text-align:left;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.18) 50%,transparent 65%);animation:shine 3.2s ease-in-out infinite}
+@keyframes shine{0%,60%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.cup{flex:none;width:72px;height:72px;filter:drop-shadow(0 4px 0 rgba(0,0,0,.35));animation:bobc 1.6s ease-in-out infinite}
+@keyframes bobc{50%{transform:translateY(-4px) rotate(-4deg)}}
+.hl{display:block;font:24px/1 'Caveat Brush',cursive;color:#fff}
+.hero b{display:block;font-size:clamp(48px,14vw,62px);line-height:1;font-weight:700;color:var(--yel);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-shadow:0 4px 0 var(--pink)}
+.hd{display:block;font-size:13px;font-weight:600;opacity:.9;margin-top:4px}
+.sum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;max-width:440px}
+.sum div{position:relative;overflow:hidden;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 12px 10px;text-align:left}
+#arch>*{flex-shrink:0}
+.sum svg{position:absolute;right:-8px;top:-8px;width:44px;height:44px;opacity:.18}
+.sum b{display:block;font-size:clamp(22px,6.5vw,30px);line-height:1.05;white-space:nowrap}
+.sum span{display:block;font-size:12px;font-weight:600;opacity:.9;line-height:1.2}
+.sum .k1 b{color:#fff}.sum .k2{border-color:var(--yel)}.sum .k2 b{color:var(--yel)}.sum .k3 b{color:#ff6fb5}.sum .k4 b{color:#c4b5fd}
+.lt{width:100%;max-width:440px;font:26px/1 'Caveat Brush',cursive;color:#fff;text-align:left;margin-top:4px}
+.list{width:100%;max-width:440px;display:flex;flex-direction:column;gap:10px;text-align:left}
+.it{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:6px 12px;background:rgba(255,255,255,.06);border:2px solid transparent;border-radius:18px;padding:12px}
+.it.top{border-color:var(--yel);background:rgba(255,214,10,.08);box-shadow:0 0 18px rgba(255,214,10,.2)}
+.md{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:17px;color:var(--ink);background:#6d4aa8;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}
+.md.m1{background:linear-gradient(#ffe66d,#f5b300)}.md.m2{background:linear-gradient(#f1f1f6,#a9a9bd)}.md.m3{background:linear-gradient(#f3b07a,#b8652c)}
+.md.n{color:#fff}
+.it .d{font-size:16px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.chips i{font-style:normal;font-size:13px;font-weight:600;background:rgba(139,92,246,.28);border-radius:99px;padding:2px 9px;white-space:nowrap}
+.it .s{text-align:right;font-size:30px;font-weight:700;line-height:1;color:var(--yel);white-space:nowrap}
+.it .s small{display:block;font-size:12px;font-weight:600;color:#fff;opacity:.75}
+.bars{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-top:2px}
+.bar em{font-style:normal}.bar span{display:flex;justify-content:space-between;font-size:12px;font-weight:600;opacity:.9;margin-bottom:3px}
+.bar i{display:block;height:8px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.bar i b{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--pink),var(--yel))}
+.empty{opacity:.9;padding:24px 0;font:26px/1.2 'Caveat Brush',cursive;text-align:center;color:var(--yel)}
+#arch .row2{position:sticky;bottom:0;max-width:440px;padding:16px 0 calc(env(safe-area-inset-bottom) + 18px);background:linear-gradient(transparent,#1a0a2c 35%);margin-top:auto}
 .danger{color:#ffb3d1;border-color:#ff2e93!important}
 </style>
 <div class="over" id="arch" role="dialog" aria-label="Archivo de meneos">
   <h2>Archivo de meneos</h2>
-  <div class="sum">
-    <div><b id="aGames">0</b><span>partidas</span></div>
-    <div><b id="aBest">0</b><span>récord de puntos</span></div>
-    <div><b id="aLife">0</b><span>meneos de por vida</span></div>
-    <div><b id="aPeak">0</b><span>mejor ritmo (meneos/s)</span></div>
+  <div class="hero">
+    <svg class="cup" viewBox="0 0 24 24"><path d="M7 3h10v3h3a3 3 0 0 1-3 5 5 5 0 0 1-4 3v3h3v3H8v-3h3v-3a5 5 0 0 1-4-3 3 3 0 0 1-3-5h3z" fill="#ffd60a" stroke="#12051f" stroke-width="1.2" stroke-linejoin="round"/><path d="M7 6H5.5a1.5 1.5 0 0 0 1.6 3M17 6h1.5a1.5 1.5 0 0 1-1.6 3" fill="none" stroke="#12051f" stroke-width="1"/></svg>
+    <div class="hx"><span class="hl">El récord</span><b id="aBest">0</b><span class="hd" id="aBestInfo"></span></div>
   </div>
+  <div class="sum">
+    <div class="k1"><b id="aGames">0</b><span>meneos</span><svg viewBox="0 0 24 24" fill="#fff"><path d="M3 5h18v4H3zM5 10h14v9H5z"/></svg></div>
+    <div class="k4"><b id="aPeak">0</b><span>mejor ritmo (sacudidas/s)</span><svg viewBox="0 0 24 24" fill="#c4b5fd"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
+  </div>
+  <p class="lt">¡Los meneos!</p>
   <div class="list" id="aList"></div>
   <div class="row2"><button class="btn ghost danger" id="aClear">Borrar archivo</button><button class="btn ghost" id="aClose">Cerrar</button></div>
 </div>
@@ -329,7 +356,7 @@ function loop(now){
   setLevel(power);sndHum(power);
   thermo.classList.toggle('shake',rate>3);
   thermo.classList.toggle('hot',power>75);
-  $('sTotal').textContent=strokes;$('sRate').textContent=fmt(rate);$('hRate').textContent=fmt(rate)+' meneos/seg';
+  $('sTotal').textContent=strokes;$('sRate').textContent=fmt(rate);$('hRate').textContent=fmt(rate)+' sacudidas/seg';
   $('sTime').textContent=fmt((now-t0)/1000)+' s';
   let p=PHRASES[0][1];for(const[k,txt]of PHRASES)if(power>=k)p=txt;
   if(PH.cheat)p='¡Eh! Girar la muñeca no vale';
@@ -387,17 +414,32 @@ function renderArchive(){
   const top=archive.reduce((m,g)=>Math.max(m,g.s),0);
   $('aGames').textContent=archive.length;
   $('aBest').textContent=top.toLocaleString('es-ES');
-  $('aLife').textContent=archive.reduce((m,g)=>m+g.n,0).toLocaleString('es-ES');
+  const bg=archive.find(g=>g.s===top);
+  $('aBestInfo').textContent=bg?`${fdate(bg.d)} · ${fmt(Number(bg.t))} s · ${bg.n} sacudidas`:'Aún sin récord. ¡A por él!';
   $('aPeak').textContent=fmt(archive.reduce((m,g)=>Math.max(m,Number(g.p)||0),0));
   const L=$('aList');L.textContent='';
   if(!archive.length){const p=document.createElement('p');p.className='empty';p.textContent='Aún no hay meneos archivados. ¡Ponte a ello!';L.append(p);return}
-  for(const g of archive.slice().reverse()){
-    const it=document.createElement('div');it.className='it'+(g.s===top?' top':'');
-    const d=document.createElement('span');d.className='d';d.textContent=fdate(g.d)+(g.s===top?' 🏆':'');
-    const s=document.createElement('span');s.className='s';s.textContent=Number(g.s).toLocaleString('es-ES');
-    const x=document.createElement('span');x.className='x';x.textContent=`${fmt(Number(g.t))} s · ${g.n} meneos · ${fmt(Number(g.p))}/s`+(g.q!=null?` · técnica ${g.q}% · constancia ${g.c}%`:'');
-    it.append(d,s,x);L.append(it);
-  }
+  // puesto de cada meneo según sus vigores
+  const order=archive.map((g,i)=>[g.s,i]).sort((a,b)=>b[0]-a[0]);const rank={};order.forEach(([,i],k)=>rank[i]=k+1);
+  const el=(tag,cls,txt)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(txt!=null)x.textContent=txt;return x};
+  archive.map((g,i)=>[g,i]).reverse().forEach(([g,i])=>{
+    const r=rank[i];
+    const it=el('div','it'+(r===1?' top':''));
+    const md=el('div','md '+(r<=3?'m'+r:'n'),r);
+    const mid=el('div');mid.append(el('div','d',fdate(g.d)));
+    const ch=el('div','chips');ch.append(el('i',null,fmt(Number(g.t))+' s'),el('i',null,g.n+' sacudidas'),el('i',null,fmt(Number(g.p))+'/s'));mid.append(ch);
+    const s=el('div','s',Number(g.s).toLocaleString('es-ES'));s.append(el('small',null,'vigores'));
+    it.append(md,mid,s);
+    if(g.q!=null){
+      const bars=el('div','bars');
+      for(const[lab,v]of[['Técnica',g.q],['Constancia',g.c]]){
+        const b=el('div','bar');const sp=el('span');sp.append(el('em',null,lab),el('em',null,v+'%'));
+        const tr=el('i');const fl=el('b');fl.style.width=Math.max(0,Math.min(100,Number(v)||0))+'%';tr.append(fl);b.append(sp,tr);bars.append(b);
+      }
+      it.append(bars);
+    }
+    L.append(it);
+  });
 }
 let clearArmed=false;
 function openArchive(){menuOpen=true;clearArmed=false;$('aClear').textContent='Borrar archivo';renderArchive();$('arch').classList.add('on');$('arch').scrollTop=0}
