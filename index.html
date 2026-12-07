@@ -162,16 +162,16 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:6}
 </style>
 <div class="over" id="over">
   <div class="boom" style="font-size:clamp(40px,12vw,60px)">¡Resultado!</div>
-  <div><div class="score" id="fScore">0</div><div class="lbl">vigores</div></div>
+  <div><div class="score" id="fScore">0</div><div class="lbl" data-i="vigores" data-inl>vigores</div></div>
   <div class="grid">
-    <div><b id="fTime">0</b><span>seg. hasta el éxtasis</span></div>
-    <div><b id="fTotal">0</b><span>sacudidas</span></div>
-    <div><b id="fPeak">0</b><span>ritmo máx. (sacudidas/s)</span></div>
-    <div><b id="fForce">0%</b><span>fuerza media</span></div>
-    <div><b id="fTech">0%</b><span>técnica</span></div>
-    <div><b id="fCons">0%</b><span>constancia</span></div>
+    <div data-i="extasis"><b id="fTime">0</b><span>seg. hasta el éxtasis</span></div>
+    <div data-i="sacudidas"><b id="fTotal">0</b><span>sacudidas</span></div>
+    <div data-i="ritmo"><b id="fPeak">0</b><span>ritmo máx. (sacudidas/s)</span></div>
+    <div data-i="fuerza"><b id="fForce">0%</b><span>fuerza media</span></div>
+    <div data-i="tecnica"><b id="fTech">0%</b><span>técnica</span></div>
+    <div data-i="constancia"><b id="fCons">0%</b><span>constancia</span></div>
   </div>
-  <p class="rank" id="fRank"></p>
+  <p class="rank" data-i="rango" data-inl><span id="fRank"></span></p>
   <p class="again" id="again"></p>
   <div class="row2"><button class="btn ghost" id="toArch">Ver archivo</button><button class="btn ghost" id="closeRes">Cerrar</button></div>
 </div>
@@ -229,15 +229,15 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:6}
 </style>
 <div class="over" id="arch" role="dialog" aria-label="Archivo de meneos">
   <h2>Archivo de meneos</h2>
-  <div class="hero">
+  <div class="hero" data-i="record">
     <svg class="cup" viewBox="0 0 24 24"><path d="M7 3h10v3h3a3 3 0 0 1-3 5 5 5 0 0 1-4 3v3h3v3H8v-3h3v-3a5 5 0 0 1-4-3 3 3 0 0 1-3-5h3z" fill="#ffd60a" stroke="#12051f" stroke-width="1.2" stroke-linejoin="round"/><path d="M7 6H5.5a1.5 1.5 0 0 0 1.6 3M17 6h1.5a1.5 1.5 0 0 1-1.6 3" fill="none" stroke="#12051f" stroke-width="1"/></svg>
     <div class="hx"><span class="hl">El récord</span><div class="hv"><b id="aBest">0</b><em>vigores</em></div><span class="hd" id="aBestInfo"></span></div>
   </div>
   <div class="ascroll" id="ascroll">
   <div class="sum">
-    <div class="k1"><b id="aGames">0</b><span>meneos</span><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"><path d="M2 12c3-7 6 7 10 0s7 7 10 0"/></svg></div>
-    <div class="k3"><b id="aFast">–</b><span>éxtasis<br>más rápido</span><svg viewBox="0 0 24 24" fill="none" stroke="#ff2e93" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="14" r="7.5"/><path d="M12 14V10M10 3h4"/></svg></div>
-    <div class="k4"><b id="aPeak">0</b><span>mejor ritmo<br>(sacud./s)</span><svg viewBox="0 0 24 24" fill="#c4b5fd"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
+    <div class="k1" data-i="meneos"><b id="aGames">0</b><span>meneos</span><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"><path d="M2 12c3-7 6 7 10 0s7 7 10 0"/></svg></div>
+    <div class="k3" data-i="extasis"><b id="aFast">–</b><span>éxtasis<br>más rápido</span><svg viewBox="0 0 24 24" fill="none" stroke="#ff2e93" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="14" r="7.5"/><path d="M12 14V10M10 3h4"/></svg></div>
+    <div class="k4" data-i="ritmo"><b id="aPeak">0</b><span>mejor ritmo<br>(sacud./s)</span><svg viewBox="0 0 24 24" fill="#c4b5fd"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
   </div>
   <p class="lt">¡Los meneos!</p>
   <div class="list" id="aList"></div>
@@ -279,6 +279,32 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:6}
     <p class="lver">Meneómetro v1.0 · © 2026</p>
   </div>
   <button class="btn" id="legalClose">Cerrar</button>
+</div>
+
+<style>
+[data-i]{cursor:pointer}
+.grid div[data-i]{position:relative}
+.ib{position:absolute;top:5px;right:5px;z-index:2;width:19px;height:19px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.55);color:#fff;font:700 12px/1 Fredoka,sans-serif;font-style:normal;pointer-events:none}
+.ib.inl{position:static;display:inline-grid;vertical-align:middle;margin-left:8px;transform:translateY(-2px)}
+.rank .ib{border-color:var(--pink);color:var(--pink)}
+.hero .ib{top:10px;right:10px;border-color:var(--yel);color:var(--yel)}
+#info{z-index:9;justify-content:flex-end;padding:0;background:rgba(10,2,20,.7)}
+.sheet{width:100%;max-width:520px;max-height:82%;display:flex;flex-direction:column;background:linear-gradient(#3b1466,#1a0a2c);border:2px solid var(--line);border-bottom:0;border-radius:26px 26px 0 0;padding:16px 18px calc(env(safe-area-inset-bottom) + 16px);animation:up .3s ease-out}
+@keyframes up{from{transform:translateY(40%);opacity:0}}
+.sheet h2{font:38px/1 'Caveat Brush',cursive;color:var(--yel);text-shadow:0 3px 0 var(--pink);margin:4px 0 10px}
+.ilist{overflow-y:auto;text-align:left;display:flex;flex-direction:column;gap:10px;padding:4px 2px 12px}
+.ient{background:rgba(255,255,255,.06);border:2px solid transparent;border-radius:16px;padding:12px 14px;transition:border-color .3s,background .3s}
+.ient.sel{border-color:var(--yel);background:rgba(255,214,10,.12)}
+.ient h4{font-size:18px;color:var(--yel);margin-bottom:4px}
+.ient p{font-size:15px;line-height:1.45}
+.sheet .btn{flex:none;margin-top:8px}
+</style>
+<div class="over" id="info" role="dialog" aria-label="Qué significa cada dato">
+  <div class="sheet">
+    <h2>¿Qué significa?</h2>
+    <div class="ilist" id="ilist"></div>
+    <button class="btn" id="infoClose">¡Entendido!</button>
+  </div>
 </div>
 
 <div class="over" id="perm">
@@ -515,6 +541,37 @@ $('ascroll').addEventListener('scroll',()=>{const a=$('ascroll'),hr=document.que
   if(a.scrollTop>24)hr.classList.add('mini');else if(a.scrollTop<4)hr.classList.remove('mini')},{passive:true});
 function closeArchive(){menuOpen=false;$('arch').classList.remove('on')}
 $('archBtn').addEventListener('click',openArchive);
+// ===== INFORMACIÓN DE CADA DATO =====
+const INFO=[
+ ['vigores','Vigores','La puntuación de cada meneo. Gana más quien llega antes al éxtasis, y suman extra la técnica, la fuerza, la constancia y el ritmo. Pasar de 1000 es de leyenda.'],
+ ['extasis','Éxtasis','Los segundos desde la primera sacudida hasta llenar el termómetro. Es lo que más cuenta para los vigores: cuanto más rápido, mejor.'],
+ ['sacudidas','Sacudidas','Cada ida y vuelta completa del móvil, arriba y abajo. Es un dato curioso: por sí solo no da vigores.'],
+ ['ritmo','Ritmo','Las sacudidas por segundo. El ritmo máximo es tu mejor racha, y cada punto suma 10 vigores.'],
+ ['fuerza','Fuerza','Lo rápido que mueves el móvil en cada sacudida. A más fuerza, más sube el termómetro con cada una y más vigores al final.'],
+ ['tecnica','Técnica','Lo bien hecho que está el movimiento: arriba y abajo, en vertical y en línea recta, sin hacer arco con la muñeca. Con buena técnica el termómetro sube más rápido y tus vigores se multiplican.'],
+ ['constancia','Constancia','Lo regular que es tu ritmo. Si tardas siempre lo mismo entre sacudida y sacudida, sube; si vas a trompicones, baja.'],
+ ['rango','Rango','Tu título según los vigores: Mano de seda (menos de 400), Aficionado con ganas (desde 400), Muñeca de acero (desde 700) y Leyenda del meneo (1000 o más).'],
+ ['meneos','Meneos','Cada partida completa, desde la primera sacudida hasta el éxtasis.'],
+ ['record','El récord','El meneo con más vigores guardado en este móvil. Vale para todos los que lo usen: ¡a por él!'],
+ ['trampas','Ojo con las trampas','Girar la muñeca sin desplazar el móvil no cuela: el giroscopio lo detecta y esas sacudidas apenas cuentan. Y si paras, el termómetro baja.']
+];
+{const L=$('ilist');for(const[k,t,d]of INFO){const e=document.createElement('div');e.className='ient';e.id='i-'+k;
+  const hh=document.createElement('h4');hh.textContent=t;const pp=document.createElement('p');pp.textContent=d;e.append(hh,pp);L.append(e)}}
+let infoPrev=false;
+function openInfo(k){
+  infoPrev=menuOpen;menuOpen=true;$('info').classList.add('on');
+  document.querySelectorAll('.ient').forEach(x=>x.classList.remove('sel'));
+  const t=$('i-'+k);if(t){t.classList.add('sel');requestAnimationFrame(()=>{$('ilist').scrollTop=t.offsetTop-$('ilist').offsetTop-6})}
+}
+function closeInfo(){$('info').classList.remove('on');menuOpen=infoPrev}
+document.querySelectorAll('[data-i]').forEach(el=>{
+  const b=document.createElement('i');b.className='ib'+(el.hasAttribute('data-inl')?' inl':'');b.textContent='i';el.append(b);
+  el.setAttribute('role','button');el.tabIndex=0;el.setAttribute('aria-label','Qué es: '+el.textContent.replace(/i$/,'').trim());
+  el.addEventListener('click',()=>openInfo(el.dataset.i));
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openInfo(el.dataset.i)}});
+});
+$('infoClose').addEventListener('click',closeInfo);
+$('info').addEventListener('click',e=>{if(e.target===$('info'))closeInfo()});
 $('legalBtn').addEventListener('click',()=>{menuOpen=true;$('legal').classList.add('on');$('legal').querySelector('.lscroll').scrollTop=0});
 $('legalClose').addEventListener('click',()=>{menuOpen=false;$('legal').classList.remove('on')});
 $('toArch').addEventListener('click',()=>{$('over').classList.remove('on');openArchive()});
