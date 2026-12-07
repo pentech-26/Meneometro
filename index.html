@@ -288,8 +288,11 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:6}
 .ib.inl{position:static;display:inline-grid;vertical-align:middle;margin-left:8px;transform:translateY(-2px)}
 .rank .ib{border-color:var(--pink);color:var(--pink)}
 .hero .ib{top:10px;right:10px;border-color:var(--yel);color:var(--yel)}
-#info{z-index:9;justify-content:flex-end;padding:0;background:rgba(10,2,20,.7)}
-.sheet{width:100%;max-width:520px;max-height:82%;display:flex;flex-direction:column;background:linear-gradient(#3b1466,#1a0a2c);border:2px solid var(--line);border-bottom:0;border-radius:26px 26px 0 0;padding:16px 18px calc(env(safe-area-inset-bottom) + 16px);animation:up .3s ease-out}
+#info{z-index:9;justify-content:center;padding:24px;background:rgba(10,2,20,.72)}
+.sheet{position:relative;width:100%;max-width:380px;display:flex;flex-direction:column;align-items:center;gap:12px;background:linear-gradient(#3b1466,#1a0a2c);border:3px solid var(--yel);border-radius:26px;padding:26px 22px 20px;box-shadow:0 0 40px rgba(255,214,10,.25),0 20px 40px rgba(0,0,0,.5);animation:pop .4s cubic-bezier(.3,1.6,.5,1)}
+.ibig{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:var(--yel);color:var(--ink);font:700 30px/1 Fredoka,sans-serif;box-shadow:0 4px 0 #b38f00;margin-top:-54px}
+#iTitle{font:clamp(34px,10vw,42px)/1 'Caveat Brush',cursive;color:var(--yel);text-shadow:0 3px 0 var(--pink)}
+#iText{font-size:17px;line-height:1.45;text-align:center}
 @keyframes up{from{transform:translateY(40%);opacity:0}}
 .sheet h2{font:38px/1 'Caveat Brush',cursive;color:var(--yel);text-shadow:0 3px 0 var(--pink);margin:4px 0 10px}
 .ilist{overflow-y:auto;text-align:left;display:flex;flex-direction:column;gap:10px;padding:4px 2px 12px}
@@ -301,8 +304,9 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:6}
 </style>
 <div class="over" id="info" role="dialog" aria-label="Qué significa cada dato">
   <div class="sheet">
-    <h2>¿Qué significa?</h2>
-    <div class="ilist" id="ilist"></div>
+    <div class="ibig">i</div>
+    <h2 id="iTitle"></h2>
+    <p id="iText"></p>
     <button class="btn" id="infoClose">¡Entendido!</button>
   </div>
 </div>
@@ -548,20 +552,18 @@ const INFO=[
  ['sacudidas','Sacudidas','Cada ida y vuelta completa del móvil, arriba y abajo. Es un dato curioso: por sí solo no da vigores.'],
  ['ritmo','Ritmo','Las sacudidas por segundo. El ritmo máximo es tu mejor racha, y cada punto suma 10 vigores.'],
  ['fuerza','Fuerza','Lo rápido que mueves el móvil en cada sacudida. A más fuerza, más sube el termómetro con cada una y más vigores al final.'],
- ['tecnica','Técnica','Lo bien hecho que está el movimiento: arriba y abajo, en vertical y en línea recta, sin hacer arco con la muñeca. Con buena técnica el termómetro sube más rápido y tus vigores se multiplican.'],
+ ['tecnica','Técnica','Lo bien hecho que está el movimiento: arriba y abajo, en vertical y en línea recta, sin hacer arco con la muñeca. Con buena técnica el termómetro sube más rápido y tus vigores se multiplican. Ojo: girar la muñeca sin desplazar el móvil no cuela.'],
  ['constancia','Constancia','Lo regular que es tu ritmo. Si tardas siempre lo mismo entre sacudida y sacudida, sube; si vas a trompicones, baja.'],
  ['rango','Rango','Tu título según los vigores: Mano de seda (menos de 400), Aficionado con ganas (desde 400), Muñeca de acero (desde 700) y Leyenda del meneo (1000 o más).'],
  ['meneos','Meneos','Cada partida completa, desde la primera sacudida hasta el éxtasis.'],
  ['record','El récord','El meneo con más vigores guardado en este móvil. Vale para todos los que lo usen: ¡a por él!'],
  ['trampas','Ojo con las trampas','Girar la muñeca sin desplazar el móvil no cuela: el giroscopio lo detecta y esas sacudidas apenas cuentan. Y si paras, el termómetro baja.']
 ];
-{const L=$('ilist');for(const[k,t,d]of INFO){const e=document.createElement('div');e.className='ient';e.id='i-'+k;
-  const hh=document.createElement('h4');hh.textContent=t;const pp=document.createElement('p');pp.textContent=d;e.append(hh,pp);L.append(e)}}
 let infoPrev=false;
 function openInfo(k){
-  infoPrev=menuOpen;menuOpen=true;$('info').classList.add('on');
-  document.querySelectorAll('.ient').forEach(x=>x.classList.remove('sel'));
-  const t=$('i-'+k);if(t){t.classList.add('sel');requestAnimationFrame(()=>{$('ilist').scrollTop=t.offsetTop-$('ilist').offsetTop-6})}
+  const it=INFO.find(x=>x[0]===k);if(!it)return;
+  $('iTitle').textContent=it[1];$('iText').textContent=it[2];
+  infoPrev=menuOpen;menuOpen=true;$('info').classList.remove('on');void $('info').offsetWidth;$('info').classList.add('on');
 }
 function closeInfo(){$('info').classList.remove('on');menuOpen=infoPrev}
 document.querySelectorAll('[data-i]').forEach(el=>{
