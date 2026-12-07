@@ -42,11 +42,11 @@ body::before{content:"";position:fixed;inset:-20%;background:radial-gradient(30%
 <div class="app">
   <header class="head">
    <div class="top">
-    <button class="mute arch" id="archBtn" aria-label="Archivo de meneos"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/></svg></button>
+    <button class="mute arch" id="archBtn" aria-label="Archivo de meneos" data-ta="a_arch"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/></svg></button>
     <img class="logo" src="logo.png" alt="Meneómetro" width="900" height="300">
     <button class="mute" id="mute" aria-label="Sonido activado"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path id="waves" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path id="cross" d="M16 9l6 6M22 9l-6 6" style="display:none"/></svg></button>
    </div>
-    <div class="brush">Mide la potencia de tus meneos</div>
+    <div class="brush" data-t="sub">Mide la potencia de tus meneos</div>
   </header>
 
 <style>
@@ -96,17 +96,17 @@ body.climax .meters,body.climax .hudTop span{display:none}
   <main class="main">
     <div class="hud hudTop"><b id="hPow">0%</b><span id="hRate">0 sacudidas/seg</span></div>
     <div class="thermo" id="thermo">
-      <img src="termometro.png" alt="Termómetro del Meneómetro" width="520" height="1234">
+      <img src="termometro.png" alt="Termómetro del Meneómetro" data-talt="alt_thermo" width="520" height="1234">
       <div class="liquid" id="liquid"></div>
       <svg class="wig l" viewBox="0 0 60 120" fill="none" stroke-linecap="round"><path d="M40 10 Q15 60 40 110" stroke="#ffd60a" stroke-width="7"/><path d="M50 30 L40 10 L22 22" stroke="#ffd60a" stroke-width="7" stroke-linejoin="round"/><path d="M50 90 L40 110 L22 98" stroke="#ffd60a" stroke-width="7" stroke-linejoin="round"/><path d="M14 40 Q4 60 14 80" stroke="#ff2e93" stroke-width="5"/></svg>
       <svg class="wig r" viewBox="0 0 60 120" fill="none" stroke-linecap="round"><path d="M40 10 Q15 60 40 110" stroke="#ffd60a" stroke-width="7"/><path d="M50 30 L40 10 L22 22" stroke="#ffd60a" stroke-width="7" stroke-linejoin="round"/><path d="M50 90 L40 110 L22 98" stroke="#ffd60a" stroke-width="7" stroke-linejoin="round"/><path d="M14 40 Q4 60 14 80" stroke="#ff2e93" stroke-width="5"/></svg>
     </div>
     <div class="meters">
-      <div class="mt"><span>Fuerza</span><i><b id="mF"></b></i></div>
-      <div class="mt"><span>Técnica</span><i><b id="mT"></b></i></div>
-      <div class="mt"><span>Constancia</span><i><b id="mC"></b></i></div>
+      <div class="mt"><span data-t="m_force">Fuerza</span><i><b id="mF"></b></i></div>
+      <div class="mt"><span data-t="m_tech">Técnica</span><i><b id="mT"></b></i></div>
+      <div class="mt"><span data-t="m_cons">Constancia</span><i><b id="mC"></b></i></div>
     </div>
-    <p class="hud hudMsg" id="hMsg">¡Sigue meneando!</p>
+    <p class="hud hudMsg" id="hMsg" data-t="phrase0">¡Sigue meneando!</p>
     <div class="cards">
       <div class="card big">
         <svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="#ffd60a" stroke="#12051f" stroke-width="1.4" stroke-linejoin="round"/></svg>
@@ -137,9 +137,9 @@ body.climax .meters,body.climax .hudTop span{display:none}
 .warn{font-size:15px;font-weight:700;color:var(--yel);margin-top:6px;line-height:1.3}
 </style>
   <footer class="foot">
-    <p class="msg" id="msg">¡Agárralo fuerte y dale!</p>
-    <p class="warn" id="warnTxt">App de humor para mayores de 18. No nos hacemos responsables de pantallas rotas ni de miradas raras en el metro.</p>
-    <p class="legalrow"><button id="legalBtn">Aviso legal</button> · v1.0</p>
+    <p class="msg" id="msg" data-t="tease0">¡Agárralo fuerte y dale!</p>
+    <p class="warn" id="warnTxt" data-t="warn">App de humor para mayores de 18. No nos hacemos responsables de pantallas rotas ni de miradas raras en el metro.</p>
+    <p class="legalrow"><button id="legalBtn" data-t="legal">Aviso legal</button> · v1.0</p>
   </footer>
 </div>
 
@@ -161,19 +161,19 @@ body.climax .meters,body.climax .hudTop span{display:none}
 canvas{position:fixed;inset:0;pointer-events:none;z-index:6}
 </style>
 <div class="over" id="over">
-  <div class="boom" style="font-size:clamp(40px,12vw,60px)">¡Resultado!</div>
-  <div><div class="score" id="fScore">0</div><div class="lbl" data-i="vigores" data-inl>vigores</div></div>
+  <div class="boom" style="font-size:clamp(40px,12vw,60px)" data-t="results">¡Resultado!</div>
+  <div><div class="score" id="fScore">0</div><div class="lbl" data-i="vigores" data-inl data-t="vig">vigores</div></div>
   <div class="grid">
-    <div data-i="extasis"><b id="fTime">0</b><span>seg. hasta el éxtasis</span></div>
-    <div data-i="sacudidas"><b id="fTotal">0</b><span>sacudidas</span></div>
-    <div data-i="ritmo"><b id="fPeak">0</b><span>ritmo máx. (sacudidas/s)</span></div>
-    <div data-i="fuerza"><b id="fForce">0%</b><span>fuerza media</span></div>
-    <div data-i="tecnica"><b id="fTech">0%</b><span>técnica</span></div>
-    <div data-i="constancia"><b id="fCons">0%</b><span>constancia</span></div>
+    <div data-i="extasis"><b id="fTime">0</b><span data-t="r_time">seg. hasta el éxtasis</span></div>
+    <div data-i="sacudidas"><b id="fTotal">0</b><span data-t="r_strokes">sacudidas</span></div>
+    <div data-i="ritmo"><b id="fPeak">0</b><span data-t="r_peak">ritmo máx. (sacudidas/s)</span></div>
+    <div data-i="fuerza"><b id="fForce">0%</b><span data-t="r_force">fuerza media</span></div>
+    <div data-i="tecnica"><b id="fTech">0%</b><span data-t="r_tech">técnica</span></div>
+    <div data-i="constancia"><b id="fCons">0%</b><span data-t="r_cons">constancia</span></div>
   </div>
   <p class="rank" data-i="rango" data-inl><span id="fRank"></span></p>
   <p class="again" id="again"></p>
-  <div class="row2"><button class="btn ghost" id="toArch">Ver archivo</button><button class="btn ghost" id="closeRes">Cerrar</button></div>
+  <div class="row2"><button class="btn ghost" id="toArch" data-t="btn_arch">Ver archivo</button><button class="btn ghost" id="closeRes" data-t="close">Cerrar</button></div>
 </div>
 
 <style>
@@ -227,22 +227,22 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:6}
 .ascroll>*{flex-shrink:0}
 .danger{color:#ffb3d1;border-color:#ff2e93!important}
 </style>
-<div class="over" id="arch" role="dialog" aria-label="Archivo de meneos">
-  <h2>Archivo de meneos</h2>
+<div class="over" id="arch" role="dialog" aria-label="Archivo de meneos" data-ta="a_arch">
+  <h2 data-t="arch_title">Archivo de meneos</h2>
   <div class="hero" data-i="record">
     <svg class="cup" viewBox="0 0 24 24"><path d="M7 3h10v3h3a3 3 0 0 1-3 5 5 5 0 0 1-4 3v3h3v3H8v-3h3v-3a5 5 0 0 1-4-3 3 3 0 0 1-3-5h3z" fill="#ffd60a" stroke="#12051f" stroke-width="1.2" stroke-linejoin="round"/><path d="M7 6H5.5a1.5 1.5 0 0 0 1.6 3M17 6h1.5a1.5 1.5 0 0 1-1.6 3" fill="none" stroke="#12051f" stroke-width="1"/></svg>
-    <div class="hx"><span class="hl">El récord</span><div class="hv"><b id="aBest">0</b><em>vigores</em></div><span class="hd" id="aBestInfo"></span></div>
+    <div class="hx"><span class="hl" data-t="record">El récord</span><div class="hv"><b id="aBest">0</b><em data-t="vig">vigores</em></div><span class="hd" id="aBestInfo"></span></div>
   </div>
   <div class="ascroll" id="ascroll">
   <div class="sum">
-    <div class="k1" data-i="meneos"><b id="aGames">0</b><span>meneos</span><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"><path d="M2 12c3-7 6 7 10 0s7 7 10 0"/></svg></div>
-    <div class="k3" data-i="extasis"><b id="aFast">–</b><span>éxtasis<br>más rápido</span><svg viewBox="0 0 24 24" fill="none" stroke="#ff2e93" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="14" r="7.5"/><path d="M12 14V10M10 3h4"/></svg></div>
-    <div class="k4" data-i="ritmo"><b id="aPeak">0</b><span>mejor ritmo<br>(sacud./s)</span><svg viewBox="0 0 24 24" fill="#c4b5fd"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
+    <div class="k1" data-i="meneos"><b id="aGames">0</b><span data-t="s_games">meneos</span><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"><path d="M2 12c3-7 6 7 10 0s7 7 10 0"/></svg></div>
+    <div class="k3" data-i="extasis"><b id="aFast">–</b><span data-th="s_fast">éxtasis<br>más rápido</span><svg viewBox="0 0 24 24" fill="none" stroke="#ff2e93" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="14" r="7.5"/><path d="M12 14V10M10 3h4"/></svg></div>
+    <div class="k4" data-i="ritmo"><b id="aPeak">0</b><span data-th="s_peak">mejor ritmo<br>(sacud./s)</span><svg viewBox="0 0 24 24" fill="#c4b5fd"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
   </div>
-  <p class="lt">¡Los meneos!</p>
+  <p class="lt" data-t="list">¡Los meneos!</p>
   <div class="list" id="aList"></div>
   </div>
-  <div class="row2"><button class="btn ghost danger" id="aClear">Borrar archivo</button><button class="btn ghost" id="aClose">Cerrar</button></div>
+  <div class="row2"><button class="btn ghost danger" id="aClear" data-t="clear">Borrar archivo</button><button class="btn ghost" id="aClose" data-t="close">Cerrar</button></div>
 </div>
 
 <style>
@@ -263,22 +263,22 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:6}
 .lver{font-size:13px;opacity:.7;margin-top:18px;text-align:center}
 #legal .btn{max-width:440px;margin-bottom:calc(env(safe-area-inset-bottom) + 18px);flex:none}
 </style>
-<div class="over" id="legal" role="dialog" aria-label="Aviso legal">
-  <h2>Aviso legal</h2>
+<div class="over" id="legal" role="dialog" aria-label="Aviso legal" data-ta="legal">
+  <h2 data-t="legal">Aviso legal</h2>
   <div class="lscroll">
-    <h4>Qué es el Meneómetro</h4>
-    <p>Una aplicación de entretenimiento y humor de doble sentido, pensada exclusivamente para mayores de 18 años. No tiene ningún fin sexual, médico ni deportivo: es una broma.</p>
-    <h4>Uso responsable</h4>
-    <p>Sujeta bien el móvil y úsalo en un lugar seguro, lejos de personas, mascotas y objetos frágiles. No nos hacemos responsables de móviles caídos o rotos, lesiones, desperfectos, ni de miradas raras en el metro.</p>
-    <h4>Mediciones</h4>
-    <p>Los vigores, la técnica, la constancia y demás datos se calculan con los sensores del móvil y son orientativos y de broma. No tienen ningún valor científico.</p>
-    <h4>Tus datos</h4>
-    <p>El Meneómetro no pide registro ni recoge datos personales. Los sensores de movimiento solo se usan en tu dispositivo, mientras juegas. El archivo de meneos, el récord y tus ajustes se guardan solo en el navegador de este móvil y no se envían a ningún servidor; puedes borrarlos desde el archivo o eliminando la webapp. Las tipografías se cargan desde Google Fonts, lo que supone una conexión con los servidores de Google.</p>
-    <h4>Propiedad</h4>
-    <p>El nombre, el diseño, las ilustraciones y el código del Meneómetro pertenecen a sus autores. No se permite copiarlos ni distribuirlos sin permiso.</p>
+    <h4 data-t="lg0h">Qué es el Meneómetro</h4>
+    <p data-t="lg0p">Una aplicación de entretenimiento y humor de doble sentido, pensada exclusivamente para mayores de 18 años. No tiene ningún fin sexual, médico ni deportivo: es una broma.</p>
+    <h4 data-t="lg1h">Uso responsable</h4>
+    <p data-t="lg1p">Sujeta bien el móvil y úsalo en un lugar seguro, lejos de personas, mascotas y objetos frágiles. No nos hacemos responsables de móviles caídos o rotos, lesiones, desperfectos, ni de miradas raras en el metro.</p>
+    <h4 data-t="lg2h">Mediciones</h4>
+    <p data-t="lg2p">Los vigores, la técnica, la constancia y demás datos se calculan con los sensores del móvil y son orientativos y de broma. No tienen ningún valor científico.</p>
+    <h4 data-t="lg3h">Tus datos</h4>
+    <p data-t="lg3p">El Meneómetro no pide registro ni recoge datos personales. Los sensores de movimiento solo se usan en tu dispositivo, mientras juegas. El archivo de meneos, el récord y tus ajustes se guardan solo en el navegador de este móvil y no se envían a ningún servidor; puedes borrarlos desde el archivo o eliminando la webapp. Las tipografías se cargan desde Google Fonts, lo que supone una conexión con los servidores de Google.</p>
+    <h4 data-t="lg4h">Propiedad</h4>
+    <p data-t="lg4p">El nombre, el diseño, las ilustraciones y el código del Meneómetro pertenecen a sus autores. No se permite copiarlos ni distribuirlos sin permiso.</p>
     <p class="lver">Meneómetro v1.0 · © 2026</p>
   </div>
-  <button class="btn" id="legalClose">Cerrar</button>
+  <button class="btn" id="legalClose" data-t="close">Cerrar</button>
 </div>
 
 <style>
@@ -302,12 +302,12 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:6}
 .ient p{font-size:15px;line-height:1.45}
 .sheet .btn{flex:none;margin-top:8px}
 </style>
-<div class="over" id="info" role="dialog" aria-label="Qué significa cada dato">
+<div class="over" id="info" role="dialog" aria-label="Qué significa cada dato" data-ta="a_info">
   <div class="sheet">
     <div class="ibig">i</div>
     <h2 id="iTitle"></h2>
     <p id="iText"></p>
-    <button class="btn" id="infoClose">¡Entendido!</button>
+    <button class="btn" id="infoClose" data-t="ok">¡Entendido!</button>
   </div>
 </div>
 
@@ -315,31 +315,245 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:6}
   <img class="logo" src="logo.png" alt="" width="900" height="300">
   <div class="age" id="ageAsk">
     <div class="b18">+18</div>
-    <h3>Solo para adultos</h3>
-    <p>Esta app es humor de doble sentido para mayores de 18 años. ¿Eres mayor de edad?</p>
-    <button class="btn" id="ageYes">SÍ, SOY MAYOR DE 18</button>
-    <button class="btn ghost" id="ageNoBtn">No</button>
+    <h3 data-t="age_title">Solo para adultos</h3>
+    <p data-t="age_text">Esta app es humor de doble sentido para mayores de 18 años. ¿Eres mayor de edad?</p>
+    <button class="btn" id="ageYes" data-t="age_yes">SÍ, SOY MAYOR DE 18</button>
+    <button class="btn ghost" id="ageNoBtn" data-t="age_no">No</button>
   </div>
   <div class="age" id="ageNo">
     <div class="b18">+18</div>
-    <h3>¡Vuelve cuando seas mayor!</h3>
-    <p>El Meneómetro es solo para mayores de 18 años. Mientras tanto, a guardar la muñeca 😉</p>
+    <h3 data-t="ageno_title">¡Vuelve cuando seas mayor!</h3>
+    <p data-t="ageno_text">El Meneómetro es solo para mayores de 18 años. Mientras tanto, a guardar la muñeca 😉</p>
   </div>
   <div class="age" id="ageOk" style="display:none">
-    <p id="permTxt">Un toquecito para despertar el sonido. Lo demás… es cosa de tu muñeca 😏</p>
-    <button class="btn" id="permBtn">¡QUE EMPIECE EL MENEO!</button>
+    <p id="permTxt" data-t="start">Un toquecito para despertar el sonido. Lo demás… es cosa de tu muñeca 😏</p>
+    <button class="btn" id="permBtn" data-t="start_btn">¡QUE EMPIECE EL MENEO!</button>
   </div>
 </div>
 <canvas id="cv"></canvas>
 
 <script>
+// ===== IDIOMAS: se elige solo según el idioma del teléfono =====
+const I18N={
+es:{loc:'es-ES',dec:',',months:['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'],dayDot:false,
+ sub:'Mide la potencia de tus meneos',m_force:'Fuerza',m_tech:'Técnica',m_cons:'Constancia',
+ phrases:['¡Sigue meneando!','Eso es, cogiendo ritmo','¡Uy, que esto se anima!','¡Que no se te escape el móvil!','¡Ya casi, ya casi!','¡¡AGUANTA!!'],
+ ranks:['Mano de seda','Aficionado con ganas','Muñeca de acero','Leyenda del meneo'],
+ cheat:'¡Eh! Girar la muñeca no vale',straight:'¡Más recto, arriba y abajo!',rhythm:'¡Coge un ritmo fijo!',brio:'¡Con más brío!',
+ newrec:' · ¡nuevo récord!',fiu:'¡FIUUUM!',ext:'¡¡ÉXTASIS!!',breathe:n=>`Recupera el aliento… ${n}`,
+ again_res:'Menea otra vez para la revancha',again_main:'¡Menea para la revancha!',
+ tease:['¡Agárralo fuerte y dale!','Tu muñeca te está esperando','¿A qué esperas? ¡Menea!','Sin vergüenza, que nadie mira','Esto no se va a menear solo','¡Demuestra lo que vales!','Calienta la muñeca…','¡Arriba y abajo, campeón!'],
+ warn:'App de humor para mayores de 18. No nos hacemos responsables de pantallas rotas ni de miradas raras en el metro.',
+ legal:'Aviso legal',results:'¡Resultado!',vig:'vigores',r_time:'seg. hasta el éxtasis',r_strokes:'sacudidas',r_peak:'ritmo máx. (sacudidas/s)',r_force:'fuerza media',r_tech:'técnica',r_cons:'constancia',
+ btn_arch:'Ver archivo',close:'Cerrar',arch_title:'Archivo de meneos',record:'El récord',s_games:'meneos',s_fast:'éxtasis<br>más rápido',s_peak:'mejor ritmo<br>(sacud./s)',list:'¡Los meneos!',clear:'Borrar archivo',confirm:'¿Seguro? Toca otra vez',
+ rec_info:(d,t)=>`${d} · éxtasis en ${t} s`,no_rec:'Aún sin récord. ¡A por él!',empty:'Aún no hay meneos archivados. ¡Ponte a ello!',chip_ext:t=>`éxtasis ${t} s`,chip_str:n=>`${n} sacudidas`,unit:' sacudidas/seg',
+ lg:[['Qué es el Meneómetro','Una aplicación de entretenimiento y humor de doble sentido, pensada exclusivamente para mayores de 18 años. No tiene ningún fin sexual, médico ni deportivo: es una broma.'],
+  ['Uso responsable','Sujeta bien el móvil y úsalo en un lugar seguro, lejos de personas, mascotas y objetos frágiles. No nos hacemos responsables de móviles caídos o rotos, lesiones, desperfectos, ni de miradas raras en el metro.'],
+  ['Mediciones','Los vigores, la técnica, la constancia y demás datos se calculan con los sensores del móvil y son orientativos y de broma. No tienen ningún valor científico.'],
+  ['Tus datos','El Meneómetro no pide registro ni recoge datos personales. Los sensores de movimiento solo se usan en tu dispositivo, mientras juegas. El archivo de meneos, el récord y tus ajustes se guardan solo en el navegador de este móvil y no se envían a ningún servidor; puedes borrarlos desde el archivo o eliminando la webapp. Las tipografías se cargan desde Google Fonts, lo que supone una conexión con los servidores de Google.'],
+  ['Propiedad','El nombre, el diseño, las ilustraciones y el código del Meneómetro pertenecen a sus autores. No se permite copiarlos ni distribuirlos sin permiso.']],
+ ok:'¡Entendido!',age_title:'Solo para adultos',age_text:'Esta app es humor de doble sentido para mayores de 18 años. ¿Eres mayor de edad?',age_yes:'SÍ, SOY MAYOR DE 18',age_no:'No',
+ ageno_title:'¡Vuelve cuando seas mayor!',ageno_text:'El Meneómetro es solo para mayores de 18 años. Mientras tanto, a guardar la muñeca 😉',
+ start:'Un toquecito para despertar el sonido. Lo demás… es cosa de tu muñeca 😏',start_perm:'Un toquecito para despertar el sonido y los sensores. Lo demás… es cosa de tu muñeca 😏',start_btn:'¡QUE EMPIECE EL MENEO!',
+ emb:'Aquí dentro el sensor está bloqueado. Ábrelo en Safari o Chrome.',perm_denied:'Sin permiso no hay meneo. Recarga la página y acepta.',perm_fail:'No se pudo activar el sensor. ¿Estás abriendo la página por HTTPS?',no_sensor:'No detecto el sensor. Ábrelo desde el móvil y por HTTPS.',
+ what:'Qué es: ',a_arch:'Archivo de meneos',a_on:'Sonido activado',a_off:'Sonido desactivado',a_info:'Qué significa cada dato',alt_thermo:'Termómetro del Meneómetro',
+ info:{vigores:['Vigores','La puntuación de cada meneo. Gana más quien llega antes al éxtasis, y suman extra la técnica, la fuerza, la constancia y el ritmo. Pasar de 1000 es de leyenda.'],
+  extasis:['Éxtasis','Los segundos desde la primera sacudida hasta llenar el termómetro. Es lo que más cuenta para los vigores: cuanto más rápido, mejor.'],
+  sacudidas:['Sacudidas','Cada ida y vuelta completa del móvil, arriba y abajo. Es un dato curioso: por sí solo no da vigores.'],
+  ritmo:['Ritmo','Las sacudidas por segundo. El ritmo máximo es tu mejor racha, y cada punto suma 10 vigores.'],
+  fuerza:['Fuerza','Lo rápido que mueves el móvil en cada sacudida. A más fuerza, más sube el termómetro con cada una y más vigores al final.'],
+  tecnica:['Técnica','Lo bien hecho que está el movimiento: arriba y abajo, en vertical y en línea recta, sin hacer arco con la muñeca. Con buena técnica el termómetro sube más rápido y tus vigores se multiplican. Ojo: girar la muñeca sin desplazar el móvil no cuela.'],
+  constancia:['Constancia','Lo regular que es tu ritmo. Si tardas siempre lo mismo entre sacudida y sacudida, sube; si vas a trompicones, baja.'],
+  rango:['Rango','Tu título según los vigores: Mano de seda (menos de 400), Aficionado con ganas (desde 400), Muñeca de acero (desde 700) y Leyenda del meneo (1000 o más).'],
+  meneos:['Meneos','Cada partida completa, desde la primera sacudida hasta el éxtasis.'],
+  record:['El récord','El meneo con más vigores guardado en este móvil. Vale para todos los que lo usen: ¡a por él!']}},
+
+ca:{loc:'ca-ES',dec:',',months:['gen','febr','març','abr','maig','juny','jul','ag','set','oct','nov','des'],dayDot:false,
+ sub:'Mesura la potència dels teus meneigs',m_force:'Força',m_tech:'Tècnica',m_cons:'Constància',
+ phrases:['Continua menejant!','Això és, agafant ritme','Ui, que això s\'anima!','Que no se t\'escapi el mòbil!','Ja gairebé, ja gairebé!','AGUANTA!!'],
+ ranks:['Mà de seda','Aficionat amb ganes','Canell d\'acer','Llegenda del meneig'],
+ cheat:'Ep! Girar el canell no val',straight:'Més recte, amunt i avall!',rhythm:'Agafa un ritme fix!',brio:'Amb més empenta!',
+ newrec:' · nou rècord!',fiu:'FIUUUM!',ext:'ÈXTASI!!',breathe:n=>`Recupera l'alè… ${n}`,
+ again_res:'Meneja un altre cop per a la revenja',again_main:'Meneja per a la revenja!',
+ tease:['Agafa\'l fort i som-hi!','El teu canell t\'està esperant','A què esperes? Meneja!','Sense vergonya, que ningú mira','Això no es menejarà sol','Demostra el que vals!','Escalfa el canell…','Amunt i avall, campió!'],
+ warn:'App d\'humor per a majors de 18 anys. No ens fem responsables de pantalles trencades ni de mirades estranyes al metro.',
+ legal:'Avís legal',results:'Resultat!',vig:'vigors',r_time:'seg. fins a l\'èxtasi',r_strokes:'sacsejades',r_peak:'ritme màx. (sacsejades/s)',r_force:'força mitjana',r_tech:'tècnica',r_cons:'constància',
+ btn_arch:'Veure arxiu',close:'Tancar',arch_title:'Arxiu de meneigs',record:'El rècord',s_games:'meneigs',s_fast:'èxtasi<br>més ràpid',s_peak:'millor ritme<br>(sacs./s)',list:'Els meneigs!',clear:'Esborrar arxiu',confirm:'Segur? Toca un altre cop',
+ rec_info:(d,t)=>`${d} · èxtasi en ${t} s`,no_rec:'Encara sense rècord. A per ell!',empty:'Encara no hi ha meneigs arxivats. Posa-t\'hi!',chip_ext:t=>`èxtasi ${t} s`,chip_str:n=>`${n} sacsejades`,unit:' sacsejades/seg',
+ lg:[['Què és el Meneómetro','Una aplicació d\'entreteniment i humor de doble sentit, pensada exclusivament per a majors de 18 anys. No té cap finalitat sexual, mèdica ni esportiva: és una broma.'],
+  ['Ús responsable','Subjecta bé el mòbil i fes-lo servir en un lloc segur, lluny de persones, mascotes i objectes fràgils. No ens fem responsables de mòbils caiguts o trencats, lesions, desperfectes ni de mirades estranyes al metro.'],
+  ['Mesures','Els vigors, la tècnica, la constància i la resta de dades es calculen amb els sensors del mòbil i són orientatius i de broma. No tenen cap valor científic.'],
+  ['Les teves dades','El Meneómetro no demana registre ni recull dades personals. Els sensors de moviment només s\'utilitzen al teu dispositiu, mentre jugues. L\'arxiu de meneigs, el rècord i els teus ajustos es desen només al navegador d\'aquest mòbil i no s\'envien a cap servidor; pots esborrar-los des de l\'arxiu o eliminant la webapp. Les tipografies es carreguen des de Google Fonts, cosa que suposa una connexió amb els servidors de Google.'],
+  ['Propietat','El nom, el disseny, les il·lustracions i el codi del Meneómetro pertanyen als seus autors. No es permet copiar-los ni distribuir-los sense permís.']],
+ ok:'Entesos!',age_title:'Només per a adults',age_text:'Aquesta app és humor de doble sentit per a majors de 18 anys. Ets major d\'edat?',age_yes:'SÍ, SÓC MAJOR DE 18',age_no:'No',
+ ageno_title:'Torna quan siguis gran!',ageno_text:'El Meneómetro és només per a majors de 18 anys. Mentrestant, a guardar el canell 😉',
+ start:'Un copet per despertar el so. La resta… és cosa del teu canell 😏',start_perm:'Un copet per despertar el so i els sensors. La resta… és cosa del teu canell 😏',start_btn:'QUE COMENCI EL MENEIG!',
+ emb:'Aquí dins el sensor està bloquejat. Obre-ho a Safari o Chrome.',perm_denied:'Sense permís no hi ha meneig. Recarrega la pàgina i accepta.',perm_fail:'No s\'ha pogut activar el sensor. Estàs obrint la pàgina per HTTPS?',no_sensor:'No detecto el sensor. Obre-ho des del mòbil i per HTTPS.',
+ what:'Què és: ',a_arch:'Arxiu de meneigs',a_on:'So activat',a_off:'So desactivat',a_info:'Què vol dir cada dada',alt_thermo:'Termòmetre del Meneómetro',
+ info:{vigores:['Vigors','La puntuació de cada meneig. Guanya més qui arriba abans a l\'èxtasi, i sumen extra la tècnica, la força, la constància i el ritme. Passar de 1000 és de llegenda.'],
+  extasis:['Èxtasi','Els segons des de la primera sacsejada fins a omplir el termòmetre. És el que més compta per als vigors: com més ràpid, millor.'],
+  sacudidas:['Sacsejades','Cada anada i tornada completa del mòbil, amunt i avall. És una dada curiosa: per si sola no dona vigors.'],
+  ritmo:['Ritme','Les sacsejades per segon. El ritme màxim és la teva millor ratxa, i cada punt suma 10 vigors.'],
+  fuerza:['Força','La velocitat amb què mous el mòbil a cada sacsejada. Com més força, més puja el termòmetre amb cada una i més vigors al final.'],
+  tecnica:['Tècnica','Com de ben fet està el moviment: amunt i avall, en vertical i en línia recta, sense fer arc amb el canell. Amb bona tècnica el termòmetre puja més ràpid i els teus vigors es multipliquen. Compte: girar el canell sense desplaçar el mòbil no cola.'],
+  constancia:['Constància','Com de regular és el teu ritme. Si tardes sempre el mateix entre sacsejada i sacsejada, puja; si vas a batzegades, baixa.'],
+  rango:['Rang','El teu títol segons els vigors: Mà de seda (menys de 400), Aficionat amb ganes (des de 400), Canell d\'acer (des de 700) i Llegenda del meneig (1000 o més).'],
+  meneos:['Meneigs','Cada partida completa, des de la primera sacsejada fins a l\'èxtasi.'],
+  record:['El rècord','El meneig amb més vigors desat en aquest mòbil. Val per a tothom qui el faci servir: a per ell!']}},
+
+en:{loc:'en-GB',dec:'.',months:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],dayDot:false,
+ sub:'Measure the power of your shakes',m_force:'Strength',m_tech:'Technique',m_cons:'Consistency',
+ phrases:['Keep shaking!','That\'s it, finding the rhythm','Ooh, things are heating up!','Don\'t let go of the phone!','Almost there, almost there!','HOLD ON!!'],
+ ranks:['Silky hands','Eager amateur','Wrist of steel','Shake legend'],
+ cheat:'Hey! Twisting your wrist doesn\'t count',straight:'Straighter, up and down!',rhythm:'Keep a steady rhythm!',brio:'Put some muscle into it!',
+ newrec:' · new record!',fiu:'WHOOOSH!',ext:'CLIMAX!!',breathe:n=>`Catch your breath… ${n}`,
+ again_res:'Shake again for a rematch',again_main:'Shake for a rematch!',
+ tease:['Grip it tight and go!','Your wrist is waiting','What are you waiting for? Shake it!','No shame, nobody\'s watching','It won\'t shake itself','Show us what you\'ve got!','Warm up that wrist…','Up and down, champ!'],
+ warn:'Humour app for adults (18+). We\'re not responsible for cracked screens or funny looks on the bus.',
+ legal:'Legal notice',results:'Results!',vig:'vigor',r_time:'sec. to climax',r_strokes:'strokes',r_peak:'max. pace (strokes/s)',r_force:'avg. strength',r_tech:'technique',r_cons:'consistency',
+ btn_arch:'View archive',close:'Close',arch_title:'Shake archive',record:'The record',s_games:'shakes',s_fast:'fastest<br>climax',s_peak:'best pace<br>(strokes/s)',list:'The shakes!',clear:'Clear archive',confirm:'Sure? Tap again',
+ rec_info:(d,t)=>`${d} · climax in ${t} s`,no_rec:'No record yet. Go for it!',empty:'No shakes saved yet. Get to it!',chip_ext:t=>`climax ${t} s`,chip_str:n=>`${n} strokes`,unit:' strokes/sec',
+ lg:[['What the Meneómetro is','An entertainment app full of innuendo, designed exclusively for adults over 18. It has no sexual, medical or sporting purpose: it\'s a joke.'],
+  ['Responsible use','Hold your phone firmly and use it somewhere safe, away from people, pets and fragile objects. We\'re not responsible for dropped or broken phones, injuries, damage, or funny looks on the bus.'],
+  ['Measurements','Vigor, technique, consistency and the other stats are calculated with your phone\'s sensors and are approximate and just for fun. They have no scientific value.'],
+  ['Your data','The Meneómetro requires no sign-up and collects no personal data. The motion sensors are only used on your device while you play. The shake archive, the record and your settings are stored only in this phone\'s browser and are never sent to any server; you can delete them from the archive or by removing the web app. Fonts are loaded from Google Fonts, which involves a connection to Google\'s servers.'],
+  ['Ownership','The name, design, illustrations and code of the Meneómetro belong to their authors. Copying or distributing them without permission is not allowed.']],
+ ok:'Got it!',age_title:'Adults only',age_text:'This app is cheeky humour for adults over 18. Are you of legal age?',age_yes:'YES, I\'M OVER 18',age_no:'No',
+ ageno_title:'Come back when you\'re older!',ageno_text:'The Meneómetro is for adults over 18 only. Until then, rest that wrist 😉',
+ start:'One little tap to wake up the sound. The rest… is up to your wrist 😏',start_perm:'One little tap to wake up the sound and sensors. The rest… is up to your wrist 😏',start_btn:'LET THE SHAKING BEGIN!',
+ emb:'The sensor is blocked in here. Open it in Safari or Chrome.',perm_denied:'No permission, no shaking. Reload the page and accept.',perm_fail:'Couldn\'t activate the sensor. Are you opening the page over HTTPS?',no_sensor:'Can\'t detect the sensor. Open it on your phone over HTTPS.',
+ what:'What is: ',a_arch:'Shake archive',a_on:'Sound on',a_off:'Sound off',a_info:'What each stat means',alt_thermo:'Meneómetro thermometer',
+ info:{vigores:['Vigor','Your score for each shake. The faster you reach the climax, the more you get, with bonus points for technique, strength, consistency and pace. Over 1000 is legendary.'],
+  extasis:['Climax','Seconds from the first stroke until the thermometer is full. It counts the most towards your vigor: the faster, the better.'],
+  sacudidas:['Strokes','Each complete up-and-down movement of the phone. Just a fun fact: on its own it gives no vigor.'],
+  ritmo:['Pace','Strokes per second. Max pace is your best streak, and each point adds 10 vigor.'],
+  fuerza:['Strength','How fast you move the phone on each stroke. More strength makes the thermometer rise more with each one, and gives more vigor at the end.'],
+  tecnica:['Technique','How well you move: up and down, vertical and in a straight line, without swinging your wrist in an arc. Good technique makes the thermometer rise faster and multiplies your vigor. Careful: twisting your wrist without moving the phone fools nobody.'],
+  constancia:['Consistency','How steady your rhythm is. If the time between strokes is always the same, it goes up; if you\'re all over the place, it goes down.'],
+  rango:['Rank','Your title based on vigor: Silky hands (under 400), Eager amateur (400+), Wrist of steel (700+) and Shake legend (1000 or more).'],
+  meneos:['Shakes','Each complete game, from the first stroke to the climax.'],
+  record:['The record','The shake with the most vigor saved on this phone. It\'s for everyone who uses it: go for it!']}},
+
+fr:{loc:'fr-FR',dec:',',months:['janv','févr','mars','avr','mai','juin','juil','août','sept','oct','nov','déc'],dayDot:false,
+ sub:'Mesure la puissance de tes secousses',m_force:'Force',m_tech:'Technique',m_cons:'Régularité',
+ phrases:['Continue de secouer !','C\'est ça, tu prends le rythme','Oh là là, ça s\'emballe !','Ne lâche pas le téléphone !','Presque, presque !','TIENS BON !!'],
+ ranks:['Main de velours','Amateur motivé','Poignet d\'acier','Légende de la secousse'],
+ cheat:'Hé ! Tourner le poignet, ça ne compte pas',straight:'Plus droit, de haut en bas !',rhythm:'Garde un rythme régulier !',brio:'Mets-y plus d\'énergie !',
+ newrec:' · nouveau record !',fiu:'FIUUUM !',ext:'EXTASE !!',breathe:n=>`Reprends ton souffle… ${n}`,
+ again_res:'Secoue encore pour la revanche',again_main:'Secoue pour la revanche !',
+ tease:['Tiens-le bien et vas-y !','Ton poignet t\'attend','Qu\'attends-tu ? Secoue !','Pas de honte, personne ne regarde','Ça ne va pas se secouer tout seul','Montre ce que tu vaux !','Échauffe ton poignet…','De haut en bas, champion !'],
+ warn:'Appli d\'humour pour les plus de 18 ans. Nous ne sommes pas responsables des écrans cassés ni des regards bizarres dans le métro.',
+ legal:'Mentions légales',results:'Résultat !',vig:'vigueur',r_time:'s jusqu\'à l\'extase',r_strokes:'secousses',r_peak:'rythme max. (secousses/s)',r_force:'force moyenne',r_tech:'technique',r_cons:'régularité',
+ btn_arch:'Voir l\'archive',close:'Fermer',arch_title:'Archive des séances',record:'Le record',s_games:'séances',s_fast:'extase la<br>plus rapide',s_peak:'meilleur rythme<br>(secous./s)',list:'Les séances !',clear:'Effacer l\'archive',confirm:'Sûr ? Touche encore',
+ rec_info:(d,t)=>`${d} · extase en ${t} s`,no_rec:'Pas encore de record. À toi de jouer !',empty:'Aucune séance archivée. Au boulot !',chip_ext:t=>`extase ${t} s`,chip_str:n=>`${n} secousses`,unit:' secousses/s',
+ lg:[['Qu\'est-ce que le Meneómetro','Une application de divertissement et d\'humour à double sens, conçue exclusivement pour les plus de 18 ans. Elle n\'a aucune finalité sexuelle, médicale ni sportive : c\'est une blague.'],
+  ['Utilisation responsable','Tiens bien ton téléphone et utilise-le dans un endroit sûr, loin des personnes, des animaux et des objets fragiles. Nous ne sommes pas responsables des téléphones tombés ou cassés, des blessures, des dégâts ni des regards bizarres dans le métro.'],
+  ['Mesures','La vigueur, la technique, la régularité et les autres données sont calculées avec les capteurs du téléphone ; elles sont approximatives et pour rire. Elles n\'ont aucune valeur scientifique.'],
+  ['Tes données','Le Meneómetro ne demande aucune inscription et ne collecte aucune donnée personnelle. Les capteurs de mouvement ne sont utilisés que sur ton appareil, pendant que tu joues. L\'archive des séances, le record et tes réglages sont enregistrés uniquement dans le navigateur de ce téléphone et ne sont envoyés à aucun serveur ; tu peux les effacer depuis l\'archive ou en supprimant la webapp. Les polices sont chargées depuis Google Fonts, ce qui implique une connexion aux serveurs de Google.'],
+  ['Propriété','Le nom, le design, les illustrations et le code du Meneómetro appartiennent à leurs auteurs. Il est interdit de les copier ou de les diffuser sans autorisation.']],
+ ok:'Compris !',age_title:'Réservé aux adultes',age_text:'Cette appli est de l\'humour à double sens pour les plus de 18 ans. Es-tu majeur ?',age_yes:'OUI, J\'AI PLUS DE 18 ANS',age_no:'Non',
+ ageno_title:'Reviens quand tu seras grand !',ageno_text:'Le Meneómetro est réservé aux plus de 18 ans. En attendant, repose ton poignet 😉',
+ start:'Une petite touche pour réveiller le son. Le reste… c\'est l\'affaire de ton poignet 😏',start_perm:'Une petite touche pour réveiller le son et les capteurs. Le reste… c\'est l\'affaire de ton poignet 😏',start_btn:'QUE LA SECOUSSE COMMENCE !',
+ emb:'Ici, le capteur est bloqué. Ouvre-le dans Safari ou Chrome.',perm_denied:'Sans autorisation, pas de secousse. Recharge la page et accepte.',perm_fail:'Impossible d\'activer le capteur. Ouvres-tu la page en HTTPS ?',no_sensor:'Capteur introuvable. Ouvre-le depuis ton téléphone et en HTTPS.',
+ what:'C\'est quoi : ',a_arch:'Archive des séances',a_on:'Son activé',a_off:'Son désactivé',a_info:'Ce que signifie chaque donnée',alt_thermo:'Thermomètre du Meneómetro',
+ info:{vigores:['Vigueur','Le score de chaque séance. Plus tu atteins vite l\'extase, plus tu gagnes, avec des bonus pour la technique, la force, la régularité et le rythme. Dépasser 1000, c\'est légendaire.'],
+  extasis:['Extase','Les secondes entre la première secousse et le thermomètre plein. C\'est ce qui compte le plus pour la vigueur : plus c\'est rapide, mieux c\'est.'],
+  sacudidas:['Secousses','Chaque aller-retour complet du téléphone, de haut en bas. Simple curiosité : à elles seules, elles ne donnent pas de vigueur.'],
+  ritmo:['Rythme','Les secousses par seconde. Le rythme max. est ta meilleure série, et chaque point ajoute 10 de vigueur.'],
+  fuerza:['Force','La vitesse à laquelle tu bouges le téléphone à chaque secousse. Plus de force, plus le thermomètre monte à chaque fois et plus de vigueur à la fin.'],
+  tecnica:['Technique','La qualité du mouvement : de haut en bas, à la verticale et en ligne droite, sans faire d\'arc avec le poignet. Avec une bonne technique, le thermomètre monte plus vite et ta vigueur est multipliée. Attention : tourner le poignet sans déplacer le téléphone, ça ne marche pas.'],
+  constancia:['Régularité','La régularité de ton rythme. Si tu mets toujours le même temps entre deux secousses, elle monte ; si tu y vas par à-coups, elle baisse.'],
+  rango:['Rang','Ton titre selon ta vigueur : Main de velours (moins de 400), Amateur motivé (dès 400), Poignet d\'acier (dès 700) et Légende de la secousse (1000 ou plus).'],
+  meneos:['Séances','Chaque partie complète, de la première secousse jusqu\'à l\'extase.'],
+  record:['Le record','La séance avec le plus de vigueur enregistrée sur ce téléphone. Il vaut pour tous ceux qui l\'utilisent : à toi de le battre !']}},
+
+de:{loc:'de-DE',dec:',',months:['Jan.','Feb.','März','Apr.','Mai','Juni','Juli','Aug.','Sept.','Okt.','Nov.','Dez.'],dayDot:true,
+ sub:'Miss die Power deiner Handarbeit',m_force:'Kraft',m_tech:'Technik',m_cons:'Konstanz',
+ phrases:['Weiterschütteln!','Genau so, du findest den Rhythmus','Uiii, jetzt geht\'s los!','Lass das Handy nicht los!','Gleich, gleich!','DURCHHALTEN!!'],
+ ranks:['Samthand','Eifriger Amateur','Handgelenk aus Stahl','Schüttel-Legende'],
+ cheat:'He! Handgelenk drehen gilt nicht',straight:'Gerader, rauf und runter!',rhythm:'Halte einen festen Rhythmus!',brio:'Mehr Schwung!',
+ newrec:' · neuer Rekord!',fiu:'FIUUUM!',ext:'EKSTASE!!',breathe:n=>`Atem holen… ${n}`,
+ again_res:'Schüttle erneut für die Revanche',again_main:'Schüttle für die Revanche!',
+ tease:['Fest packen und los!','Dein Handgelenk wartet schon','Worauf wartest du? Schüttel!','Keine Scham, keiner schaut','Das schüttelt sich nicht von allein','Zeig, was du drauf hast!','Wärm dein Handgelenk auf…','Rauf und runter, Champion!'],
+ warn:'Humor-App ab 18. Wir haften nicht für kaputte Displays oder komische Blicke in der U-Bahn.',
+ legal:'Rechtliches',results:'Ergebnis!',vig:'Power',r_time:'Sek. bis zur Ekstase',r_strokes:'Stöße',r_peak:'max. Tempo (Stöße/s)',r_force:'Ø Kraft',r_tech:'Technik',r_cons:'Konstanz',
+ btn_arch:'Archiv ansehen',close:'Schließen',arch_title:'Runden-Archiv',record:'Der Rekord',s_games:'Runden',s_fast:'schnellste<br>Ekstase',s_peak:'bestes Tempo<br>(Stöße/s)',list:'Die Runden!',clear:'Archiv löschen',confirm:'Sicher? Nochmal tippen',
+ rec_info:(d,t)=>`${d} · Ekstase in ${t} s`,no_rec:'Noch kein Rekord. Los geht\'s!',empty:'Noch keine Runden gespeichert. Ran ans Werk!',chip_ext:t=>`Ekstase ${t} s`,chip_str:n=>`${n} Stöße`,unit:' Stöße/s',
+ lg:[['Was ist das Meneómetro','Eine Unterhaltungs-App mit zweideutigem Humor, ausschließlich für Erwachsene ab 18 Jahren. Sie hat keinen sexuellen, medizinischen oder sportlichen Zweck: Sie ist ein Witz.'],
+  ['Verantwortungsvolle Nutzung','Halte dein Handy gut fest und nutze die App an einem sicheren Ort, fern von Menschen, Haustieren und zerbrechlichen Gegenständen. Wir haften nicht für heruntergefallene oder kaputte Handys, Verletzungen, Schäden oder komische Blicke in der U-Bahn.'],
+  ['Messungen','Power, Technik, Konstanz und die übrigen Werte werden mit den Sensoren des Handys berechnet und sind nur ungefähr und zum Spaß. Sie haben keinerlei wissenschaftlichen Wert.'],
+  ['Deine Daten','Das Meneómetro verlangt keine Registrierung und sammelt keine personenbezogenen Daten. Die Bewegungssensoren werden nur auf deinem Gerät genutzt, während du spielst. Das Runden-Archiv, der Rekord und deine Einstellungen werden nur im Browser dieses Handys gespeichert und an keinen Server gesendet; du kannst sie im Archiv oder durch Entfernen der Web-App löschen. Die Schriften werden von Google Fonts geladen, was eine Verbindung zu Servern von Google bedeutet.'],
+  ['Eigentum','Name, Design, Illustrationen und Code des Meneómetro gehören ihren Urhebern. Kopieren oder Verbreiten ohne Erlaubnis ist nicht gestattet.']],
+ ok:'Verstanden!',age_title:'Nur für Erwachsene',age_text:'Diese App ist zweideutiger Humor für Erwachsene ab 18. Bist du volljährig?',age_yes:'JA, ICH BIN ÜBER 18',age_no:'Nein',
+ ageno_title:'Komm wieder, wenn du groß bist!',ageno_text:'Das Meneómetro ist nur für Erwachsene ab 18. Bis dahin: Handgelenk schonen 😉',
+ start:'Einmal kurz tippen, um den Ton zu wecken. Der Rest… ist Sache deines Handgelenks 😏',start_perm:'Einmal kurz tippen, um Ton und Sensoren zu wecken. Der Rest… ist Sache deines Handgelenks 😏',start_btn:'LASS DAS SCHÜTTELN BEGINNEN!',
+ emb:'Hier drin ist der Sensor gesperrt. Öffne es in Safari oder Chrome.',perm_denied:'Ohne Erlaubnis kein Schütteln. Lade die Seite neu und stimme zu.',perm_fail:'Der Sensor konnte nicht aktiviert werden. Öffnest du die Seite über HTTPS?',no_sensor:'Kein Sensor gefunden. Öffne es auf dem Handy und über HTTPS.',
+ what:'Was ist: ',a_arch:'Runden-Archiv',a_on:'Ton an',a_off:'Ton aus',a_info:'Was jeder Wert bedeutet',alt_thermo:'Thermometer des Meneómetro',
+ info:{vigores:['Power','Die Punktzahl jeder Runde. Wer schneller zur Ekstase kommt, bekommt mehr, und Technik, Kraft, Konstanz und Tempo geben Extrapunkte. Über 1000 ist legendär.'],
+  extasis:['Ekstase','Die Sekunden vom ersten Stoß, bis das Thermometer voll ist. Das zählt am meisten für die Power: je schneller, desto besser.'],
+  sacudidas:['Stöße','Jede vollständige Auf-und-ab-Bewegung des Handys. Nur ein lustiger Wert: allein bringt er keine Power.'],
+  ritmo:['Tempo','Stöße pro Sekunde. Das max. Tempo ist deine beste Serie, und jeder Punkt bringt 10 Power.'],
+  fuerza:['Kraft','Wie schnell du das Handy bei jedem Stoß bewegst. Mehr Kraft lässt das Thermometer bei jedem Stoß stärker steigen und bringt am Ende mehr Power.'],
+  tecnica:['Technik','Wie sauber die Bewegung ist: rauf und runter, senkrecht und in gerader Linie, ohne Bogen aus dem Handgelenk. Mit guter Technik steigt das Thermometer schneller und deine Power wird multipliziert. Achtung: Handgelenk drehen, ohne das Handy zu bewegen, zählt nicht.'],
+  constancia:['Konstanz','Wie gleichmäßig dein Rhythmus ist. Brauchst du zwischen den Stößen immer gleich lang, steigt sie; gehst du ruckartig vor, sinkt sie.'],
+  rango:['Rang','Dein Titel nach Power: Samthand (unter 400), Eifriger Amateur (ab 400), Handgelenk aus Stahl (ab 700) und Schüttel-Legende (1000 oder mehr).'],
+  meneos:['Runden','Jedes komplette Spiel, vom ersten Stoß bis zur Ekstase.'],
+  record:['Der Rekord','Die Runde mit der meisten Power, die auf diesem Handy gespeichert ist. Er gilt für alle, die es benutzen: Schlag ihn!']}},
+
+it:{loc:'it-IT',dec:',',months:['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'],dayDot:false,
+ sub:'Misura la potenza delle tue scosse',m_force:'Forza',m_tech:'Tecnica',m_cons:'Costanza',
+ phrases:['Continua a scuotere!','Ecco, stai prendendo il ritmo','Uh, qui si scalda!','Non farti scappare il telefono!','Ci siamo quasi, quasi!','RESISTI!!'],
+ ranks:['Mano di seta','Dilettante volenteroso','Polso d\'acciaio','Leggenda della scossa'],
+ cheat:'Ehi! Girare il polso non vale',straight:'Più dritto, su e giù!',rhythm:'Tieni un ritmo costante!',brio:'Con più grinta!',
+ newrec:' · nuovo record!',fiu:'FIUUUM!',ext:'ESTASI!!',breathe:n=>`Riprendi fiato… ${n}`,
+ again_res:'Scuoti di nuovo per la rivincita',again_main:'Scuoti per la rivincita!',
+ tease:['Afferralo forte e vai!','Il tuo polso ti aspetta','Che aspetti? Scuoti!','Senza vergogna, nessuno guarda','Non si scuote da solo','Fai vedere quanto vali!','Scalda il polso…','Su e giù, campione!'],
+ warn:'App umoristica per maggiori di 18 anni. Non siamo responsabili di schermi rotti né di sguardi strani in metropolitana.',
+ legal:'Note legali',results:'Risultato!',vig:'vigore',r_time:'sec. fino all\'estasi',r_strokes:'scosse',r_peak:'ritmo max. (scosse/s)',r_force:'forza media',r_tech:'tecnica',r_cons:'costanza',
+ btn_arch:'Vedi archivio',close:'Chiudi',arch_title:'Archivio delle sessioni',record:'Il record',s_games:'sessioni',s_fast:'estasi<br>più rapida',s_peak:'miglior ritmo<br>(scosse/s)',list:'Le sessioni!',clear:'Cancella archivio',confirm:'Sicuro? Tocca di nuovo',
+ rec_info:(d,t)=>`${d} · estasi in ${t} s`,no_rec:'Ancora nessun record. Vai a prenderlo!',empty:'Ancora nessuna sessione archiviata. Al lavoro!',chip_ext:t=>`estasi ${t} s`,chip_str:n=>`${n} scosse`,unit:' scosse/s',
+ lg:[['Che cos\'è il Meneómetro','Un\'applicazione di intrattenimento e umorismo a doppio senso, pensata esclusivamente per maggiori di 18 anni. Non ha alcuno scopo sessuale, medico né sportivo: è uno scherzo.'],
+  ['Uso responsabile','Tieni bene il telefono e usalo in un luogo sicuro, lontano da persone, animali e oggetti fragili. Non siamo responsabili di telefoni caduti o rotti, lesioni, danni né di sguardi strani in metropolitana.'],
+  ['Misurazioni','Il vigore, la tecnica, la costanza e gli altri dati sono calcolati con i sensori del telefono e sono indicativi e per scherzo. Non hanno alcun valore scientifico.'],
+  ['I tuoi dati','Il Meneómetro non richiede registrazione né raccoglie dati personali. I sensori di movimento sono usati solo sul tuo dispositivo, mentre giochi. L\'archivio delle sessioni, il record e le tue impostazioni sono salvati solo nel browser di questo telefono e non vengono inviati a nessun server; puoi cancellarli dall\'archivio o eliminando la webapp. I caratteri vengono caricati da Google Fonts, il che comporta una connessione ai server di Google.'],
+  ['Proprietà','Il nome, il design, le illustrazioni e il codice del Meneómetro appartengono ai loro autori. Non è consentito copiarli né distribuirli senza permesso.']],
+ ok:'Capito!',age_title:'Solo per adulti',age_text:'Questa app è umorismo a doppio senso per maggiori di 18 anni. Sei maggiorenne?',age_yes:'SÌ, HO PIÙ DI 18 ANNI',age_no:'No',
+ ageno_title:'Torna quando sarai grande!',ageno_text:'Il Meneómetro è solo per maggiori di 18 anni. Nel frattempo, riposa il polso 😉',
+ start:'Un tocchetto per svegliare il suono. Il resto… è affare del tuo polso 😏',start_perm:'Un tocchetto per svegliare il suono e i sensori. Il resto… è affare del tuo polso 😏',start_btn:'CHE LA SCOSSA ABBIA INIZIO!',
+ emb:'Qui dentro il sensore è bloccato. Aprilo in Safari o Chrome.',perm_denied:'Senza permesso niente scosse. Ricarica la pagina e accetta.',perm_fail:'Impossibile attivare il sensore. Stai aprendo la pagina in HTTPS?',no_sensor:'Sensore non rilevato. Aprilo dal telefono e in HTTPS.',
+ what:'Cos\'è: ',a_arch:'Archivio delle sessioni',a_on:'Audio attivo',a_off:'Audio disattivato',a_info:'Cosa significa ogni dato',alt_thermo:'Termometro del Meneómetro',
+ info:{vigores:['Vigore','Il punteggio di ogni sessione. Guadagna di più chi arriva prima all\'estasi, e danno punti extra la tecnica, la forza, la costanza e il ritmo. Superare 1000 è da leggenda.'],
+  extasis:['Estasi','I secondi dalla prima scossa fino a riempire il termometro. È ciò che conta di più per il vigore: più è rapido, meglio è.'],
+  sacudidas:['Scosse','Ogni andata e ritorno completo del telefono, su e giù. È un dato curioso: da solo non dà vigore.'],
+  ritmo:['Ritmo','Le scosse al secondo. Il ritmo massimo è la tua serie migliore, e ogni punto aggiunge 10 di vigore.'],
+  fuerza:['Forza','La velocità con cui muovi il telefono a ogni scossa. Più forza, più sale il termometro con ognuna e più vigore alla fine.'],
+  tecnica:['Tecnica','Quanto è fatto bene il movimento: su e giù, in verticale e in linea retta, senza fare un arco con il polso. Con una buona tecnica il termometro sale più in fretta e il tuo vigore si moltiplica. Attenzione: girare il polso senza spostare il telefono non funziona.'],
+  constancia:['Costanza','Quanto è regolare il tuo ritmo. Se impieghi sempre lo stesso tempo tra una scossa e l\'altra, sale; se vai a strattoni, scende.'],
+  rango:['Grado','Il tuo titolo in base al vigore: Mano di seta (meno di 400), Dilettante volenteroso (da 400), Polso d\'acciaio (da 700) e Leggenda della scossa (1000 o più).'],
+  meneos:['Sessioni','Ogni partita completa, dalla prima scossa fino all\'estasi.'],
+  record:['Il record','La sessione con più vigore salvata su questo telefono. Vale per tutti quelli che lo usano: vai a batterlo!']}}
+};
+const LANG=(()=>{const L=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'es']);
+  for(const l of L){let c=String(l).toLowerCase().slice(0,2);if(c==='va')c='ca';if(c==='gl'||c==='eu')c='es';if(I18N[c])return c}
+  return 'en'})();
+const T=I18N[LANG];
+document.documentElement.lang=LANG;
+
+</script>
+<script>
 {
 const $=id=>document.getElementById(id);
+// textos de la interfaz en el idioma del teléfono
+document.querySelectorAll('[data-t]').forEach(e=>{const k=e.dataset.t;
+  const m=k.match(/^lg(\d)([hp])$/);const v=m?T.lg[+m[1]][m[2]==='h'?0:1]:k==='phrase0'?T.phrases[0]:k==='tease0'?T.tease[0]:T[k];if(typeof v==='string')e.textContent=v});
+document.querySelectorAll('[data-th]').forEach(e=>{const v=T[e.dataset.th];if(typeof v==='string')e.innerHTML=v});
+document.querySelectorAll('[data-ta]').forEach(e=>{const v=T[e.dataset.ta];if(v)e.setAttribute('aria-label',v)});
+document.querySelectorAll('[data-talt]').forEach(e=>{const v=T[e.dataset.talt];if(v)e.alt=v});
 const liquid=$('liquid'),thermo=$('thermo'),msg=$('msg');
 // zona rellenable del termómetro (en % de la altura de la imagen)
 const TOP=13.0,BOTTOM=95.3;
-const PHRASES=[[0,'¡Sigue meneando!'],[15,'Eso es, cogiendo ritmo'],[35,'¡Uy, que esto se anima!'],[55,'¡Que no se te escape el móvil!'],[75,'¡Ya casi, ya casi!'],[90,'¡¡AGUANTA!!']];
-const RANKS=[[0,'Mano de seda'],[400,'Aficionado con ganas'],[700,'Muñeca de acero'],[1000,'Leyenda del meneo']];
+const PHRASES=[0,15,35,55,75,90].map((k,i)=>[k,T.phrases[i]]);
+const RANKS=[0,400,700,1000].map((k,i)=>[k,T.ranks[i]]);
 let state='idle',power=0,strokes=0,t0=0,last=0,peak=0,motionSeen=false;
 let lastStroke=0,strokeTimes=[];
 let sumF=0,sumT=0,sumC=0;
@@ -348,7 +562,7 @@ const showBest=()=>{};
 let archive=[];try{archive=JSON.parse(localStorage.getItem('meneo_archivo')||'[]')||[]}catch(e){archive=[]}
 const saveArchive=()=>{try{localStorage.setItem('meneo_archivo',JSON.stringify(archive.slice(-200)))}catch(e){}};
 let menuOpen=false,cool=false;
-const fmt=n=>n.toFixed(1).replace('.',',');
+const fmt=n=>n.toFixed(1).replace('.',T.dec);
 
 function setLevel(p){
   liquid.style.clipPath=p<=0?'inset(100% 0 0 0)':`inset(${BOTTOM-(BOTTOM-TOP)*p/100}% 0 0 0)`;
@@ -452,13 +666,13 @@ function loop(now){
   setLevel(power);sndHum(power);
   thermo.classList.toggle('shake',rate>3);
   thermo.classList.toggle('hot',power>75);
-  $('sTotal').textContent=strokes;$('sRate').textContent=fmt(rate);$('hRate').textContent=fmt(rate)+' sacudidas/seg';
+  $('sTotal').textContent=strokes;$('sRate').textContent=fmt(rate);$('hRate').textContent=fmt(rate)+T.unit;
   $('sTime').textContent=fmt((now-t0)/1000)+' s';
   let p=PHRASES[0][1];for(const[k,txt]of PHRASES)if(power>=k)p=txt;
-  if(PH.cheat)p='¡Eh! Girar la muñeca no vale';
-  else if(strokes>8&&PH.tech<.5)p='¡Más recto, arriba y abajo!';
-  else if(strokes>8&&PH.cons<.35)p='¡Coge un ritmo fijo!';
-  else if(strokes>6&&PH.force<.25&&power<70)p='¡Con más brío!';
+  if(PH.cheat)p=T.cheat;
+  else if(strokes>8&&PH.tech<.5)p=T.straight;
+  else if(strokes>8&&PH.cons<.35)p=T.rhythm;
+  else if(strokes>6&&PH.force<.25&&power<70)p=T.brio;
   $('hMsg').textContent=p;
   if(power<=0&&now-lastStroke>3000){reset();return}
   if(power>=100)return finish(now);
@@ -473,27 +687,27 @@ function finish(now){
   if(record){best=score;try{localStorage.setItem('meneo_best',best)}catch(e){}}
   archive.push({d:Date.now(),s:score,t:+secs.toFixed(1),n:strokes,p:peak,f:Math.round(mF*100),q:Math.round(mT*100),c:Math.round(mC*100)});saveArchive();
   $('fForce').textContent=Math.round(mF*100)+'%';$('fTech').textContent=Math.round(mT*100)+'%';$('fCons').textContent=Math.round(mC*100)+'%';
-  $('fScore').textContent=score.toLocaleString('es-ES');$('fTime').textContent=fmt(secs)+' s';
+  $('fScore').textContent=score.toLocaleString(T.loc);$('fTime').textContent=fmt(secs)+' s';
   $('fTotal').textContent=strokes;$('fPeak').textContent=fmt(peak);
   let r=RANKS[0][1];for(const[k,txt]of RANKS)if(score>=k)r=txt;
-  $('fRank').textContent=r+(record?' · ¡nuevo récord!':'');
+  $('fRank').textContent=r+(record?T.newrec:'');
   // éxtasis a pantalla completa
-  document.body.classList.add('climax');$('hPow').textContent='¡FIUUUM!';$('hMsg').textContent='¡¡ÉXTASIS!!';
+  document.body.classList.add('climax');$('hPow').textContent=T.fiu;$('hMsg').textContent=T.ext;
   try{navigator.vibrate&&navigator.vibrate([200,80,400])}catch(e){}
   burst();sndClimax();setTimeout(burst,1600);
   // luego, estadísticas
   setTimeout(()=>{
     document.body.classList.remove('playing','climax');
     $('over').classList.add('on');cool=true;
-    let n=3;$('again').textContent=`Recupera el aliento… ${n}`;
+    let n=3;$('again').textContent=T.breathe(n);
     const iv=setInterval(()=>{n--;
-      if(n>0){$('again').textContent=`Recupera el aliento… ${n}`;return}
+      if(n>0){$('again').textContent=T.breathe(n);return}
       clearInterval(iv);cool=false;state='idle';power=0;setLevel(0);
-      $('again').textContent='Menea otra vez para la revancha';msg.textContent='¡Menea para la revancha!';showBest();
+      $('again').textContent=T.again_res;msg.textContent=T.again_main;showBest();
     },1000);
   },4500);
 }
-const TEASE=['¡Agárralo fuerte y dale!','Tu muñeca te está esperando','¿A qué esperas? ¡Menea!','Sin vergüenza, que nadie mira','Esto no se va a menear solo','¡Demuestra lo que vales!','Calienta la muñeca…','¡Arriba y abajo, campeón!'];
+const TEASE=T.tease;
 let teaseI=0;
 setInterval(()=>{if(!motionSeen&&performance.now()>2500)return;if(state!=='idle'||cool||menuOpen||$('over').classList.contains('on'))return;
   teaseI=(teaseI+1)%TEASE.length;msg.textContent=TEASE[teaseI];msg.classList.remove('pop');void msg.offsetWidth;msg.classList.add('pop')},2800);
@@ -504,18 +718,18 @@ function reset(){
 }
 
 // ===== ARCHIVO DE MENEOS =====
-const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
-const fdate=ts=>{const d=new Date(ts);return `${d.getDate()} ${MES[d.getMonth()]} ${d.getFullYear()} · ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
+const MES=T.months;
+const fdate=ts=>{const d=new Date(ts);return `${d.getDate()}${T.dayDot?'.':''} ${MES[d.getMonth()]} ${d.getFullYear()} · ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
 function renderArchive(){
   const top=archive.reduce((m,g)=>Math.max(m,g.s),0);
   $('aGames').textContent=archive.length;
-  $('aBest').textContent=top.toLocaleString('es-ES');
+  $('aBest').textContent=top.toLocaleString(T.loc);
   const bg=archive.find(g=>g.s===top);
-  $('aBestInfo').textContent=bg?`${fdate(bg.d)} · éxtasis en ${fmt(Number(bg.t))} s`:'Aún sin récord. ¡A por él!';
+  $('aBestInfo').textContent=bg?T.rec_info(fdate(bg.d),fmt(Number(bg.t))):T.no_rec;
   $('aFast').textContent=archive.length?fmt(Math.min(...archive.map(g=>Number(g.t)||99)))+' s':'–';
   $('aPeak').textContent=fmt(archive.reduce((m,g)=>Math.max(m,Number(g.p)||0),0));
   const L=$('aList');L.textContent='';
-  if(!archive.length){const p=document.createElement('p');p.className='empty';p.textContent='Aún no hay meneos archivados. ¡Ponte a ello!';L.append(p);return}
+  if(!archive.length){const p=document.createElement('p');p.className='empty';p.textContent=T.empty;L.append(p);return}
   // puesto de cada meneo según sus vigores
   const order=archive.map((g,i)=>[g.s,i]).sort((a,b)=>b[0]-a[0]);const rank={};order.forEach(([,i],k)=>rank[i]=k+1);
   const el=(tag,cls,txt)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(txt!=null)x.textContent=txt;return x};
@@ -524,12 +738,12 @@ function renderArchive(){
     const it=el('div','it'+(r===1?' top':''));
     const md=el('div','md '+(r<=3?'m'+r:'n'),r);
     const mid=el('div');mid.append(el('div','d',fdate(g.d)));
-    const ch=el('div','chips');ch.append(el('i','ex','éxtasis '+fmt(Number(g.t))+' s'),el('i',null,g.n+' sacudidas'));mid.append(ch);
-    const s=el('div','s',Number(g.s).toLocaleString('es-ES'));s.append(el('small',null,'vigores'));
+    const ch=el('div','chips');ch.append(el('i','ex',T.chip_ext(fmt(Number(g.t)))),el('i',null,T.chip_str(g.n)));mid.append(ch);
+    const s=el('div','s',Number(g.s).toLocaleString(T.loc));s.append(el('small',null,T.vig));
     it.append(md,mid,s);
     if(g.q!=null){
       const bars=el('div','bars');
-      for(const[lab,v]of[['Técnica',g.q],['Constancia',g.c]]){
+      for(const[lab,v]of[[T.m_tech,g.q],[T.m_cons,g.c]]){
         const b=el('div','bar');const sp=el('span');sp.append(el('em',null,lab),el('em',null,v+'%'));
         const tr=el('i');const fl=el('b');fl.style.width=Math.max(0,Math.min(100,Number(v)||0))+'%';tr.append(fl);b.append(sp,tr);bars.append(b);
       }
@@ -539,26 +753,14 @@ function renderArchive(){
   });
 }
 let clearArmed=false;
-function openArchive(){menuOpen=true;clearArmed=false;$('aClear').textContent='Borrar archivo';renderArchive();$('arch').classList.add('on');$('ascroll').scrollTop=0;document.querySelector('.hero').classList.remove('mini')}
+function openArchive(){menuOpen=true;clearArmed=false;$('aClear').textContent=T.clear;renderArchive();$('arch').classList.add('on');$('ascroll').scrollTop=0;document.querySelector('.hero').classList.remove('mini')}
 let heroT=0;
 $('ascroll').addEventListener('scroll',()=>{const a=$('ascroll'),hr=document.querySelector('.hero');
   if(a.scrollTop>24)hr.classList.add('mini');else if(a.scrollTop<4)hr.classList.remove('mini')},{passive:true});
 function closeArchive(){menuOpen=false;$('arch').classList.remove('on')}
 $('archBtn').addEventListener('click',openArchive);
 // ===== INFORMACIÓN DE CADA DATO =====
-const INFO=[
- ['vigores','Vigores','La puntuación de cada meneo. Gana más quien llega antes al éxtasis, y suman extra la técnica, la fuerza, la constancia y el ritmo. Pasar de 1000 es de leyenda.'],
- ['extasis','Éxtasis','Los segundos desde la primera sacudida hasta llenar el termómetro. Es lo que más cuenta para los vigores: cuanto más rápido, mejor.'],
- ['sacudidas','Sacudidas','Cada ida y vuelta completa del móvil, arriba y abajo. Es un dato curioso: por sí solo no da vigores.'],
- ['ritmo','Ritmo','Las sacudidas por segundo. El ritmo máximo es tu mejor racha, y cada punto suma 10 vigores.'],
- ['fuerza','Fuerza','Lo rápido que mueves el móvil en cada sacudida. A más fuerza, más sube el termómetro con cada una y más vigores al final.'],
- ['tecnica','Técnica','Lo bien hecho que está el movimiento: arriba y abajo, en vertical y en línea recta, sin hacer arco con la muñeca. Con buena técnica el termómetro sube más rápido y tus vigores se multiplican. Ojo: girar la muñeca sin desplazar el móvil no cuela.'],
- ['constancia','Constancia','Lo regular que es tu ritmo. Si tardas siempre lo mismo entre sacudida y sacudida, sube; si vas a trompicones, baja.'],
- ['rango','Rango','Tu título según los vigores: Mano de seda (menos de 400), Aficionado con ganas (desde 400), Muñeca de acero (desde 700) y Leyenda del meneo (1000 o más).'],
- ['meneos','Meneos','Cada partida completa, desde la primera sacudida hasta el éxtasis.'],
- ['record','El récord','El meneo con más vigores guardado en este móvil. Vale para todos los que lo usen: ¡a por él!'],
- ['trampas','Ojo con las trampas','Girar la muñeca sin desplazar el móvil no cuela: el giroscopio lo detecta y esas sacudidas apenas cuentan. Y si paras, el termómetro baja.']
-];
+const INFO=Object.entries(T.info).map(([k,v])=>[k,v[0],v[1]]);
 let infoPrev=false;
 function openInfo(k){
   const it=INFO.find(x=>x[0]===k);if(!it)return;
@@ -568,7 +770,7 @@ function openInfo(k){
 function closeInfo(){$('info').classList.remove('on');menuOpen=infoPrev}
 document.querySelectorAll('[data-i]').forEach(el=>{
   const b=document.createElement('i');b.className='ib'+(el.hasAttribute('data-inl')?' inl':'');b.textContent='i';el.append(b);
-  el.setAttribute('role','button');el.tabIndex=0;el.setAttribute('aria-label','Qué es: '+el.textContent.replace(/i$/,'').trim());
+  el.setAttribute('role','button');el.tabIndex=0;el.setAttribute('aria-label',T.what+el.textContent.replace(/i$/,'').trim());
   el.addEventListener('click',()=>openInfo(el.dataset.i));
   el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openInfo(el.dataset.i)}});
 });
@@ -580,9 +782,9 @@ $('toArch').addEventListener('click',()=>{$('over').classList.remove('on');openA
 $('closeRes').addEventListener('click',()=>{$('over').classList.remove('on')});
 $('aClose').addEventListener('click',closeArchive);
 $('aClear').addEventListener('click',()=>{
-  if(!clearArmed){clearArmed=true;$('aClear').textContent='¿Seguro? Toca otra vez';return}
+  if(!clearArmed){clearArmed=true;$('aClear').textContent=T.confirm;return}
   archive=[];saveArchive();best=0;try{localStorage.removeItem('meneo_best')}catch(e){}
-  showBest();clearArmed=false;$('aClear').textContent='Borrar archivo';renderArchive();
+  showBest();clearArmed=false;$('aClear').textContent=T.clear;renderArchive();
 });
 
 // ===== SONIDO (sintetizado, sin archivos) =====
@@ -640,7 +842,7 @@ function sndClimax(){
   });
 }
 function setMute(m){muted=m;try{localStorage.setItem('meneo_mute',m?'1':'0')}catch(e){}
-  $('waves').style.display=m?'none':'';$('cross').style.display=m?'':'none';$('mute').setAttribute('aria-label',m?'Sonido desactivado':'Sonido activado');
+  $('waves').style.display=m?'none':'';$('cross').style.display=m?'':'none';$('mute').setAttribute('aria-label',m?T.a_off:T.a_on);
   if(m&&hum&&ac)hum.g.gain.setTargetAtTime(0,ac.currentTime,.03)}
 setMute(muted);
 $('mute').addEventListener('click',()=>{audioOn();setMute(!muted)});
@@ -662,10 +864,10 @@ function burst(){
 
 // visor embebido (como el de Claude): el sensor está bloqueado
 let embedded=false;try{embedded=window.self!==window.top}catch(e){embedded=true}
-const embMsg='Aquí dentro el sensor está bloqueado. Ábrelo en Safari o Chrome.';
+const embMsg=T.emb;
 // pantalla de inicio: un solo toque (desbloquea el sonido y, en iPhone, pide el sensor)
 const needPerm=typeof DeviceMotionEvent!=='undefined'&&typeof DeviceMotionEvent.requestPermission==='function';
-if(needPerm)$('permTxt').textContent='Un toquecito para despertar el sonido y los sensores. Lo demás… es cosa de tu muñeca 😏';
+if(needPerm)$('permTxt').textContent=T.start_perm;
 $('perm').classList.add('on');
 // aviso +18 (se recuerda una vez aceptado)
 let adult=false;try{adult=localStorage.getItem('meneo_18')==='1'}catch(e){}
@@ -678,10 +880,10 @@ $('permBtn').addEventListener('click',async()=>{
   if(!needPerm){$('perm').classList.remove('on');return}
   try{const r=await DeviceMotionEvent.requestPermission();
     if(r==='granted')$('perm').classList.remove('on');
-    else $('permTxt').textContent='Sin permiso no hay meneo. Recarga la página y acepta.';
-  }catch(e){$('permTxt').textContent=embedded?embMsg:'No se pudo activar el sensor. ¿Estás abriendo la página por HTTPS?'}
+    else $('permTxt').textContent=T.perm_denied;
+  }catch(e){$('permTxt').textContent=embedded?embMsg:T.perm_fail}
 });
-setTimeout(()=>{if(!motionSeen)msg.textContent=embedded?embMsg:'No detecto el sensor. Ábrelo desde el móvil y por HTTPS.'},2500);
+setTimeout(()=>{if(!motionSeen)msg.textContent=embedded?embMsg:T.no_sensor},2500);
 }
 </script>
 </body>
