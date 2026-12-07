@@ -173,7 +173,7 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:6}
   </div>
   <p class="rank" data-i="rango" data-inl><span id="fRank"></span></p>
   <button class="btn" id="againBtn" data-t="again_btn" style="max-width:380px">¡OTRO MENEO!</button>
-  <button class="btn ghost" id="toArch" data-t="btn_arch" style="max-width:380px">Ver archivo</button>
+  <div class="row2"><button class="btn share" id="shareBtn"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg><span data-t="share_btn">Compartir</span></button><button class="btn ghost" id="toArch" data-t="btn_arch">Ver archivo</button></div>
 </div>
 
 <style>
@@ -311,6 +311,19 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:6}
   </div>
 </div>
 
+<style>
+.btn.share{min-height:50px;font-size:17px;background:var(--yel);color:var(--ink);box-shadow:0 5px 0 #b38f00;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn.share:active{transform:translateY(3px);box-shadow:0 2px 0 #b38f00}
+#shareView{z-index:9;gap:14px}
+#shareImg{width:min(100%,380px);max-height:62vh;object-fit:contain;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#shareView p{font-size:16px;font-weight:600;max-width:380px}
+</style>
+<div class="over" id="shareView" role="dialog">
+  <img id="shareImg" alt="">
+  <p data-t="save_hint">Mantén pulsada la imagen para guardarla o compartirla.</p>
+  <button class="btn" id="shareClose" data-t="close" style="max-width:380px">Cerrar</button>
+</div>
+
 <div class="over" id="perm">
   <img class="logo" src="logo.png" alt="" width="900" height="300">
   <div class="age" id="ageAsk">
@@ -335,7 +348,7 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:6}
 <script>
 // ===== IDIOMAS: se elige solo según el idioma del teléfono =====
 const I18N={
-es:{again_btn:"¡OTRO MENEO!",loc:'es-ES',dec:',',months:['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'],dayDot:false,
+es:{share_btn:"Compartir",dare:"¿Te atreves a superarlo?",share_msg:(s,u)=>`He sacado ${s} vigores en el Meneómetro 😏 ¿Te atreves a superarlo? ${u}`,save_hint:"Mantén pulsada la imagen para guardarla o compartirla.",again_btn:"¡OTRO MENEO!",loc:'es-ES',dec:',',months:['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'],dayDot:false,
  sub:'Mide la potencia de tus meneos',m_force:'Fuerza',m_tech:'Técnica',m_cons:'Constancia',
  phrases:['¡Sigue meneando!','Eso es, cogiendo ritmo','¡Uy, que esto se anima!','¡Que no se te escape el móvil!','¡Ya casi, ya casi!','¡¡AGUANTA!!'],
  ranks:['Mano de seda','Aficionado con ganas','Muñeca de acero','Leyenda del meneo'],
@@ -368,7 +381,7 @@ es:{again_btn:"¡OTRO MENEO!",loc:'es-ES',dec:',',months:['ene','feb','mar','abr
   meneos:['Meneos','Cada partida completa, desde la primera sacudida hasta el éxtasis.'],
   record:['El récord','El meneo con más vigores guardado en este móvil. Vale para todos los que lo usen: ¡a por él!']}},
 
-ca:{again_btn:"UN ALTRE MENEIG!",loc:'ca-ES',dec:',',months:['gen','febr','març','abr','maig','juny','jul','ag','set','oct','nov','des'],dayDot:false,
+ca:{share_btn:"Compartir",dare:"T'atreveixes a superar-ho?",share_msg:(s,u)=>`He tret ${s} vigors al Meneómetro 😏 T'atreveixes a superar-ho? ${u}`,save_hint:"Mantén premuda la imatge per desar-la o compartir-la.",again_btn:"UN ALTRE MENEIG!",loc:'ca-ES',dec:',',months:['gen','febr','març','abr','maig','juny','jul','ag','set','oct','nov','des'],dayDot:false,
  sub:'Mesura la potència dels teus meneigs',m_force:'Força',m_tech:'Tècnica',m_cons:'Constància',
  phrases:['Continua menejant!','Això és, agafant ritme','Ui, que això s\'anima!','Que no se t\'escapi el mòbil!','Ja gairebé, ja gairebé!','AGUANTA!!'],
  ranks:['Mà de seda','Aficionat amb ganes','Canell d\'acer','Llegenda del meneig'],
@@ -401,7 +414,7 @@ ca:{again_btn:"UN ALTRE MENEIG!",loc:'ca-ES',dec:',',months:['gen','febr','març
   meneos:['Meneigs','Cada partida completa, des de la primera sacsejada fins a l\'èxtasi.'],
   record:['El rècord','El meneig amb més vigors desat en aquest mòbil. Val per a tothom qui el faci servir: a per ell!']}},
 
-en:{again_btn:"ANOTHER SHAKE!",loc:'en-GB',dec:'.',months:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],dayDot:false,
+en:{share_btn:"Share",dare:"Think you can beat it?",share_msg:(s,u)=>`I scored ${s} vigor on the Meneómetro 😏 Think you can beat it? ${u}`,save_hint:"Press and hold the image to save or share it.",again_btn:"ANOTHER SHAKE!",loc:'en-GB',dec:'.',months:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],dayDot:false,
  sub:'Measure the power of your shakes',m_force:'Strength',m_tech:'Technique',m_cons:'Consistency',
  phrases:['Keep shaking!','That\'s it, finding the rhythm','Ooh, things are heating up!','Don\'t let go of the phone!','Almost there, almost there!','HOLD ON!!'],
  ranks:['Silky hands','Eager amateur','Wrist of steel','Shake legend'],
@@ -434,7 +447,7 @@ en:{again_btn:"ANOTHER SHAKE!",loc:'en-GB',dec:'.',months:['Jan','Feb','Mar','Ap
   meneos:['Shakes','Each complete game, from the first stroke to the climax.'],
   record:['The record','The shake with the most vigor saved on this phone. It\'s for everyone who uses it: go for it!']}},
 
-fr:{again_btn:"UNE AUTRE SÉANCE !",loc:'fr-FR',dec:',',months:['janv','févr','mars','avr','mai','juin','juil','août','sept','oct','nov','déc'],dayDot:false,
+fr:{share_btn:"Partager",dare:"Tu oses le battre ?",share_msg:(s,u)=>`J'ai fait ${s} de vigueur au Meneómetro 😏 Tu oses le battre ? ${u}`,save_hint:"Appuie longuement sur l'image pour l'enregistrer ou la partager.",again_btn:"UNE AUTRE SÉANCE !",loc:'fr-FR',dec:',',months:['janv','févr','mars','avr','mai','juin','juil','août','sept','oct','nov','déc'],dayDot:false,
  sub:'Mesure la puissance de tes secousses',m_force:'Force',m_tech:'Technique',m_cons:'Régularité',
  phrases:['Continue de secouer !','C\'est ça, tu prends le rythme','Oh là là, ça s\'emballe !','Ne lâche pas le téléphone !','Presque, presque !','TIENS BON !!'],
  ranks:['Main de velours','Amateur motivé','Poignet d\'acier','Légende de la secousse'],
@@ -467,7 +480,7 @@ fr:{again_btn:"UNE AUTRE SÉANCE !",loc:'fr-FR',dec:',',months:['janv','févr','
   meneos:['Séances','Chaque partie complète, de la première secousse jusqu\'à l\'extase.'],
   record:['Le record','La séance avec le plus de vigueur enregistrée sur ce téléphone. Il vaut pour tous ceux qui l\'utilisent : à toi de le battre !']}},
 
-de:{again_btn:"NOCH EINE RUNDE!",loc:'de-DE',dec:',',months:['Jan.','Feb.','März','Apr.','Mai','Juni','Juli','Aug.','Sept.','Okt.','Nov.','Dez.'],dayDot:true,
+de:{share_btn:"Teilen",dare:"Traust du dich, das zu schlagen?",share_msg:(s,u)=>`Ich habe ${s} Power im Meneómetro geschafft 😏 Traust du dich, das zu schlagen? ${u}`,save_hint:"Halte das Bild gedrückt, um es zu speichern oder zu teilen.",again_btn:"NOCH EINE RUNDE!",loc:'de-DE',dec:',',months:['Jan.','Feb.','März','Apr.','Mai','Juni','Juli','Aug.','Sept.','Okt.','Nov.','Dez.'],dayDot:true,
  sub:'Miss die Power deiner Handarbeit',m_force:'Kraft',m_tech:'Technik',m_cons:'Konstanz',
  phrases:['Weiterschütteln!','Genau so, du findest den Rhythmus','Uiii, jetzt geht\'s los!','Lass das Handy nicht los!','Gleich, gleich!','DURCHHALTEN!!'],
  ranks:['Samthand','Eifriger Amateur','Handgelenk aus Stahl','Schüttel-Legende'],
@@ -500,7 +513,7 @@ de:{again_btn:"NOCH EINE RUNDE!",loc:'de-DE',dec:',',months:['Jan.','Feb.','Mär
   meneos:['Runden','Jedes komplette Spiel, vom ersten Stoß bis zur Ekstase.'],
   record:['Der Rekord','Die Runde mit der meisten Power, die auf diesem Handy gespeichert ist. Er gilt für alle, die es benutzen: Schlag ihn!']}},
 
-it:{again_btn:"UN'ALTRA SESSIONE!",loc:'it-IT',dec:',',months:['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'],dayDot:false,
+it:{share_btn:"Condividi",dare:"Hai il coraggio di batterlo?",share_msg:(s,u)=>`Ho fatto ${s} di vigore al Meneómetro 😏 Hai il coraggio di batterlo? ${u}`,save_hint:"Tieni premuta l'immagine per salvarla o condividerla.",again_btn:"UN'ALTRA SESSIONE!",loc:'it-IT',dec:',',months:['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'],dayDot:false,
  sub:'Misura la potenza delle tue scosse',m_force:'Forza',m_tech:'Tecnica',m_cons:'Costanza',
  phrases:['Continua a scuotere!','Ecco, stai prendendo il ritmo','Uh, qui si scalda!','Non farti scappare il telefono!','Ci siamo quasi, quasi!','RESISTI!!'],
  ranks:['Mano di seta','Dilettante volenteroso','Polso d\'acciaio','Leggenda della scossa'],
@@ -691,6 +704,7 @@ function finish(now){
   $('fTotal').textContent=strokes;$('fPeak').textContent=fmt(peak);
   let r=RANKS[0][1];for(const[k,txt]of RANKS)if(score>=k)r=txt;
   $('fRank').textContent=r+(record?T.newrec:'');
+  lastRes={score,secs,strokes,peak,f:Math.round(mF*100),q:Math.round(mT*100),c:Math.round(mC*100),rank:r,record};prepareShare(lastRes);
   // éxtasis a pantalla completa
   document.body.classList.add('climax');$('hPow').textContent=T.fiu;$('hMsg').textContent=T.ext;
   try{navigator.vibrate&&navigator.vibrate([200,80,400])}catch(e){}
@@ -755,6 +769,77 @@ $('ascroll').addEventListener('scroll',()=>{const a=$('ascroll'),hr=document.que
   if(a.scrollTop>24)hr.classList.add('mini');else if(a.scrollTop<4)hr.classList.remove('mini')},{passive:true});
 function closeArchive(){menuOpen=false;$('arch').classList.remove('on')}
 $('archBtn').addEventListener('click',openArchive);
+// ===== COMPARTIR EL RESULTADO =====
+// La imagen se prepara al salir los resultados, para que al pulsar el botón se pueda compartir al momento
+let lastRes=null,shareFile=null,shareURL=null;
+const loadImg=src=>new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=src});
+function wrapText(c,txt,maxW){const w=txt.split(' ');const out=[];let line='';
+  for(const x of w){const t=line?line+' '+x:x;if(c.measureText(t).width>maxW&&line){out.push(line);line=x}else line=t}
+  if(line)out.push(line);return out}
+function rrect(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+async function makeShareImage(r){
+  try{await Promise.all([document.fonts.load("700 100px Fredoka"),document.fonts.load("600 30px Fredoka"),document.fonts.load("60px 'Caveat Brush'")])}catch(e){}
+  const [logo,th,mk]=await Promise.all([loadImg('logo.png'),loadImg('termometro.png'),loadImg('mascara.png')]);
+  const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+  // fondo con rayos
+  let g=c.createRadialGradient(330,760,40,540,620,1000);g.addColorStop(0,'#6a2aa8');g.addColorStop(1,'#14061f');c.fillStyle=g;c.fillRect(0,0,W,H);
+  c.save();c.translate(250,760);c.fillStyle='rgba(255,255,255,.045)';
+  for(let i=0;i<18;i++){c.rotate(Math.PI*2/18);c.beginPath();c.moveTo(0,0);c.lineTo(1400,-90);c.lineTo(1400,90);c.closePath();c.fill()}c.restore();
+  // logo
+  const lw=720,lh=lw*logo.height/logo.width;c.drawImage(logo,(W-lw)/2,34,lw,lh);
+  // termómetro lleno con brillo
+  const th_h=880,th_w=th_h*th.width/th.height,tx=250-th_w/2,ty=270;
+  c.save();c.shadowColor='rgba(255,214,10,.85)';c.shadowBlur=60;c.drawImage(th,tx,ty,th_w,th_h);c.restore();
+  const off=document.createElement('canvas');off.width=th.width;off.height=th.height;const o=off.getContext('2d');
+  const lg=o.createLinearGradient(0,th.height,0,0);
+  [[0,'#0f9a35'],[.22,'#2fbf45'],[.4,'#8fd71f'],[.58,'#ffd000'],[.76,'#ff7a00'],[.9,'#f01f1f'],[1,'#d6004a']].forEach(([s,col])=>lg.addColorStop(s,col));
+  o.fillStyle=lg;o.fillRect(0,0,th.width,th.height);o.globalCompositeOperation='destination-in';o.drawImage(mk,0,0);
+  c.save();c.globalCompositeOperation='hard-light';c.drawImage(off,tx,ty,th_w,th_h);c.restore();
+  // columna derecha
+  const X=470,CW=560,cx=X+CW/2;c.textAlign='center';c.textBaseline='alphabetic';
+  c.font="700 172px Fredoka, sans-serif";c.lineJoin='round';
+  const sc=r.score.toLocaleString(T.loc);
+  c.fillStyle='#ff2e93';c.fillText(sc,cx,418);c.lineWidth=14;c.strokeStyle='#12051f';c.strokeText(sc,cx,408);c.fillStyle='#ffd60a';c.fillText(sc,cx,408);
+  c.font="600 46px Fredoka, sans-serif";c.fillStyle='#fff';c.fillText(T.vig,cx,466);
+  let y=524;
+  if(r.record){const t=T.newrec.replace(/^\s*·\s*/,'');c.font="700 34px Fredoka, sans-serif";const tw=c.measureText(t).width+44;
+    rrect(c,cx-tw/2,y-40,tw,58,29);c.fillStyle='#ffd60a';c.fill();c.fillStyle='#12051f';c.fillText(t,cx,y);y+=70}
+  c.font="64px 'Caveat Brush', cursive";c.fillStyle='#ff4fa6';
+  for(const l of wrapText(c,r.rank,CW)){c.fillText(l,cx,y+26);y+=62}
+  // datos
+  const stats=[[fmt(r.secs)+' s',T.r_time],[String(r.strokes),T.r_strokes],[fmt(r.peak),T.r_peak],[r.f+'%',T.r_force],[r.q+'%',T.r_tech],[r.c+'%',T.r_cons]];
+  const gw=268,gh=136,gap=18,gx=X,gy=Math.max(y+6,600);
+  stats.forEach(([v,lab],i)=>{const x=gx+(i%2)*(gw+gap),yy=gy+Math.floor(i/2)*(gh+gap);
+    rrect(c,x,yy,gw,gh,26);c.fillStyle='rgba(40,16,70,.85)';c.fill();c.lineWidth=4;c.strokeStyle='#8b5cf6';c.stroke();
+    c.fillStyle='#fff';c.font="700 52px Fredoka, sans-serif";c.fillText(v,x+gw/2,yy+60);
+    c.font="600 25px Fredoka, sans-serif";c.fillStyle='rgba(255,255,255,.9)';
+    wrapText(c,lab,gw-24).slice(0,2).forEach((l,k)=>c.fillText(l,x+gw/2,yy+94+k*27))});
+  // reto y dirección
+  c.font="74px 'Caveat Brush', cursive";c.fillStyle='#ffd60a';c.save();c.translate(W/2,1236);c.rotate(-.025);
+  c.shadowColor='#ff2e93';c.shadowOffsetY=5;c.fillText(T.dare,0,0);c.restore();
+  c.font="600 28px Fredoka, sans-serif";c.fillStyle='rgba(255,255,255,.75)';c.fillText(location.host+location.pathname.replace(/index\.html$/,''),W/2,1300);
+  // +18
+  rrect(c,W-120,H-120,92,92,46);c.fillStyle='#e0157a';c.fill();c.lineWidth=5;c.strokeStyle='#ffd60a';c.stroke();
+  c.fillStyle='#fff';c.font="700 36px Fredoka, sans-serif";c.fillText('+18',W-74,H-61);
+  return new Promise(ok=>cv.toBlob(ok,'image/png'));
+}
+async function prepareShare(r){
+  shareFile=null;if(shareURL){URL.revokeObjectURL(shareURL);shareURL=null}
+  try{const b=await makeShareImage(r);if(!b)return;shareFile=new File([b],'meneometro.png',{type:'image/png'});shareURL=URL.createObjectURL(b)}catch(e){}
+}
+async function doShare(){
+  if(!lastRes)return;
+  if(!shareFile)await prepareShare(lastRes);
+  if(!shareFile)return;
+  const url=location.origin+location.pathname;
+  const data={files:[shareFile],text:T.share_msg(lastRes.score.toLocaleString(T.loc),url)};
+  if(navigator.canShare&&navigator.canShare(data)){try{await navigator.share(data);return}catch(e){if(e&&e.name==='AbortError')return}}
+  // sin compartir nativo: enseñar la imagen para guardarla a mano
+  $('shareImg').src=shareURL;menuOpen=true;$('shareView').classList.add('on');
+}
+$('shareBtn').addEventListener('click',doShare);
+$('shareClose').addEventListener('click',()=>{$('shareView').classList.remove('on');menuOpen=false});
+
 // ===== INFORMACIÓN DE CADA DATO =====
 const INFO=Object.entries(T.info).map(([k,v])=>[k,v[0],v[1]]);
 let infoPrev=false;
