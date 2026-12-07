@@ -172,8 +172,8 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:6}
     <div data-i="constancia"><b id="fCons">0%</b><span data-t="r_cons">constancia</span></div>
   </div>
   <p class="rank" data-i="rango" data-inl><span id="fRank"></span></p>
-  <p class="again" id="again"></p>
-  <div class="row2"><button class="btn ghost" id="toArch" data-t="btn_arch">Ver archivo</button><button class="btn ghost" id="closeRes" data-t="close">Cerrar</button></div>
+  <button class="btn" id="againBtn" data-t="again_btn" style="max-width:380px">¡OTRO MENEO!</button>
+  <button class="btn ghost" id="toArch" data-t="btn_arch" style="max-width:380px">Ver archivo</button>
 </div>
 
 <style>
@@ -335,7 +335,7 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:6}
 <script>
 // ===== IDIOMAS: se elige solo según el idioma del teléfono =====
 const I18N={
-es:{loc:'es-ES',dec:',',months:['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'],dayDot:false,
+es:{again_btn:"¡OTRO MENEO!",loc:'es-ES',dec:',',months:['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'],dayDot:false,
  sub:'Mide la potencia de tus meneos',m_force:'Fuerza',m_tech:'Técnica',m_cons:'Constancia',
  phrases:['¡Sigue meneando!','Eso es, cogiendo ritmo','¡Uy, que esto se anima!','¡Que no se te escape el móvil!','¡Ya casi, ya casi!','¡¡AGUANTA!!'],
  ranks:['Mano de seda','Aficionado con ganas','Muñeca de acero','Leyenda del meneo'],
@@ -368,7 +368,7 @@ es:{loc:'es-ES',dec:',',months:['ene','feb','mar','abr','may','jun','jul','ago',
   meneos:['Meneos','Cada partida completa, desde la primera sacudida hasta el éxtasis.'],
   record:['El récord','El meneo con más vigores guardado en este móvil. Vale para todos los que lo usen: ¡a por él!']}},
 
-ca:{loc:'ca-ES',dec:',',months:['gen','febr','març','abr','maig','juny','jul','ag','set','oct','nov','des'],dayDot:false,
+ca:{again_btn:"UN ALTRE MENEIG!",loc:'ca-ES',dec:',',months:['gen','febr','març','abr','maig','juny','jul','ag','set','oct','nov','des'],dayDot:false,
  sub:'Mesura la potència dels teus meneigs',m_force:'Força',m_tech:'Tècnica',m_cons:'Constància',
  phrases:['Continua menejant!','Això és, agafant ritme','Ui, que això s\'anima!','Que no se t\'escapi el mòbil!','Ja gairebé, ja gairebé!','AGUANTA!!'],
  ranks:['Mà de seda','Aficionat amb ganes','Canell d\'acer','Llegenda del meneig'],
@@ -401,7 +401,7 @@ ca:{loc:'ca-ES',dec:',',months:['gen','febr','març','abr','maig','juny','jul','
   meneos:['Meneigs','Cada partida completa, des de la primera sacsejada fins a l\'èxtasi.'],
   record:['El rècord','El meneig amb més vigors desat en aquest mòbil. Val per a tothom qui el faci servir: a per ell!']}},
 
-en:{loc:'en-GB',dec:'.',months:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],dayDot:false,
+en:{again_btn:"ANOTHER SHAKE!",loc:'en-GB',dec:'.',months:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],dayDot:false,
  sub:'Measure the power of your shakes',m_force:'Strength',m_tech:'Technique',m_cons:'Consistency',
  phrases:['Keep shaking!','That\'s it, finding the rhythm','Ooh, things are heating up!','Don\'t let go of the phone!','Almost there, almost there!','HOLD ON!!'],
  ranks:['Silky hands','Eager amateur','Wrist of steel','Shake legend'],
@@ -434,7 +434,7 @@ en:{loc:'en-GB',dec:'.',months:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug',
   meneos:['Shakes','Each complete game, from the first stroke to the climax.'],
   record:['The record','The shake with the most vigor saved on this phone. It\'s for everyone who uses it: go for it!']}},
 
-fr:{loc:'fr-FR',dec:',',months:['janv','févr','mars','avr','mai','juin','juil','août','sept','oct','nov','déc'],dayDot:false,
+fr:{again_btn:"UNE AUTRE SÉANCE !",loc:'fr-FR',dec:',',months:['janv','févr','mars','avr','mai','juin','juil','août','sept','oct','nov','déc'],dayDot:false,
  sub:'Mesure la puissance de tes secousses',m_force:'Force',m_tech:'Technique',m_cons:'Régularité',
  phrases:['Continue de secouer !','C\'est ça, tu prends le rythme','Oh là là, ça s\'emballe !','Ne lâche pas le téléphone !','Presque, presque !','TIENS BON !!'],
  ranks:['Main de velours','Amateur motivé','Poignet d\'acier','Légende de la secousse'],
@@ -467,7 +467,7 @@ fr:{loc:'fr-FR',dec:',',months:['janv','févr','mars','avr','mai','juin','juil',
   meneos:['Séances','Chaque partie complète, de la première secousse jusqu\'à l\'extase.'],
   record:['Le record','La séance avec le plus de vigueur enregistrée sur ce téléphone. Il vaut pour tous ceux qui l\'utilisent : à toi de le battre !']}},
 
-de:{loc:'de-DE',dec:',',months:['Jan.','Feb.','März','Apr.','Mai','Juni','Juli','Aug.','Sept.','Okt.','Nov.','Dez.'],dayDot:true,
+de:{again_btn:"NOCH EINE RUNDE!",loc:'de-DE',dec:',',months:['Jan.','Feb.','März','Apr.','Mai','Juni','Juli','Aug.','Sept.','Okt.','Nov.','Dez.'],dayDot:true,
  sub:'Miss die Power deiner Handarbeit',m_force:'Kraft',m_tech:'Technik',m_cons:'Konstanz',
  phrases:['Weiterschütteln!','Genau so, du findest den Rhythmus','Uiii, jetzt geht\'s los!','Lass das Handy nicht los!','Gleich, gleich!','DURCHHALTEN!!'],
  ranks:['Samthand','Eifriger Amateur','Handgelenk aus Stahl','Schüttel-Legende'],
@@ -500,7 +500,7 @@ de:{loc:'de-DE',dec:',',months:['Jan.','Feb.','März','Apr.','Mai','Juni','Juli'
   meneos:['Runden','Jedes komplette Spiel, vom ersten Stoß bis zur Ekstase.'],
   record:['Der Rekord','Die Runde mit der meisten Power, die auf diesem Handy gespeichert ist. Er gilt für alle, die es benutzen: Schlag ihn!']}},
 
-it:{loc:'it-IT',dec:',',months:['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'],dayDot:false,
+it:{again_btn:"UN'ALTRA SESSIONE!",loc:'it-IT',dec:',',months:['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'],dayDot:false,
  sub:'Misura la potenza delle tue scosse',m_force:'Forza',m_tech:'Tecnica',m_cons:'Costanza',
  phrases:['Continua a scuotere!','Ecco, stai prendendo il ritmo','Uh, qui si scalda!','Non farti scappare il telefono!','Ci siamo quasi, quasi!','RESISTI!!'],
  ranks:['Mano di seta','Dilettante volenteroso','Polso d\'acciaio','Leggenda della scossa'],
@@ -626,7 +626,7 @@ function onMotion(e){
   }
 }
 function fullStroke(peakV,len){
-  if(state==='done'||menuOpen||cool||$('perm').classList.contains('on'))return;
+  if(state==='done'||menuOpen||cool||$('perm').classList.contains('on')||$('over').classList.contains('on'))return;
   const now=performance.now();
   if(state==='idle'){if(peakV<.15)return;start()}
   if(state!=='play')return;
@@ -698,13 +698,9 @@ function finish(now){
   // luego, estadísticas
   setTimeout(()=>{
     document.body.classList.remove('playing','climax');
-    $('over').classList.add('on');cool=true;
-    let n=3;$('again').textContent=T.breathe(n);
-    const iv=setInterval(()=>{n--;
-      if(n>0){$('again').textContent=T.breathe(n);return}
-      clearInterval(iv);cool=false;state='idle';power=0;setLevel(0);
-      $('again').textContent=T.again_res;msg.textContent=T.again_main;showBest();
-    },1000);
+    // los resultados se quedan hasta que se pulse un botón: agitar no empieza otro meneo
+    state='idle';power=0;setLevel(0);msg.textContent=T.again_main;
+    $('over').classList.add('on');
   },4500);
 }
 const TEASE=T.tease;
@@ -779,7 +775,7 @@ $('info').addEventListener('click',e=>{if(e.target===$('info'))closeInfo()});
 $('legalBtn').addEventListener('click',()=>{menuOpen=true;$('legal').classList.add('on');$('legal').querySelector('.lscroll').scrollTop=0});
 $('legalClose').addEventListener('click',()=>{menuOpen=false;$('legal').classList.remove('on')});
 $('toArch').addEventListener('click',()=>{$('over').classList.remove('on');openArchive()});
-$('closeRes').addEventListener('click',()=>{$('over').classList.remove('on')});
+$('againBtn').addEventListener('click',()=>{$('over').classList.remove('on');reset();msg.textContent=T.again_main});
 $('aClose').addEventListener('click',closeArchive);
 $('aClear').addEventListener('click',()=>{
   if(!clearArmed){clearArmed=true;$('aClear').textContent=T.confirm;return}
