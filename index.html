@@ -139,7 +139,7 @@ body.playing .meters{display:grid}
 .mt i{display:block;height:10px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
 .mt i b{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--pink),var(--yel));transition:width .15s}
 .hudMsg{font:clamp(30px,9vw,42px)/1.05 'Caveat Brush',cursive;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.5);transform:rotate(-2deg);min-height:44px}
-body.climax .hudTop b{animation:pop .5s cubic-bezier(.3,1.8,.5,1)}
+body.climax .hudTop b{animation:pop .5s cubic-bezier(.3,1.8,.5,1);white-space:nowrap;font-size:clamp(44px,14vw,80px)}
 body.climax .thermo{height:min(63vh,640px);animation:throb .55s ease-in-out infinite}
 body.climax .thermo img{filter:drop-shadow(0 0 30px rgba(255,214,10,.95)) drop-shadow(0 0 60px rgba(255,46,147,.6))}
 body.climax .meters,body.climax .hudTop span{display:none}
@@ -980,7 +980,7 @@ function finish(now){
   $('fRank').textContent=r+(record?T.newrec:'');
   lastRes={score,secs,strokes,peak,f:Math.round(mF*100),q:Math.round(mT*100),c:Math.round(mC*100),rank:r,record};prepareShare(lastRes);
   // éxtasis a pantalla completa
-  document.body.classList.add('climax');$('hPow').textContent=T.fiu;$('hMsg').textContent=T.ext;
+  document.body.classList.add('climax');$('hPow').textContent=fiuTxt();$('hMsg').textContent=T.ext;
   MENEO.vib([500,120,300,120,900])
   skinFx();
   sndClimax();if(!SKIN.fx){burst();setTimeout(burst,1600)}
@@ -1349,6 +1349,15 @@ $('pkRestore').addEventListener('click',async()=>{
 $('pkClose').addEventListener('click',()=>closePack(false));
 
 // ===== SKINS: elegir termómetro =====
+// Onomatopeya del éxtasis según la skin (clásico usa T.fiu)
+const FIU={
+ cava:{es:'¡POOOP!',ca:'POOOP!',en:'POOOP!',fr:'POOOP !',de:'PLOPP!',it:'POOOP!'},
+ volcan:{es:'¡BRRROOOM!',ca:'BRRROOOM!',en:'KABOOOM!',fr:'BRRROUM !',de:'KAWUMM!',it:'BRRROOOM!'},
+ guindilla:{es:'¡AAAAYYY!',ca:'AAAAIII!',en:'YEEOWCH!',fr:'AÏE AÏE !',de:'AUTSCH!',it:'AHIAAA!'},
+ cohete:{es:'¡ZOOOOM!',ca:'ZOOOOM!',en:'ZOOOOM!',fr:'ZOOOUM !',de:'WUUUSCH!',it:'ZOOOOM!'},
+ pepino:{es:'¡CHOOOF!',ca:'XOOOF!',en:'SPLAAASH!',fr:'SPLAAASH !',de:'PLATSCH!',it:'SPLAAASH!'}
+};
+const fiuTxt=()=>(FIU[SKIN.id]||{})[LANG]||T.fiu;
 let SKIN=SKINS[0];
 function applySkin(sk){
   SKIN=sk;TOP=sk.top;BOTTOM=sk.bottom;paintLiquid();
