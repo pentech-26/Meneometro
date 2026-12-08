@@ -13,7 +13,47 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Meneómetro">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Caveat+Brush&display=swap" rel="stylesheet">
+<link href="fonts/fonts.css" rel="stylesheet">
+<script>
+// ===== PUENTE NATIVO (app de iOS/Android con Capacitor). En la web no hace nada. =====
+(function(){
+  const cap=window.Capacitor;
+  const NATIVE=!!(cap&&cap.isNativePlatform&&cap.isNativePlatform());
+  const call=(plugin,method,opts)=>NATIVE?cap.nativePromise(plugin,method,opts||{}):Promise.reject('web');
+  // Enlace que sale en la tarjeta y al compartir (en la app, location sería "localhost")
+  const SHARE_URL=NATIVE?'https://pentech-26.github.io/Meneometro/':location.origin+location.pathname.replace(/index\.html$/,'');
+  // Vibración: en la app usa el motor háptico real (navigator.vibrate no existe en iPhone)
+  function vib(p){
+    if(!NATIVE){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){};return}
+    const seq=Array.isArray(p)?p:[p];let t=0;
+    seq.forEach((ms,i)=>{if(i%2===0)setTimeout(()=>call('Haptics','vibrate',{duration:ms}).catch(()=>{}),t);t+=ms});
+  }
+  // Guardado: en la app, cada cambio de localStorage se copia también en el almacén nativo,
+  // porque iOS puede vaciar el localStorage de las apps si falta espacio.
+  const KEYS=['meneo_best','meneo_archivo','meneo_mute','meneo_18'];
+  if(NATIVE){
+    const set=Storage.prototype.setItem,rem=Storage.prototype.removeItem;
+    Storage.prototype.setItem=function(k,v){set.call(this,k,v);if(this===localStorage&&KEYS.includes(k))call('Preferences','set',{key:k,value:String(v)}).catch(()=>{})};
+    Storage.prototype.removeItem=function(k){rem.call(this,k);if(this===localStorage&&KEYS.includes(k))call('Preferences','remove',{key:k}).catch(()=>{})};
+    // Si iOS vació el localStorage pero el almacén nativo tiene datos, se restauran y se recarga una vez
+    Promise.all(KEYS.map(k=>call('Preferences','get',{key:k}).then(r=>[k,r&&r.value]).catch(()=>[k,null]))).then(rs=>{
+      let restored=false;
+      rs.forEach(([k,v])=>{
+        if(v!=null&&localStorage.getItem(k)==null){set.call(localStorage,k,v);restored=true}
+        else if(v==null&&localStorage.getItem(k)!=null)call('Preferences','set',{key:k,value:localStorage.getItem(k)}).catch(()=>{});
+      });
+      if(restored&&!sessionStorage.getItem('meneo_restored')){sessionStorage.setItem('meneo_restored','1');location.reload()}
+    });
+  }
+  // Compartir: en la app, guarda la imagen en caché y abre el menú nativo de compartir
+  async function shareNative(blob,text){
+    const b64=await new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=ko;r.readAsDataURL(blob)});
+    const f=await call('Filesystem','writeFile',{path:'meneometro.png',data:b64,directory:'CACHE'});
+    await call('Share','share',{text,files:[f.uri]});
+  }
+  window.MENEO={NATIVE,SHARE_URL,vib,shareNative};
+})();
+</script>
 <style>
 /* VOICE: gamberro de bar, noche de colegas
    IDEA: termómetro-medidor de feria con doble sentido (arte de Davito)
@@ -656,7 +696,7 @@ function fullStroke(peakV,len){
   sumF+=PH.force;sumT+=PH.tech;sumC+=PH.cons;
   power=Math.min(100,power+gain);
   sndStroke(power,PH.force);
-  try{navigator.vibrate&&navigator.vibrate(8+Math.round(PH.force*14))}catch(e){}
+  MENEO.vib(8+Math.round(PH.force*14))
 }
 window.addEventListener('devicemotion',onMotion);
 
@@ -707,7 +747,7 @@ function finish(now){
   lastRes={score,secs,strokes,peak,f:Math.round(mF*100),q:Math.round(mT*100),c:Math.round(mC*100),rank:r,record};prepareShare(lastRes);
   // éxtasis a pantalla completa
   document.body.classList.add('climax');$('hPow').textContent=T.fiu;$('hMsg').textContent=T.ext;
-  try{navigator.vibrate&&navigator.vibrate([200,80,400])}catch(e){}
+  MENEO.vib([200,80,400])
   burst();sndClimax();setTimeout(burst,1600);
   // luego, estadísticas
   setTimeout(()=>{
@@ -817,7 +857,7 @@ async function makeShareImage(r){
   // reto y dirección
   c.font="74px 'Caveat Brush', cursive";c.fillStyle='#ffd60a';c.save();c.translate(W/2,1236);c.rotate(-.025);
   c.shadowColor='#ff2e93';c.shadowOffsetY=5;c.fillText(T.dare,0,0);c.restore();
-  c.font="600 28px Fredoka, sans-serif";c.fillStyle='rgba(255,255,255,.75)';c.fillText(location.host+location.pathname.replace(/index\.html$/,''),W/2,1300);
+  c.font="600 28px Fredoka, sans-serif";c.fillStyle='rgba(255,255,255,.75)';c.fillText(MENEO.SHARE_URL.replace(/^https?:\/\//,'').replace(/\/$/,''),W/2,1300);
   // +18
   rrect(c,W-120,H-120,92,92,46);c.fillStyle='#e0157a';c.fill();c.lineWidth=5;c.strokeStyle='#ffd60a';c.stroke();
   c.fillStyle='#fff';c.font="700 36px Fredoka, sans-serif";c.fillText('+18',W-74,H-61);
@@ -831,8 +871,9 @@ async function doShare(){
   if(!lastRes)return;
   if(!shareFile)await prepareShare(lastRes);
   if(!shareFile)return;
-  const url=location.origin+location.pathname;
+  const url=MENEO.SHARE_URL;
   const data={files:[shareFile],text:T.share_msg(lastRes.score.toLocaleString(T.loc),url)};
+  if(MENEO.NATIVE){try{await MENEO.shareNative(shareFile,data.text);return}catch(e){if(/cancel/i.test(String(e&&(e.message||e))))return}}
   if(navigator.canShare&&navigator.canShare(data)){try{await navigator.share(data);return}catch(e){if(e&&e.name==='AbortError')return}}
   // sin compartir nativo: enseñar la imagen para guardarla a mano
   $('shareImg').src=shareURL;menuOpen=true;$('shareView').classList.add('on');

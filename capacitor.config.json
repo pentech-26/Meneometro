@@ -1,0 +1,8 @@
+{
+  "appId": "com.meneometro.app",
+  "appName": "Meneómetro",
+  "webDir": "www",
+  "backgroundColor": "#1a0a2c",
+  "ios": { "contentInset": "never" },
+  "android": { "allowMixedContent": false }
+}
