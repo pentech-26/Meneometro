@@ -151,6 +151,7 @@ body.climax .meters,body.climax .hudTop span{display:none}
     <div class="hud hudTop"><b id="hPow">0%</b><span id="hRate">0 sacudidas/seg</span></div>
     <div class="thermo" id="thermo">
       <img src="termometro.png" alt="Termómetro del Meneómetro" data-talt="alt_thermo" width="520" height="1234">
+      <img class="cork" id="cork" alt="" hidden>
       <div class="liquid" id="liquid"></div>
       <svg class="wig l" viewBox="0 0 60 120" fill="none" stroke-linecap="round"><path d="M40 10 Q15 60 40 110" stroke="#ffd60a" stroke-width="7"/><path d="M50 30 L40 10 L22 22" stroke="#ffd60a" stroke-width="7" stroke-linejoin="round"/><path d="M50 90 L40 110 L22 98" stroke="#ffd60a" stroke-width="7" stroke-linejoin="round"/><path d="M14 40 Q4 60 14 80" stroke="#ff2e93" stroke-width="5"/></svg>
       <svg class="wig r" viewBox="0 0 60 120" fill="none" stroke-linecap="round"><path d="M40 10 Q15 60 40 110" stroke="#ffd60a" stroke-width="7"/><path d="M50 30 L40 10 L22 22" stroke="#ffd60a" stroke-width="7" stroke-linejoin="round"/><path d="M50 90 L40 110 L22 98" stroke="#ffd60a" stroke-width="7" stroke-linejoin="round"/><path d="M14 40 Q4 60 14 80" stroke="#ff2e93" stroke-width="5"/></svg>
@@ -402,6 +403,10 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:6}
 /* ===== PACK COMPLETO Y MODO DUELO ===== */
 .duelb{display:inline-flex;align-items:center;gap:8px;margin:2px auto 0;padding:8px 18px;border-radius:999px;border:2px solid var(--yel);background:rgba(255,214,10,.1);color:var(--yel);font:700 17px Fredoka,sans-serif;cursor:pointer}
 .duelb:active{transform:translateY(2px)}
+.thermo img.cork{transform-origin:39% 7%}
+.thermo img.cork.pop{animation:corkpop 1.6s cubic-bezier(.3,.5,.4,1) forwards}
+@keyframes corkpop{0%{transform:none}12%{transform:translateY(-2%) rotate(-8deg) scale(1.04)}100%{transform:translate(35%,-140vh) rotate(1080deg)}}
+.sk .pv{position:relative}.sk .pv img{position:absolute;inset:0}
 .prow2{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:2px}
 .prow2 .duelb{margin:0}
 #skins{z-index:8;padding:calc(var(--sat) + 24px) 18px calc(var(--sab) + 18px)}
@@ -695,7 +700,7 @@ document.documentElement.lang=LANG;
 // soon:true = se enseña como "próximamente" (sin dibujo todavía).
 const SKINS=[
   {id:'clasico',img:'termometro.png',mask:'mascara.png',top:13.0,bottom:95.3},
-  {id:'cava',soon:true,emoji:'🍾'},
+  {id:'cava',img:'skins/cava/dibujo.webp',mask:'skins/cava/mascara.png',cork:'skins/cava/corcho.webp',top:16.9,bottom:82.6},
   {id:'volcan',soon:true,emoji:'🌋'},
   {id:'guindilla',soon:true,emoji:'🌶️'},
   {id:'cohete',soon:true,emoji:'🚀'},
@@ -905,6 +910,7 @@ function finish(now){
   // éxtasis a pantalla completa
   document.body.classList.add('climax');$('hPow').textContent=T.fiu;$('hMsg').textContent=T.ext;
   MENEO.vib([500,120,300,120,900])
+  if(SKIN.cork)popCork();
   burst();sndClimax();setTimeout(burst,1600);
   // luego, estadísticas
   setTimeout(()=>{
@@ -919,6 +925,7 @@ let teaseI=0;
 setInterval(()=>{if(!motionSeen&&performance.now()>2500)return;if(state!=='idle'||cool||menuOpen||$('over').classList.contains('on'))return;
   teaseI=(teaseI+1)%TEASE.length;msg.textContent=TEASE[teaseI];msg.classList.remove('pop');void msg.offsetWidth;msg.classList.add('pop')},2800);
 function reset(){
+  $('cork').classList.remove('pop');
   document.body.classList.remove('playing','climax');
   state='idle';power=0;setLevel(0);if(ac)sndHum(0);thermo.classList.remove('shake','hot');
   msg.textContent=TEASE[0];showBest();
@@ -1108,6 +1115,15 @@ function sndHum(p){
   hum.g.gain.setTargetAtTime(v,ac.currentTime,.08);
 }
 // final: silbato que sube + ¡pop! + fanfarria
+// ¡POP! del corcho (skin Descorche)
+function sndPop(){
+  if(muted||!ac)return;const t=ac.currentTime;
+  const s=noise(.25),f=ac.createBiquadFilter(),g=ac.createGain();f.type='bandpass';f.frequency.value=1800;f.Q.value=.8;
+  env(g,t,.22,.002,.9);s.connect(f).connect(g).connect(ac.destination);s.start(t);
+  const o=ac.createOscillator(),og=ac.createGain();o.type='sine';o.frequency.setValueAtTime(900,t);o.frequency.exponentialRampToValueAtTime(140,t+.12);
+  og.gain.setValueAtTime(.5,t);og.gain.exponentialRampToValueAtTime(.0001,t+.15);o.connect(og).connect(ac.destination);o.start(t);o.stop(t+.2);
+}
+function popCork(){const ck=$('cork');ck.classList.remove('pop');void ck.offsetWidth;ck.classList.add('pop');sndPop()}
 function sndClimax(){
   if(muted||!ac)return;const t=ac.currentTime;
   if(hum)hum.g.gain.setTargetAtTime(0,t,.03);
@@ -1233,6 +1249,7 @@ let SKIN=SKINS[0];
 function applySkin(sk){
   SKIN=sk;TOP=sk.top;BOTTOM=sk.bottom;
   thermo.querySelector('img').src=sk.img;
+  const ck=$('cork');ck.classList.remove('pop');if(sk.cork){ck.src=sk.cork;ck.hidden=false}else ck.hidden=true;
   liquid.style.webkitMaskImage=liquid.style.maskImage=`url(${sk.mask})`;
   setLevel(power);
 }
@@ -1244,7 +1261,7 @@ function renderSkins(){
   SKINS.forEach(sk=>{
     const b=document.createElement('button');b.className='sk'+(sk.soon?' soon':'')+(sk===SKIN?' sel':'');
     const pv=document.createElement('div');pv.className='pv';
-    if(sk.soon)pv.textContent=sk.emoji;else{const im=document.createElement('img');im.src=sk.img;im.alt='';pv.append(im)}
+    if(sk.soon)pv.textContent=sk.emoji;else[sk.img,sk.cork].filter(Boolean).forEach(src=>{const im=document.createElement('img');im.src=src;im.alt='';pv.append(im)});
     const nm=document.createElement('span');nm.textContent=SN[sk.id]||sk.id;b.append(pv,nm);
     if(sk.soon||(!PACK.on&&sk.id!=='clasico')){const t=document.createElement('span');t.className='tag';t.textContent=sk.soon?T2.skin_soon:'PACK';b.append(t)}
     b.addEventListener('click',()=>{
