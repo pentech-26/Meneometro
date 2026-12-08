@@ -19,6 +19,7 @@
 (function(){
   const cap=window.Capacitor;
   const NATIVE=!!(cap&&cap.isNativePlatform&&cap.isNativePlatform());
+  if(NATIVE)document.documentElement.classList.add('native');
   const call=(plugin,method,opts)=>NATIVE?cap.nativePromise(plugin,method,opts||{}):Promise.reject('web');
   // Enlace que sale en la tarjeta y al compartir (en la app, location sería "localhost")
   const SHARE_URL=NATIVE?'https://pentech-26.github.io/Meneometro/':location.origin+location.pathname.replace(/index\.html$/,'');
@@ -27,6 +28,12 @@
     if(!NATIVE){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){};return}
     const seq=Array.isArray(p)?p:[p];let t=0;
     seq.forEach((ms,i)=>{if(i%2===0)setTimeout(()=>call('Haptics','vibrate',{duration:ms}).catch(()=>{}),t);t+=ms});
+  }
+  // Golpe de vibración en cada sacudida: más fuerte cuanto más fuerza y más cerca del éxtasis (k de 0 a 1)
+  const IOS=NATIVE&&cap.getPlatform&&cap.getPlatform()==='ios';
+  function thump(k){
+    if(IOS)return call('Haptics','impact',{style:k>.66?'HEAVY':k>.33?'MEDIUM':'LIGHT'}).catch(()=>{});
+    vib(Math.round(25+k*55));
   }
   // Guardado: en la app, cada cambio de localStorage se copia también en el almacén nativo,
   // porque iOS puede vaciar el localStorage de las apps si falta espacio.
@@ -51,7 +58,7 @@
     const f=await call('Filesystem','writeFile',{path:'meneometro.png',data:b64,directory:'CACHE'});
     await call('Share','share',{text,files:[f.uri]});
   }
-  window.MENEO={NATIVE,SHARE_URL,vib,shareNative,call};
+  window.MENEO={NATIVE,SHARE_URL,vib,thump,shareNative,call};
 })();
 </script>
 <style>
@@ -60,11 +67,18 @@
    PICTURE: el termómetro se llena de verde a rojo según la potencia
    COLOUR/TYPE: morado noche, amarillo, rosa chicle; Fredoka + Caveat Brush
    LAYOUT: logo arriba, termómetro a la izquierda, tarjetas a la derecha, frase abajo */
+:root{
+  /* zonas seguras (muesca, barra de gestos). En Android, Capacitor pasa --safe-area-inset-* */
+  --sat:max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px));
+  --sab:max(env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px));
+  /* en la web (PWA de iPhone) las capas se alargan por debajo de la barra; en la app no hace falta */
+  --sabx:var(--sab)}
+html.native{--sabx:0px}
 :root{--bg1:#4a1a78;--bg2:#1a0a2c;--card:rgba(40,16,70,.72);--line:#8b5cf6;--yel:#ffd60a;--pink:#ff2e93;--cream:#fff;--ink:#12051f}
 *{box-sizing:border-box;margin:0;min-width:0;-webkit-tap-highlight-color:transparent}
 html{height:100%;background:var(--bg2)}
 body{min-height:100%;height:100dvh}
-body{background:radial-gradient(120% 80% at 50% 25%,var(--bg1),var(--bg2));color:var(--cream);font:16px/1.3 Fredoka,system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation;padding:calc(env(safe-area-inset-top) + 22px) 14px max(env(safe-area-inset-bottom),10px)}
+body{background:radial-gradient(120% 80% at 50% 25%,var(--bg1),var(--bg2));color:var(--cream);font:16px/1.3 Fredoka,system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation;padding:calc(var(--sat) + 22px) 14px max(var(--sab),10px)}
 body::before{content:"";position:fixed;inset:-20%;background:radial-gradient(30% 25% at 15% 70%,rgba(160,90,255,.25),transparent),radial-gradient(35% 30% at 85% 35%,rgba(255,46,147,.14),transparent);filter:blur(30px);pointer-events:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -113,7 +127,7 @@ body.playing .wig{display:none}
 .hud{display:none;text-align:center}
 .thermo{transition:height .45s cubic-bezier(.3,1.3,.5,1)}
 body.playing .head,body.playing .cards,body.playing .foot,body.playing .mute{opacity:0;pointer-events:none}
-body.playing .main{position:fixed;top:0;left:0;right:0;bottom:calc(-1 * env(safe-area-inset-bottom));z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:6px;padding:calc(env(safe-area-inset-top) + 44px) 16px calc(env(safe-area-inset-bottom) * 2 + 14px);background:radial-gradient(110% 70% at 50% 45%,#5a2290,#1a0a2c)}
+body.playing .main{position:fixed;top:0;left:0;right:0;bottom:calc(-1 * var(--sabx));z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:6px;padding:calc(var(--sat) + 44px) 16px calc(var(--sab) + var(--sabx) + 14px);background:radial-gradient(110% 70% at 50% 45%,#5a2290,#1a0a2c)}
 body.playing .cards{display:none}
 body.playing .thermo{height:min(58vh,600px)}
 body.playing .hud{display:block}
@@ -185,7 +199,7 @@ body.climax .meters,body.climax .hudTop span{display:none}
 </div>
 
 <style>
-.over{position:fixed;top:0;left:0;right:0;bottom:calc(-1 * env(safe-area-inset-bottom));display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(18,5,31,.86);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:24px;text-align:center;z-index:5}
+.over{position:fixed;top:0;left:0;right:0;bottom:calc(-1 * var(--sabx));display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(18,5,31,.86);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:24px;text-align:center;z-index:5}
 .over.on{display:flex}
 .boom{font-weight:700;font-size:clamp(52px,17vw,88px);line-height:1;color:var(--yel);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:0 6px 0 var(--pink);animation:pop .5s cubic-bezier(.3,1.8,.5,1)}
 @keyframes pop{from{transform:scale(.2) rotate(-12deg)}}
@@ -221,7 +235,7 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:6}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:380px}
 .btn.ghost{min-height:50px;font-size:17px;background:transparent;border:2px solid var(--line);box-shadow:none}
 .btn.ghost:active{transform:translateY(2px)}
-#arch{justify-content:flex-start;overflow:hidden;gap:14px;padding:calc(env(safe-area-inset-top) + 40px) 18px 0;background:radial-gradient(120% 60% at 50% 0%,#5a2290,#1a0a2c 70%)}
+#arch{justify-content:flex-start;overflow:hidden;gap:14px;padding:calc(var(--sat) + 40px) 18px 0;background:radial-gradient(120% 60% at 50% 0%,#5a2290,#1a0a2c 70%)}
 #arch h2{font:clamp(42px,12vw,54px)/1 'Caveat Brush',cursive;color:var(--yel);transform:rotate(-3deg);text-shadow:0 4px 0 var(--pink),0 0 24px rgba(255,214,10,.35)}
 .hero{position:relative;z-index:3;transition:padding .2s;width:100%;max-width:440px;display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:22px;border:3px solid var(--yel);background:linear-gradient(135deg,rgba(255,214,10,.22),rgba(255,46,147,.18)),#2c0f4a;box-shadow:0 0 28px rgba(255,214,10,.3),0 10px 24px rgba(10,0,20,.6);text-align:left;overflow:hidden}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.18) 50%,transparent 65%);animation:shine 3.2s ease-in-out infinite}
@@ -263,7 +277,7 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:6}
 .bar i{display:block;height:8px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
 .bar i b{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--pink),var(--yel))}
 .empty{opacity:.9;padding:24px 0;font:26px/1.2 'Caveat Brush',cursive;text-align:center;color:var(--yel)}
-#arch .row2{max-width:440px;padding:6px 0 calc(env(safe-area-inset-bottom) + 18px)}
+#arch .row2{max-width:440px;padding:6px 0 calc(var(--sab) + 18px)}
 .ascroll{flex:1 1 auto!important;min-height:0;width:100%;max-width:440px;overflow-y:auto;display:flex;flex-direction:column;align-items:center;gap:16px;padding:6px 2px 16px;-webkit-mask-image:linear-gradient(transparent,#000 14px,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(transparent,#000 14px,#000 calc(100% - 18px),transparent)}
 .ascroll>*{flex-shrink:0}
 .danger{color:#ffb3d1;border-color:#ff2e93!important}
@@ -296,13 +310,13 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:6}
 #ageNo{display:none}
 </style>
 <style>
-#legal{justify-content:flex-start;overflow:hidden;gap:12px;padding:calc(env(safe-area-inset-top) + 40px) 18px 0;background:radial-gradient(120% 60% at 50% 0%,#5a2290,#1a0a2c 70%)}
+#legal{justify-content:flex-start;overflow:hidden;gap:12px;padding:calc(var(--sat) + 40px) 18px 0;background:radial-gradient(120% 60% at 50% 0%,#5a2290,#1a0a2c 70%)}
 #legal h2{font:clamp(40px,11vw,50px)/1 'Caveat Brush',cursive;color:var(--yel);transform:rotate(-3deg);text-shadow:0 4px 0 var(--pink)}
 .lscroll{flex:1;min-height:0;width:100%;max-width:440px;overflow-y:auto;text-align:left;padding:4px 2px 16px}
 .lscroll h4{font-size:17px;color:var(--yel);margin:16px 0 4px}
 .lscroll p{font-size:15px;line-height:1.5;opacity:.95}
 .lver{font-size:13px;opacity:.7;margin-top:18px;text-align:center}
-#legal .btn{max-width:440px;margin-bottom:calc(env(safe-area-inset-bottom) + 18px);flex:none}
+#legal .btn{max-width:440px;margin-bottom:calc(var(--sab) + 18px);flex:none}
 </style>
 <div class="over" id="legal" role="dialog" aria-label="Aviso legal" data-ta="legal">
   <h2 data-t="legal">Aviso legal</h2>
@@ -390,7 +404,7 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:6}
 .duelb:active{transform:translateY(2px)}
 .duelb em{font-style:normal;font-size:11px;letter-spacing:.06em;background:var(--pink);color:#fff;border-radius:99px;padding:2px 7px}
 body.pack .duelb em{display:none}
-#pack,#duel,#turn,#podium{z-index:8;padding:calc(env(safe-area-inset-top) + 24px) 18px calc(env(safe-area-inset-bottom) + 18px)}
+#pack,#duel,#turn,#podium{z-index:8;padding:calc(var(--sat) + 24px) 18px calc(var(--sab) + 18px)}
 #pack h2,#duel h2,#podium h2{font:clamp(40px,11vw,52px)/1 'Caveat Brush',cursive;color:var(--yel);transform:rotate(-3deg);text-shadow:0 4px 0 var(--pink)}
 .pitems{list-style:none;padding:0;display:flex;flex-direction:column;gap:10px;width:100%;max-width:380px;text-align:left}
 .pitems li{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 14px;font-size:16px;font-weight:600;line-height:1.35}
@@ -795,7 +809,7 @@ function fullStroke(peakV,len){
   sumF+=PH.force;sumT+=PH.tech;sumC+=PH.cons;
   power=Math.min(100,power+gain);
   sndStroke(power,PH.force);
-  MENEO.vib(8+Math.round(PH.force*14))
+  MENEO.thump(Math.min(1,.55*PH.force+.45*power/100))
 }
 window.addEventListener('devicemotion',onMotion);
 
@@ -846,7 +860,7 @@ function finish(now){
   lastRes={score,secs,strokes,peak,f:Math.round(mF*100),q:Math.round(mT*100),c:Math.round(mC*100),rank:r,record};prepareShare(lastRes);
   // éxtasis a pantalla completa
   document.body.classList.add('climax');$('hPow').textContent=T.fiu;$('hMsg').textContent=T.ext;
-  MENEO.vib([200,80,400])
+  MENEO.vib([500,120,300,120,900])
   burst();sndClimax();setTimeout(burst,1600);
   // luego, estadísticas
   setTimeout(()=>{
