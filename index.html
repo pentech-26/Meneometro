@@ -30,7 +30,7 @@
   }
   // Guardado: en la app, cada cambio de localStorage se copia también en el almacén nativo,
   // porque iOS puede vaciar el localStorage de las apps si falta espacio.
-  const KEYS=['meneo_best','meneo_archivo','meneo_mute','meneo_18'];
+  const KEYS=['meneo_best','meneo_archivo','meneo_mute','meneo_18','meneo_pack','meneo_duelo'];
   if(NATIVE){
     const set=Storage.prototype.setItem,rem=Storage.prototype.removeItem;
     Storage.prototype.setItem=function(k,v){set.call(this,k,v);if(this===localStorage&&KEYS.includes(k))call('Preferences','set',{key:k,value:String(v)}).catch(()=>{})};
@@ -51,7 +51,7 @@
     const f=await call('Filesystem','writeFile',{path:'meneometro.png',data:b64,directory:'CACHE'});
     await call('Share','share',{text,files:[f.uri]});
   }
-  window.MENEO={NATIVE,SHARE_URL,vib,shareNative};
+  window.MENEO={NATIVE,SHARE_URL,vib,shareNative,call};
 })();
 </script>
 <style>
@@ -178,6 +178,7 @@ body.climax .meters,body.climax .hudTop span{display:none}
 </style>
   <footer class="foot">
     <p class="msg" id="msg" data-t="tease0">¡Agárralo fuerte y dale!</p>
+    <button class="duelb" id="duelBtn"></button>
     <p class="warn" id="warnTxt" data-t="warn">App de humor para mayores de 18. No nos hacemos responsables de pantallas rotas ni de miradas raras en el metro.</p>
     <p class="legalrow"><button id="legalBtn" data-t="legal">Aviso legal</button> · v1.0</p>
   </footer>
@@ -382,6 +383,65 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:6}
     <p id="permTxt" data-t="start">Un toquecito para despertar el sonido. Lo demás… es cosa de tu muñeca 😏</p>
     <button class="btn" id="permBtn" data-t="start_btn">¡QUE EMPIECE EL MENEO!</button>
   </div>
+</div>
+<style>
+/* ===== PACK COMPLETO Y MODO DUELO ===== */
+.duelb{display:inline-flex;align-items:center;gap:8px;margin:2px auto 0;padding:8px 18px;border-radius:999px;border:2px solid var(--yel);background:rgba(255,214,10,.1);color:var(--yel);font:700 17px Fredoka,sans-serif;cursor:pointer}
+.duelb:active{transform:translateY(2px)}
+.duelb em{font-style:normal;font-size:11px;letter-spacing:.06em;background:var(--pink);color:#fff;border-radius:99px;padding:2px 7px}
+body.pack .duelb em{display:none}
+#pack,#duel,#turn,#podium{z-index:8;padding:calc(env(safe-area-inset-top) + 24px) 18px calc(env(safe-area-inset-bottom) + 18px)}
+#pack h2,#duel h2,#podium h2{font:clamp(40px,11vw,52px)/1 'Caveat Brush',cursive;color:var(--yel);transform:rotate(-3deg);text-shadow:0 4px 0 var(--pink)}
+.pitems{list-style:none;padding:0;display:flex;flex-direction:column;gap:10px;width:100%;max-width:380px;text-align:left}
+.pitems li{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 14px;font-size:16px;font-weight:600;line-height:1.35}
+.pnote{font-size:15px;font-weight:600;opacity:.9;max-width:380px;min-height:1.3em}
+.dsub{font-size:16px;font-weight:600;max-width:380px;opacity:.95}
+.plist{display:flex;flex-direction:column;gap:8px;width:100%;max-width:380px;max-height:42vh;overflow-y:auto;padding:2px}
+.prow{display:grid;grid-template-columns:36px minmax(0,1fr) 40px;align-items:center;gap:8px}
+.prow b{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#6d4aa8;font-weight:700}
+.prow input{width:100%;min-height:46px;border-radius:14px;border:2px solid var(--line);background:rgba(255,255,255,.08);color:#fff;font:600 18px Fredoka,sans-serif;padding:0 12px;-webkit-user-select:text;user-select:text}
+.prow input:focus{outline:none;border-color:var(--yel)}
+.prow button{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);background:none;color:#fff;font:700 20px/1 Fredoka,sans-serif;cursor:pointer}
+.addp{background:none;border:2px dashed var(--line);border-radius:14px;color:#fff;font:600 16px Fredoka,sans-serif;min-height:46px;width:100%;max-width:380px;cursor:pointer}
+#turn .tl{font:24px/1 'Caveat Brush',cursive;color:#fff}
+#turn .tn{font:clamp(52px,16vw,80px)/1 'Caveat Brush',cursive;color:var(--yel);text-shadow:0 5px 0 var(--pink);transform:rotate(-3deg);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#turn .tp{font-size:17px;font-weight:600;max-width:360px;line-height:1.4}
+#turn .tprev{font-size:16px;font-weight:700;color:#fff;background:rgba(255,46,147,.25);border-radius:99px;padding:6px 14px;min-height:1em}
+#turn .tprev:empty{display:none}
+.lnk{background:none;border:0;color:#fff;opacity:.8;font:600 15px Fredoka,sans-serif;text-decoration:underline;padding:8px;cursor:pointer}
+.pod{display:flex;flex-direction:column;gap:10px;width:100%;max-width:380px;max-height:46vh;overflow-y:auto}
+.pod .it{grid-template-columns:44px minmax(0,1fr) auto}
+.win{font:clamp(28px,8vw,36px)/1.1 'Caveat Brush',cursive;color:#fff;max-width:380px}
+.locked{background:rgba(255,214,10,.1);border:2px dashed var(--yel);border-radius:18px;padding:14px;font-size:15px;font-weight:600;line-height:1.4;text-align:center;cursor:pointer}
+</style>
+<div class="over" id="pack" role="dialog">
+  <h2 id="pkTitle"></h2>
+  <ul class="pitems" id="pkItems"></ul>
+  <button class="btn" id="pkBuy"></button>
+  <p class="pnote" id="pkNote"></p>
+  <div class="row2"><button class="btn ghost" id="pkRestore"></button><button class="btn ghost" id="pkClose"></button></div>
+</div>
+<div class="over" id="duel" role="dialog">
+  <h2 id="dTitle"></h2>
+  <p class="dsub" id="dSub"></p>
+  <div class="plist" id="dList"></div>
+  <button class="addp" id="dAdd"></button>
+  <button class="btn" id="dGo"></button>
+  <button class="lnk" id="dCancel"></button>
+</div>
+<div class="over" id="turn" role="dialog">
+  <p class="tprev" id="tPrev"></p>
+  <p class="tl" id="tLbl"></p>
+  <p class="tn" id="tName"></p>
+  <p class="tp" id="tPass"></p>
+  <button class="btn" id="tReady"></button>
+  <button class="lnk" id="tQuit"></button>
+</div>
+<div class="over" id="podium" role="dialog">
+  <h2 id="poTitle"></h2>
+  <p class="win" id="poWin"></p>
+  <div class="pod" id="poList"></div>
+  <div class="row2"><button class="btn ghost" id="poExit"></button><button class="btn share" id="poAgain"></button></div>
 </div>
 <canvas id="cv"></canvas>
 
@@ -591,6 +651,45 @@ const LANG=(()=>{const L=(navigator.languages&&navigator.languages.length?naviga
   return 'en'})();
 const T=I18N[LANG];
 document.documentElement.lang=LANG;
+// ===== TEXTOS DEL PACK Y DEL MODO DUELO =====
+const PACK_I18N={
+es:{duel_btn:'⚔️ Modo Duelo',duel_title:'Modo Duelo',duel_sub:'Varios jugadores, un solo móvil. Quien saque más vigores, gana.',player:n=>`Jugador ${n}`,remove:'Quitar jugador',add:'+ Añadir jugador',go:'¡QUE EMPIECE EL DUELO!',cancel:'Cancelar',
+ turn_of:'Turno de',pass:n=>`Pásale el móvil a ${n}. Cuando esté listo, que pulse el botón y menee.`,ready:'¡LISTO, A MENEAR!',go_name:n=>`¡Dale, ${n}!`,quit:'Abandonar duelo',last:(n,s)=>`${n}: ${s} vigores`,
+ podium:'¡Ranking de la noche!',winner:n=>`👑 ¡${n} es el rey del meneo!`,rematch:'¡REVANCHA!',exit:'Salir',
+ pack_title:'Pack Completo',pack_items:['⚔️ Modo Duelo: piques entre amigos con ranking de la noche','📊 Archivo completo con todos tus meneos','🎁 Y todo lo que llegue: termómetros nuevos, voces y modos de juego, sin pagar más'],
+ buy:p=>`DESBLOQUEAR POR ${p}`,buy_np:'DESBLOQUEAR',restore:'Restaurar compras',later:'Ahora no',pack_web:'El Pack Completo está en la app del Meneómetro para iPhone y Android.',pack_soon:'Las compras estarán disponibles muy pronto.',thanks:'¡Gracias! Pack desbloqueado 🎉',none:'No hay compras que restaurar en esta cuenta.',err:'No se ha podido completar. Inténtalo de nuevo.',
+ more_locked:n=>`🔒 Aquí ves tus últimos ${n} meneos. Desbloquea el archivo completo con el Pack.`},
+ca:{duel_btn:'⚔️ Mode Duel',duel_title:'Mode Duel',duel_sub:'Diversos jugadors, un sol mòbil. Qui tregui més vigors, guanya.',player:n=>`Jugador ${n}`,remove:'Treure jugador',add:'+ Afegir jugador',go:'QUE COMENCI EL DUEL!',cancel:'Cancel·lar',
+ turn_of:'Torn de',pass:n=>`Passa-li el mòbil a ${n}. Quan estigui a punt, que premi el botó i remeni.`,ready:'A PUNT, A REMENAR!',go_name:n=>`Som-hi, ${n}!`,quit:'Abandonar el duel',last:(n,s)=>`${n}: ${s} vigors`,
+ podium:'Rànquing de la nit!',winner:n=>`👑 ${n} és el rei del remeneig!`,rematch:'REVENJA!',exit:'Sortir',
+ pack_title:'Pack Complet',pack_items:['⚔️ Mode Duel: picades entre amics amb rànquing de la nit','📊 Arxiu complet amb totes les teves sessions','🎁 I tot el que arribi: termòmetres nous, veus i modes de joc, sense pagar més'],
+ buy:p=>`DESBLOQUEJAR PER ${p}`,buy_np:'DESBLOQUEJAR',restore:'Restaurar compres',later:'Ara no',pack_web:'El Pack Complet és a l\'app del Meneómetro per a iPhone i Android.',pack_soon:'Les compres estaran disponibles molt aviat.',thanks:'Gràcies! Pack desbloquejat 🎉',none:'No hi ha compres per restaurar en aquest compte.',err:'No s\'ha pogut completar. Torna-ho a provar.',
+ more_locked:n=>`🔒 Aquí veus les teves últimes ${n} sessions. Desbloqueja l'arxiu complet amb el Pack.`},
+en:{duel_btn:'⚔️ Duel Mode',duel_title:'Duel Mode',duel_sub:'Several players, one phone. Most vigour wins.',player:n=>`Player ${n}`,remove:'Remove player',add:'+ Add player',go:'LET THE DUEL BEGIN!',cancel:'Cancel',
+ turn_of:'Up next',pass:n=>`Hand the phone to ${n}. When ready, tap the button and shake.`,ready:'READY, SHAKE IT!',go_name:n=>`Go for it, ${n}!`,quit:'Quit duel',last:(n,s)=>`${n}: ${s} vigour`,
+ podium:'Tonight\'s ranking!',winner:n=>`👑 ${n} is the shake king!`,rematch:'REMATCH!',exit:'Exit',
+ pack_title:'Full Pack',pack_items:['⚔️ Duel Mode: face off with friends and rank the night','📊 Full archive with every session','🎁 Plus everything that comes next: new thermometers, voices and game modes, no extra cost'],
+ buy:p=>`UNLOCK FOR ${p}`,buy_np:'UNLOCK',restore:'Restore purchases',later:'Not now',pack_web:'The Full Pack is in the Meneómetro app for iPhone and Android.',pack_soon:'Purchases will be available very soon.',thanks:'Thanks! Pack unlocked 🎉',none:'No purchases to restore on this account.',err:'Couldn\'t complete it. Please try again.',
+ more_locked:n=>`🔒 You're seeing your last ${n} sessions. Unlock the full archive with the Pack.`},
+fr:{duel_btn:'⚔️ Mode Duel',duel_title:'Mode Duel',duel_sub:'Plusieurs joueurs, un seul téléphone. Le plus vigoureux gagne.',player:n=>`Joueur ${n}`,remove:'Retirer le joueur',add:'+ Ajouter un joueur',go:'QUE LE DUEL COMMENCE !',cancel:'Annuler',
+ turn_of:'Au tour de',pass:n=>`Passe le téléphone à ${n}. Quand c'est prêt, appuie sur le bouton et secoue.`,ready:'PRÊT, ON SECOUE !',go_name:n=>`Vas-y, ${n} !`,quit:'Abandonner le duel',last:(n,s)=>`${n} : ${s} de vigueur`,
+ podium:'Le classement de la soirée !',winner:n=>`👑 ${n} est le roi de la secousse !`,rematch:'REVANCHE !',exit:'Quitter',
+ pack_title:'Pack Complet',pack_items:['⚔️ Mode Duel : défis entre amis avec classement de la soirée','📊 Archive complète de toutes tes sessions','🎁 Et tout ce qui arrive : nouveaux thermomètres, voix et modes de jeu, sans rien payer de plus'],
+ buy:p=>`DÉBLOQUER POUR ${p}`,buy_np:'DÉBLOQUER',restore:'Restaurer les achats',later:'Plus tard',pack_web:'Le Pack Complet est dans l\'app Meneómetro pour iPhone et Android.',pack_soon:'Les achats seront bientôt disponibles.',thanks:'Merci ! Pack débloqué 🎉',none:'Aucun achat à restaurer sur ce compte.',err:'Impossible de terminer. Réessaie.',
+ more_locked:n=>`🔒 Tu vois tes ${n} dernières sessions. Débloque l'archive complète avec le Pack.`},
+de:{duel_btn:'⚔️ Duell-Modus',duel_title:'Duell-Modus',duel_sub:'Mehrere Spieler, ein Handy. Wer am meisten Power hat, gewinnt.',player:n=>`Spieler ${n}`,remove:'Spieler entfernen',add:'+ Spieler hinzufügen',go:'LASST DAS DUELL BEGINNEN!',cancel:'Abbrechen',
+ turn_of:'Jetzt ist dran',pass:n=>`Gib das Handy an ${n}. Wenn bereit, Knopf drücken und schütteln.`,ready:'BEREIT, SCHÜTTELN!',go_name:n=>`Los, ${n}!`,quit:'Duell abbrechen',last:(n,s)=>`${n}: ${s} Power`,
+ podium:'Rangliste des Abends!',winner:n=>`👑 ${n} ist der Schüttelkönig!`,rematch:'REVANCHE!',exit:'Beenden',
+ pack_title:'Komplett-Pack',pack_items:['⚔️ Duell-Modus: Wettkampf unter Freunden mit Rangliste','📊 Vollständiges Archiv aller Runden','🎁 Und alles, was noch kommt: neue Thermometer, Stimmen und Spielmodi, ohne Aufpreis'],
+ buy:p=>`FREISCHALTEN FÜR ${p}`,buy_np:'FREISCHALTEN',restore:'Käufe wiederherstellen',later:'Jetzt nicht',pack_web:'Das Komplett-Pack gibt es in der Meneómetro-App für iPhone und Android.',pack_soon:'Käufe sind bald verfügbar.',thanks:'Danke! Pack freigeschaltet 🎉',none:'Keine Käufe zum Wiederherstellen in diesem Konto.',err:'Hat nicht geklappt. Bitte erneut versuchen.',
+ more_locked:n=>`🔒 Du siehst deine letzten ${n} Runden. Schalte das ganze Archiv mit dem Pack frei.`},
+it:{duel_btn:'⚔️ Modalità Duello',duel_title:'Modalità Duello',duel_sub:'Più giocatori, un solo telefono. Vince chi ha più vigore.',player:n=>`Giocatore ${n}`,remove:'Rimuovi giocatore',add:'+ Aggiungi giocatore',go:'CHE IL DUELLO ABBIA INIZIO!',cancel:'Annulla',
+ turn_of:'Tocca a',pass:n=>`Passa il telefono a ${n}. Quando è pronto, premi il pulsante e scuoti.`,ready:'PRONTO, SCUOTI!',go_name:n=>`Dai, ${n}!`,quit:'Abbandona il duello',last:(n,s)=>`${n}: ${s} di vigore`,
+ podium:'La classifica della serata!',winner:n=>`👑 ${n} è il re della scossa!`,rematch:'RIVINCITA!',exit:'Esci',
+ pack_title:'Pack Completo',pack_items:['⚔️ Modalità Duello: sfide tra amici con classifica della serata','📊 Archivio completo di tutte le sessioni','🎁 E tutto quello che arriverà: nuovi termometri, voci e modalità, senza pagare di più'],
+ buy:p=>`SBLOCCA A ${p}`,buy_np:'SBLOCCA',restore:'Ripristina acquisti',later:'Non ora',pack_web:'Il Pack Completo è nell\'app Meneómetro per iPhone e Android.',pack_soon:'Gli acquisti saranno disponibili a breve.',thanks:'Grazie! Pack sbloccato 🎉',none:'Nessun acquisto da ripristinare su questo account.',err:'Non è stato possibile completare. Riprova.',
+ more_locked:n=>`🔒 Vedi le tue ultime ${n} sessioni. Sblocca l'archivio completo con il Pack.`}
+};
 
 </script>
 <script>
@@ -738,7 +837,7 @@ function finish(now){
   const score=Math.round(Math.max(60,1100-secs*35)*(.6+.4*mT)+mF*250+mC*200+peak*10);
   const record=score>best;
   if(record){best=score;try{localStorage.setItem('meneo_best',best)}catch(e){}}
-  archive.push({d:Date.now(),s:score,t:+secs.toFixed(1),n:strokes,p:peak,f:Math.round(mF*100),q:Math.round(mT*100),c:Math.round(mC*100)});saveArchive();
+  archive.push({d:Date.now(),s:score,t:+secs.toFixed(1),n:strokes,p:peak,f:Math.round(mF*100),q:Math.round(mT*100),c:Math.round(mC*100),...(DUEL.active?{w:DUEL.players[DUEL.i]}:{})});saveArchive();
   $('fForce').textContent=Math.round(mF*100)+'%';$('fTech').textContent=Math.round(mT*100)+'%';$('fCons').textContent=Math.round(mC*100)+'%';
   $('fScore').textContent=score.toLocaleString(T.loc);$('fTime').textContent=fmt(secs)+' s';
   $('fTotal').textContent=strokes;$('fPeak').textContent=fmt(peak);
@@ -754,7 +853,7 @@ function finish(now){
     document.body.classList.remove('playing','climax');
     // los resultados se quedan hasta que se pulse un botón: agitar no empieza otro meneo
     state='idle';power=0;setLevel(0);msg.textContent=T.again_main;
-    $('over').classList.add('on');
+    if(DUEL.active)DUEL.after(lastRes);else $('over').classList.add('on');
   },4500);
 }
 const TEASE=T.tease;
@@ -783,12 +882,15 @@ function renderArchive(){
   // puesto de cada meneo según sus vigores
   const order=archive.map((g,i)=>[g.s,i]).sort((a,b)=>b[0]-a[0]);const rank={};order.forEach(([,i],k)=>rank[i]=k+1);
   const el=(tag,cls,txt)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(txt!=null)x.textContent=txt;return x};
-  archive.map((g,i)=>[g,i]).reverse().forEach(([g,i])=>{
+  const shown=archive.map((g,i)=>[g,i]).reverse();
+  let lk=null;
+  if(!PACK.on&&shown.length>FREE_LIST){shown.length=FREE_LIST;lk=el('p','locked',T2.more_locked(FREE_LIST));lk.addEventListener('click',()=>{closeArchive();openPack(openArchive)})}
+  shown.forEach(([g,i])=>{
     const r=rank[i];
     const it=el('div','it'+(r===1?' top':''));
     const md=el('div','md '+(r<=3?'m'+r:'n'),r);
     const mid=el('div');mid.append(el('div','d',fdate(g.d)));
-    const ch=el('div','chips');ch.append(el('i','ex',T.chip_ext(fmt(Number(g.t)))),el('i',null,T.chip_str(g.n)));mid.append(ch);
+    const ch=el('div','chips');ch.append(el('i','ex',T.chip_ext(fmt(Number(g.t)))),el('i',null,T.chip_str(g.n)));if(g.w)ch.append(el('i',null,'⚔️ '+g.w));mid.append(ch);
     const s=el('div','s',Number(g.s).toLocaleString(T.loc));s.append(el('small',null,T.vig));
     it.append(md,mid,s);
     if(g.q!=null){
@@ -801,6 +903,7 @@ function renderArchive(){
     }
     L.append(it);
   });
+  if(lk)L.append(lk);
 }
 let clearArmed=false;
 function openArchive(){menuOpen=true;clearArmed=false;$('aClear').textContent=T.clear;renderArchive();$('arch').classList.add('on');$('ascroll').scrollTop=0;document.querySelector('.hero').classList.remove('mini')}
@@ -1006,6 +1109,137 @@ $('permBtn').addEventListener('click',async()=>{
   }catch(e){$('permTxt').textContent=embedded?embMsg:T.perm_fail}
 });
 setTimeout(()=>{if(!motionSeen)msg.textContent=embedded?embMsg:T.no_sensor},2500);
+
+// ===== PACK COMPLETO (compra única dentro de la app) =====
+// Claves públicas de RevenueCat (se rellenan cuando David cree la cuenta). Vacías = compras desactivadas.
+const RC_KEYS={ios:'',android:''};
+const ENT='pack'; // nombre del "entitlement" en RevenueCat
+const FREE_LIST=10; // meneos que se ven en el archivo sin el Pack
+const T2=PACK_I18N[LANG]||PACK_I18N.en;
+const PACK={on:false,pkg:null,price:null,ready:false};
+try{PACK.on=localStorage.getItem('meneo_pack')==='1'}catch(e){}
+function setPack(on){PACK.on=!!on;document.body.classList.toggle('pack',PACK.on);try{on?localStorage.setItem('meneo_pack','1'):localStorage.removeItem('meneo_pack')}catch(e){}}
+setPack(PACK.on);
+const rcKey=MENEO.NATIVE?RC_KEYS[window.Capacitor.getPlatform()]:'';
+const hasPack=ci=>!!(ci&&ci.entitlements&&ci.entitlements.active&&ci.entitlements.active[ENT]);
+(async()=>{
+  if(!rcKey)return;
+  try{
+    await MENEO.call('Purchases','configure',{apiKey:rcKey});
+    const r=await MENEO.call('Purchases','getCustomerInfo');setPack(hasPack(r.customerInfo));
+    const o=await MENEO.call('Purchases','getOfferings');
+    const pk=o&&o.current&&o.current.availablePackages&&o.current.availablePackages[0];
+    if(pk){PACK.pkg=pk;PACK.price=pk.product&&pk.product.priceString}
+    PACK.ready=true;
+  }catch(e){}
+})();
+let packThen=null,packPrev=false;
+function openPack(then){
+  packThen=then||null;packPrev=menuOpen;menuOpen=true;
+  $('pkTitle').textContent=T2.pack_title;
+  const ul=$('pkItems');ul.textContent='';T2.pack_items.forEach(s=>{const li=document.createElement('li');li.textContent=s;ul.append(li)});
+  const can=!!(PACK.ready&&PACK.pkg);
+  $('pkBuy').textContent=PACK.price?T2.buy(PACK.price):T2.buy_np;
+  $('pkBuy').style.display=MENEO.NATIVE?'':'none';$('pkRestore').style.display=MENEO.NATIVE?'':'none';
+  $('pkNote').textContent=!MENEO.NATIVE?T2.pack_web:can?'':T2.pack_soon;
+  $('pkRestore').textContent=T2.restore;$('pkClose').textContent=T2.later;
+  $('pack').classList.add('on');
+}
+function closePack(ok){
+  $('pack').classList.remove('on');menuOpen=packPrev;
+  if(ok&&packThen){const f=packThen;packThen=null;f()}
+}
+const isCancel=e=>{const s=String(e&&(e.code||'')+' '+(e.message||e));return /cancel/i.test(s)||(e&&(e.userCancelled||String(e.code)==='1'))};
+$('pkBuy').addEventListener('click',async()=>{
+  if(!PACK.pkg){$('pkNote').textContent=T2.pack_soon;return}
+  $('pkBuy').disabled=true;
+  try{const r=await MENEO.call('Purchases','purchasePackage',{aPackage:PACK.pkg});
+    if(hasPack(r.customerInfo)){setPack(true);$('pkNote').textContent=T2.thanks;MENEO.vib([60,60,120]);setTimeout(()=>closePack(true),900)}
+  }catch(e){if(!isCancel(e))$('pkNote').textContent=T2.err}
+  $('pkBuy').disabled=false;
+});
+$('pkRestore').addEventListener('click',async()=>{
+  if(!rcKey){$('pkNote').textContent=T2.pack_soon;return}
+  try{const r=await MENEO.call('Purchases','restorePurchases');
+    if(hasPack(r.customerInfo)){setPack(true);$('pkNote').textContent=T2.thanks;setTimeout(()=>closePack(true),900)}
+    else $('pkNote').textContent=T2.none;
+  }catch(e){$('pkNote').textContent=T2.err}
+});
+$('pkClose').addEventListener('click',()=>closePack(false));
+
+// ===== MODO DUELO: varios jugadores, un móvil =====
+const DUEL={active:false,players:[],i:0,res:[]};
+window.DUEL=DUEL;
+let duelNames=[];try{duelNames=JSON.parse(localStorage.getItem('meneo_duelo')||'[]')||[]}catch(e){}
+function duelRow(name,k){
+  const row=document.createElement('div');row.className='prow';
+  const b=document.createElement('b');b.textContent=k+1;
+  const inp=document.createElement('input');inp.maxLength=14;inp.value=name||'';inp.placeholder=T2.player(k+1);inp.autocomplete='off';
+  const x=document.createElement('button');x.textContent='×';x.setAttribute('aria-label',T2.remove);
+  x.addEventListener('click',()=>{const v=duelInputs();if(v.length<=2)return;v.splice(k,1);duelRender(v)});
+  row.append(b,inp,x);return row;
+}
+const duelInputs=()=>[...$('dList').querySelectorAll('input')].map(i=>i.value.trim());
+function duelRender(names){
+  const L=$('dList');L.textContent='';names.forEach((n,k)=>L.append(duelRow(n,k)));
+  $('dAdd').style.display=names.length>=8?'none':'';
+}
+function openDuel(){
+  if(!PACK.on)return openPack(openDuel);
+  menuOpen=true;$('over').classList.remove('on');reset();
+  $('dTitle').textContent=T2.duel_title;$('dSub').textContent=T2.duel_sub;
+  $('dAdd').textContent=T2.add;$('dGo').textContent=T2.go;$('dCancel').textContent=T2.cancel;
+  duelRender(duelNames.length>=2?duelNames:['','']);
+  $('duel').classList.add('on');
+}
+$('dAdd').addEventListener('click',()=>{const v=duelInputs();if(v.length<8){v.push('');duelRender(v);const ins=$('dList').querySelectorAll('input');ins[ins.length-1].focus()}});
+$('dCancel').addEventListener('click',()=>{$('duel').classList.remove('on');menuOpen=false});
+$('dGo').addEventListener('click',()=>{
+  const v=duelInputs();const names=v.map((n,k)=>n||T2.player(k+1));
+  duelNames=v;try{localStorage.setItem('meneo_duelo',JSON.stringify(v))}catch(e){}
+  if(document.activeElement)document.activeElement.blur();
+  $('duel').classList.remove('on');
+  Object.assign(DUEL,{active:true,players:names,i:0,res:[]});
+  showTurn('');
+});
+function showTurn(prev){
+  menuOpen=true;const n=DUEL.players[DUEL.i];
+  $('tPrev').textContent=prev;$('tLbl').textContent=T2.turn_of;$('tName').textContent=n;
+  $('tPass').textContent=T2.pass(n);$('tReady').textContent=T2.ready;$('tQuit').textContent=T2.quit;
+  $('turn').classList.add('on');
+}
+$('tReady').addEventListener('click',()=>{audioOn();$('turn').classList.remove('on');reset();menuOpen=false;msg.textContent=T2.go_name(DUEL.players[DUEL.i])});
+$('tQuit').addEventListener('click',()=>{DUEL.active=false;$('turn').classList.remove('on');reset();menuOpen=false});
+// lo llama finish() al acabar cada meneo del duelo
+DUEL.after=r=>{
+  const name=DUEL.players[DUEL.i];DUEL.res.push({name,s:r.score,t:r.secs,n:r.strokes});
+  const prev=T2.last(name,r.score.toLocaleString(T.loc));
+  DUEL.i++;
+  if(DUEL.i<DUEL.players.length)return showTurn(prev);
+  showPodium();
+};
+function showPodium(){
+  menuOpen=true;
+  const rs=DUEL.res.slice().sort((a,b)=>b.s-a.s);
+  $('poTitle').textContent=T2.podium;$('poWin').textContent=T2.winner(rs[0].name);
+  $('poExit').textContent=T2.exit;$('poAgain').textContent=T2.rematch;
+  const L=$('poList');L.textContent='';
+  rs.forEach((g,k)=>{
+    const it=document.createElement('div');it.className='it'+(k===0?' top':'');
+    const md=document.createElement('div');md.className='md '+(k<3?'m'+(k+1):'n');md.textContent=k+1;
+    const mid=document.createElement('div');const d=document.createElement('div');d.className='d';d.textContent=g.name;mid.append(d);
+    const ch=document.createElement('div');ch.className='chips';const c1=document.createElement('i');c1.className='ex';c1.textContent=T.chip_ext(fmt(Number(g.t)));
+    const c2=document.createElement('i');c2.textContent=T.chip_str(g.n);ch.append(c1,c2);mid.append(ch);
+    const s=document.createElement('div');s.className='s';s.textContent=g.s.toLocaleString(T.loc);const sm=document.createElement('small');sm.textContent=T.vig;s.append(sm);
+    it.append(md,mid,s);L.append(it);
+  });
+  $('podium').classList.add('on');burst();
+}
+$('poAgain').addEventListener('click',()=>{$('podium').classList.remove('on');Object.assign(DUEL,{active:true,i:0,res:[]});showTurn('')});
+$('poExit').addEventListener('click',()=>{$('podium').classList.remove('on');DUEL.active=false;reset();menuOpen=false;msg.textContent=T.again_main});
+$('duelBtn').innerHTML='';
+{const s=document.createElement('span');s.textContent=T2.duel_btn;const em=document.createElement('em');em.textContent='PACK';$('duelBtn').append(s,em)}
+$('duelBtn').addEventListener('click',openDuel);
 }
 </script>
 </body>

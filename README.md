@@ -23,3 +23,10 @@ npm run ios       # abre Xcode
 - Récord, archivo y ajustes copiados al almacén nativo, para que iOS no los borre.
 - Compartir con el menú nativo del móvil.
 - Fuentes incluidas en `fonts/`: funciona sin internet.
+
+## Pack Completo (compra única)
+
+- Gratis: modo clásico y los últimos 10 meneos del archivo.
+- Con el Pack: Modo Duelo (2 a 8 jugadores en el mismo móvil, con ranking) y archivo completo. Lo que llegue después se suma al Pack.
+- Compras con [RevenueCat](https://www.revenuecat.com): en `index.html`, rellenar `RC_KEYS` con las claves públicas de iOS y Android. El *entitlement* se llama `pack` y la *offering* actual debe tener un paquete de pago único (1,99 €).
+- Mientras `RC_KEYS` esté vacío, el botón de compra avisa de que las compras llegarán pronto. En la web, el Pack remite a la app.
