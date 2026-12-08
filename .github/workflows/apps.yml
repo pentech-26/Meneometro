@@ -22,7 +22,11 @@ jobs:
       - uses: actions/setup-java@v6
         with: { distribution: temurin, java-version: 21, cache: gradle }
       - run: npm ci
-      - run: npm run build && npx cap sync android
+      - name: Web con la clave de prueba de RevenueCat (solo para el APK de prueba)
+        env:
+          # Clave pública de la Test Store: compras de mentira. Nunca va en la versión publicada.
+          RC_TEST_KEY: test_orpHGjOXWOGwuywwpRSuCeOXCAn
+        run: npm run build && npx cap sync android
       - name: APK de prueba
         working-directory: android
         run: ./gradlew assembleDebug --no-daemon
@@ -39,6 +43,7 @@ jobs:
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         working-directory: android
         run: |
+          (cd .. && npm run build && npx cap copy android)  # sin la clave de prueba
           echo "$KS" | base64 -d > "$RUNNER_TEMP/upload.jks"
           ANDROID_KEYSTORE_FILE="$RUNNER_TEMP/upload.jks" ./gradlew bundleRelease --no-daemon
       - uses: actions/upload-artifact@v7

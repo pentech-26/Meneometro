@@ -1127,6 +1127,9 @@ setTimeout(()=>{if(!motionSeen)msg.textContent=embedded?embMsg:T.no_sensor},2500
 // ===== PACK COMPLETO (compra única dentro de la app) =====
 // Claves públicas de RevenueCat (se rellenan cuando David cree la cuenta). Vacías = compras desactivadas.
 const RC_KEYS={ios:'',android:''};
+// Clave de la Test Store de RevenueCat (compras de mentira). Solo la mete el script de compilación
+// en los APK de prueba; en el repo y en la versión publicada queda vacía.
+const RC_TEST='';
 const ENT='pack'; // nombre del "entitlement" en RevenueCat
 const FREE_LIST=10; // meneos que se ven en el archivo sin el Pack
 const T2=PACK_I18N[LANG]||PACK_I18N.en;
@@ -1134,7 +1137,7 @@ const PACK={on:false,pkg:null,price:null,ready:false};
 try{PACK.on=localStorage.getItem('meneo_pack')==='1'}catch(e){}
 function setPack(on){PACK.on=!!on;document.body.classList.toggle('pack',PACK.on);try{on?localStorage.setItem('meneo_pack','1'):localStorage.removeItem('meneo_pack')}catch(e){}}
 setPack(PACK.on);
-const rcKey=MENEO.NATIVE?RC_KEYS[window.Capacitor.getPlatform()]:'';
+const rcKey=MENEO.NATIVE?(RC_TEST||RC_KEYS[window.Capacitor.getPlatform()]):'';
 const hasPack=ci=>!!(ci&&ci.entitlements&&ci.entitlements.active&&ci.entitlements.active[ENT]);
 (async()=>{
   if(!rcKey)return;
