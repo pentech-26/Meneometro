@@ -37,7 +37,7 @@
   }
   // Guardado: en la app, cada cambio de localStorage se copia también en el almacén nativo,
   // porque iOS puede vaciar el localStorage de las apps si falta espacio.
-  const KEYS=['meneo_best','meneo_archivo','meneo_mute','meneo_18','meneo_pack','meneo_duelo','meneo_tope'];
+  const KEYS=['meneo_best','meneo_archivo','meneo_mute','meneo_18','meneo_pack','meneo_duelo','meneo_tope','meneo_skin'];
   if(NATIVE){
     const set=Storage.prototype.setItem,rem=Storage.prototype.removeItem;
     Storage.prototype.setItem=function(k,v){set.call(this,k,v);if(this===localStorage&&KEYS.includes(k))call('Preferences','set',{key:k,value:String(v)}).catch(()=>{})};
@@ -192,7 +192,7 @@ body.climax .meters,body.climax .hudTop span{display:none}
 </style>
   <footer class="foot">
     <p class="msg" id="msg" data-t="tease0">¡Agárralo fuerte y dale!</p>
-    <button class="duelb" id="duelBtn"></button>
+    <div class="prow2"><button class="duelb" id="duelBtn"></button><button class="duelb" id="skinBtn"></button></div>
     <p class="warn" id="warnTxt" data-t="warn">App de humor para mayores de 18. No nos hacemos responsables de pantallas rotas ni de miradas raras en el metro.</p>
     <p class="legalrow"><button id="legalBtn" data-t="legal">Aviso legal</button> · v1.0</p>
   </footer>
@@ -402,6 +402,18 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:6}
 /* ===== PACK COMPLETO Y MODO DUELO ===== */
 .duelb{display:inline-flex;align-items:center;gap:8px;margin:2px auto 0;padding:8px 18px;border-radius:999px;border:2px solid var(--yel);background:rgba(255,214,10,.1);color:var(--yel);font:700 17px Fredoka,sans-serif;cursor:pointer}
 .duelb:active{transform:translateY(2px)}
+.prow2{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:2px}
+.prow2 .duelb{margin:0}
+#skins{z-index:8;padding:calc(var(--sat) + 24px) 18px calc(var(--sab) + 18px)}
+#skins h2{font:clamp(36px,10vw,48px)/1 'Caveat Brush',cursive;color:var(--yel);transform:rotate(-3deg);text-shadow:0 4px 0 var(--pink)}
+.sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%;max-width:400px;overflow-y:auto;max-height:62vh;padding:4px}
+.sk{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--card);border:3px solid var(--line);border-radius:18px;padding:10px 4px 8px;cursor:pointer;color:#fff;font:600 14px Fredoka,sans-serif}
+.sk.sel{border-color:var(--yel);box-shadow:0 0 18px rgba(255,214,10,.45)}
+.sk .pv{height:110px;aspect-ratio:520/1234;display:grid;place-items:center;font-size:40px}
+.sk .pv img{width:100%;height:100%;object-fit:contain}
+.sk.soon{opacity:.55;cursor:default}
+.sk .tag{position:absolute;top:6px;right:6px;font-size:11px;background:var(--pink);border-radius:99px;padding:1px 6px}
+.sk.soon .tag{background:#6d4aa8}
 .duelb em{font-style:normal;font-size:11px;letter-spacing:.06em;background:var(--pink);color:#fff;border-radius:99px;padding:2px 7px}
 body.pack .duelb em{display:none}
 #pack,#duel,#turn,#podium,#full{z-index:8;padding:calc(var(--sat) + 24px) 18px calc(var(--sab) + 18px)}
@@ -441,6 +453,11 @@ body.pack .duelb em{display:none}
   <p class="dsub" id="fuText"></p>
   <button class="btn" id="fuCta"></button>
   <button class="lnk" id="fuLater"></button>
+</div>
+<div class="over" id="skins" role="dialog">
+  <h2 id="skTitle"></h2>
+  <div class="sgrid" id="skGrid"></div>
+  <button class="btn" id="skOk" style="max-width:400px"></button>
 </div>
 <div class="over" id="duel" role="dialog">
   <h2 id="dTitle"></h2>
@@ -672,39 +689,59 @@ const LANG=(()=>{const L=(navigator.languages&&navigator.languages.length?naviga
   return 'en'})();
 const T=I18N[LANG];
 document.documentElement.lang=LANG;
+// ===== SKINS DEL TERMÓMETRO =====
+// Cada skin: dibujo (png 520x1234 o el doble) + máscara del líquido (blanco = donde se ve el líquido)
+// + zona que se llena (top/bottom en % de la altura). La clásica es gratis; el resto, con el Pack.
+// soon:true = se enseña como "próximamente" (sin dibujo todavía).
+const SKINS=[
+  {id:'clasico',img:'termometro.png',mask:'mascara.png',top:13.0,bottom:95.3},
+  {id:'cava',soon:true,emoji:'🍾'},
+  {id:'volcan',soon:true,emoji:'🌋'},
+  {id:'guindilla',soon:true,emoji:'🌶️'},
+  {id:'cohete',soon:true,emoji:'🚀'},
+  {id:'pepino',soon:true,emoji:'🥒'}
+];
+const SKIN_NAMES={
+  es:{clasico:'Clásico',cava:'Descorche',volcan:'Erupción',guindilla:'La Picante',cohete:'Despegue',pepino:'Pepinazo'},
+  ca:{clasico:'Clàssic',cava:'Destap',volcan:'Erupció',guindilla:'La Picant',cohete:'Enlairament',pepino:'Cogombrot'},
+  en:{clasico:'Classic',cava:'Pop the Cork',volcan:'Eruption',guindilla:'Hot Stuff',cohete:'Lift-off',pepino:'Big Pickle'},
+  fr:{clasico:'Classique',cava:'Sabrage',volcan:'Éruption',guindilla:'Le Piment',cohete:'Décollage',pepino:'Gros Cornichon'},
+  de:{clasico:'Klassisch',cava:'Korkenknall',volcan:'Ausbruch',guindilla:'Scharfe Sache',cohete:'Abheben',pepino:'Gurkenkönig'},
+  it:{clasico:'Classico',cava:'Stappata',volcan:'Eruzione',guindilla:'Il Piccante',cohete:'Decollo',pepino:'Cetriolone'}
+};
 // ===== TEXTOS DEL PACK Y DEL MODO DUELO =====
 const PACK_I18N={
-es:{full_title:'¡Archivo lleno!',full_text:n=>`La versión gratis te enseña tus últimos ${n} meneos. Los demás quedan guardados bajo llave 🔒 Con el Pack los ves todos, y además desbloqueas el Modo Duelo.`,full_cta:'VER EL PACK',duel_btn:'⚔️ Modo Duelo',duel_title:'Modo Duelo',duel_sub:'Varios jugadores, un solo móvil. Quien saque más vigores, gana.',player:n=>`Jugador ${n}`,remove:'Quitar jugador',add:'+ Añadir jugador',go:'¡QUE EMPIECE EL DUELO!',cancel:'Cancelar',
+es:{skin_btn:'🌡️ Termómetros',skin_title:'Elige tu termómetro',skin_soon:'Próximamente',skin_ok:'¡Listo!',full_title:'¡Archivo lleno!',full_text:n=>`La versión gratis te enseña tus últimos ${n} meneos. Los demás quedan guardados bajo llave 🔒 Con el Pack los ves todos, y además desbloqueas el Modo Duelo.`,full_cta:'VER EL PACK',duel_btn:'⚔️ Modo Duelo',duel_title:'Modo Duelo',duel_sub:'Varios jugadores, un solo móvil. Quien saque más vigores, gana.',player:n=>`Jugador ${n}`,remove:'Quitar jugador',add:'+ Añadir jugador',go:'¡QUE EMPIECE EL DUELO!',cancel:'Cancelar',
  turn_of:'Turno de',pass:n=>`Pásale el móvil a ${n}. Cuando esté listo, que pulse el botón y menee.`,ready:'¡LISTO, A MENEAR!',go_name:n=>`¡Dale, ${n}!`,quit:'Abandonar duelo',last:(n,s)=>`${n}: ${s} vigores`,
  podium:'¡Ranking de la noche!',winner:n=>`👑 ¡${n} es el rey del meneo!`,rematch:'¡REVANCHA!',exit:'Salir',
  pack_title:'Pack Completo',pack_items:['⚔️ Modo Duelo: piques entre amigos con ranking de la noche','📊 Archivo completo con todos tus meneos','🎁 Y todo lo que llegue: termómetros nuevos, voces y modos de juego, sin pagar más'],
  buy:p=>`DESBLOQUEAR POR ${p}`,buy_np:'DESBLOQUEAR',restore:'Restaurar compras',later:'Ahora no',pack_web:'El Pack Completo está en la app del Meneómetro para iPhone y Android.',pack_soon:'Las compras estarán disponibles muy pronto.',thanks:'¡Gracias! Pack desbloqueado 🎉',none:'No hay compras que restaurar en esta cuenta.',err:'No se ha podido completar. Inténtalo de nuevo.',
  more_locked:n=>`🔒 Aquí ves tus últimos ${n} meneos. Desbloquea el archivo completo con el Pack.`},
-ca:{full_title:'Arxiu ple!',full_text:n=>`La versió gratuïta et mostra les teves últimes ${n} sessions. Les altres queden guardades amb clau 🔒 Amb el Pack les veus totes, i a més desbloqueges el Mode Duel.`,full_cta:'VEURE EL PACK',duel_btn:'⚔️ Mode Duel',duel_title:'Mode Duel',duel_sub:'Diversos jugadors, un sol mòbil. Qui tregui més vigors, guanya.',player:n=>`Jugador ${n}`,remove:'Treure jugador',add:'+ Afegir jugador',go:'QUE COMENCI EL DUEL!',cancel:'Cancel·lar',
+ca:{skin_btn:'🌡️ Termòmetres',skin_title:'Tria el teu termòmetre',skin_soon:'Aviat',skin_ok:'Fet!',full_title:'Arxiu ple!',full_text:n=>`La versió gratuïta et mostra les teves últimes ${n} sessions. Les altres queden guardades amb clau 🔒 Amb el Pack les veus totes, i a més desbloqueges el Mode Duel.`,full_cta:'VEURE EL PACK',duel_btn:'⚔️ Mode Duel',duel_title:'Mode Duel',duel_sub:'Diversos jugadors, un sol mòbil. Qui tregui més vigors, guanya.',player:n=>`Jugador ${n}`,remove:'Treure jugador',add:'+ Afegir jugador',go:'QUE COMENCI EL DUEL!',cancel:'Cancel·lar',
  turn_of:'Torn de',pass:n=>`Passa-li el mòbil a ${n}. Quan estigui a punt, que premi el botó i remeni.`,ready:'A PUNT, A REMENAR!',go_name:n=>`Som-hi, ${n}!`,quit:'Abandonar el duel',last:(n,s)=>`${n}: ${s} vigors`,
  podium:'Rànquing de la nit!',winner:n=>`👑 ${n} és el rei del remeneig!`,rematch:'REVENJA!',exit:'Sortir',
  pack_title:'Pack Complet',pack_items:['⚔️ Mode Duel: picades entre amics amb rànquing de la nit','📊 Arxiu complet amb totes les teves sessions','🎁 I tot el que arribi: termòmetres nous, veus i modes de joc, sense pagar més'],
  buy:p=>`DESBLOQUEJAR PER ${p}`,buy_np:'DESBLOQUEJAR',restore:'Restaurar compres',later:'Ara no',pack_web:'El Pack Complet és a l\'app del Meneómetro per a iPhone i Android.',pack_soon:'Les compres estaran disponibles molt aviat.',thanks:'Gràcies! Pack desbloquejat 🎉',none:'No hi ha compres per restaurar en aquest compte.',err:'No s\'ha pogut completar. Torna-ho a provar.',
  more_locked:n=>`🔒 Aquí veus les teves últimes ${n} sessions. Desbloqueja l'arxiu complet amb el Pack.`},
-en:{full_title:'Archive full!',full_text:n=>`The free version shows your last ${n} sessions. The rest are kept under lock and key 🔒 With the Pack you see them all, and you unlock Duel Mode too.`,full_cta:'SEE THE PACK',duel_btn:'⚔️ Duel Mode',duel_title:'Duel Mode',duel_sub:'Several players, one phone. Most vigour wins.',player:n=>`Player ${n}`,remove:'Remove player',add:'+ Add player',go:'LET THE DUEL BEGIN!',cancel:'Cancel',
+en:{skin_btn:'🌡️ Thermometers',skin_title:'Pick your thermometer',skin_soon:'Coming soon',skin_ok:'Done!',full_title:'Archive full!',full_text:n=>`The free version shows your last ${n} sessions. The rest are kept under lock and key 🔒 With the Pack you see them all, and you unlock Duel Mode too.`,full_cta:'SEE THE PACK',duel_btn:'⚔️ Duel Mode',duel_title:'Duel Mode',duel_sub:'Several players, one phone. Most vigour wins.',player:n=>`Player ${n}`,remove:'Remove player',add:'+ Add player',go:'LET THE DUEL BEGIN!',cancel:'Cancel',
  turn_of:'Up next',pass:n=>`Hand the phone to ${n}. When ready, tap the button and shake.`,ready:'READY, SHAKE IT!',go_name:n=>`Go for it, ${n}!`,quit:'Quit duel',last:(n,s)=>`${n}: ${s} vigour`,
  podium:'Tonight\'s ranking!',winner:n=>`👑 ${n} is the shake king!`,rematch:'REMATCH!',exit:'Exit',
  pack_title:'Full Pack',pack_items:['⚔️ Duel Mode: face off with friends and rank the night','📊 Full archive with every session','🎁 Plus everything that comes next: new thermometers, voices and game modes, no extra cost'],
  buy:p=>`UNLOCK FOR ${p}`,buy_np:'UNLOCK',restore:'Restore purchases',later:'Not now',pack_web:'The Full Pack is in the Meneómetro app for iPhone and Android.',pack_soon:'Purchases will be available very soon.',thanks:'Thanks! Pack unlocked 🎉',none:'No purchases to restore on this account.',err:'Couldn\'t complete it. Please try again.',
  more_locked:n=>`🔒 You're seeing your last ${n} sessions. Unlock the full archive with the Pack.`},
-fr:{full_title:'Archive pleine !',full_text:n=>`La version gratuite affiche tes ${n} dernières sessions. Les autres sont gardées sous clé 🔒 Avec le Pack, tu les vois toutes et tu débloques le Mode Duel.`,full_cta:'VOIR LE PACK',duel_btn:'⚔️ Mode Duel',duel_title:'Mode Duel',duel_sub:'Plusieurs joueurs, un seul téléphone. Le plus vigoureux gagne.',player:n=>`Joueur ${n}`,remove:'Retirer le joueur',add:'+ Ajouter un joueur',go:'QUE LE DUEL COMMENCE !',cancel:'Annuler',
+fr:{skin_btn:'🌡️ Thermomètres',skin_title:'Choisis ton thermomètre',skin_soon:'Bientôt',skin_ok:'C\'est bon !',full_title:'Archive pleine !',full_text:n=>`La version gratuite affiche tes ${n} dernières sessions. Les autres sont gardées sous clé 🔒 Avec le Pack, tu les vois toutes et tu débloques le Mode Duel.`,full_cta:'VOIR LE PACK',duel_btn:'⚔️ Mode Duel',duel_title:'Mode Duel',duel_sub:'Plusieurs joueurs, un seul téléphone. Le plus vigoureux gagne.',player:n=>`Joueur ${n}`,remove:'Retirer le joueur',add:'+ Ajouter un joueur',go:'QUE LE DUEL COMMENCE !',cancel:'Annuler',
  turn_of:'Au tour de',pass:n=>`Passe le téléphone à ${n}. Quand c'est prêt, appuie sur le bouton et secoue.`,ready:'PRÊT, ON SECOUE !',go_name:n=>`Vas-y, ${n} !`,quit:'Abandonner le duel',last:(n,s)=>`${n} : ${s} de vigueur`,
  podium:'Le classement de la soirée !',winner:n=>`👑 ${n} est le roi de la secousse !`,rematch:'REVANCHE !',exit:'Quitter',
  pack_title:'Pack Complet',pack_items:['⚔️ Mode Duel : défis entre amis avec classement de la soirée','📊 Archive complète de toutes tes sessions','🎁 Et tout ce qui arrive : nouveaux thermomètres, voix et modes de jeu, sans rien payer de plus'],
  buy:p=>`DÉBLOQUER POUR ${p}`,buy_np:'DÉBLOQUER',restore:'Restaurer les achats',later:'Plus tard',pack_web:'Le Pack Complet est dans l\'app Meneómetro pour iPhone et Android.',pack_soon:'Les achats seront bientôt disponibles.',thanks:'Merci ! Pack débloqué 🎉',none:'Aucun achat à restaurer sur ce compte.',err:'Impossible de terminer. Réessaie.',
  more_locked:n=>`🔒 Tu vois tes ${n} dernières sessions. Débloque l'archive complète avec le Pack.`},
-de:{full_title:'Archiv voll!',full_text:n=>`Die Gratisversion zeigt deine letzten ${n} Runden. Der Rest bleibt unter Verschluss 🔒 Mit dem Pack siehst du alle und schaltest den Duell-Modus frei.`,full_cta:'ZUM PACK',duel_btn:'⚔️ Duell-Modus',duel_title:'Duell-Modus',duel_sub:'Mehrere Spieler, ein Handy. Wer am meisten Power hat, gewinnt.',player:n=>`Spieler ${n}`,remove:'Spieler entfernen',add:'+ Spieler hinzufügen',go:'LASST DAS DUELL BEGINNEN!',cancel:'Abbrechen',
+de:{skin_btn:'🌡️ Thermometer',skin_title:'Wähle dein Thermometer',skin_soon:'Demnächst',skin_ok:'Fertig!',full_title:'Archiv voll!',full_text:n=>`Die Gratisversion zeigt deine letzten ${n} Runden. Der Rest bleibt unter Verschluss 🔒 Mit dem Pack siehst du alle und schaltest den Duell-Modus frei.`,full_cta:'ZUM PACK',duel_btn:'⚔️ Duell-Modus',duel_title:'Duell-Modus',duel_sub:'Mehrere Spieler, ein Handy. Wer am meisten Power hat, gewinnt.',player:n=>`Spieler ${n}`,remove:'Spieler entfernen',add:'+ Spieler hinzufügen',go:'LASST DAS DUELL BEGINNEN!',cancel:'Abbrechen',
  turn_of:'Jetzt ist dran',pass:n=>`Gib das Handy an ${n}. Wenn bereit, Knopf drücken und schütteln.`,ready:'BEREIT, SCHÜTTELN!',go_name:n=>`Los, ${n}!`,quit:'Duell abbrechen',last:(n,s)=>`${n}: ${s} Power`,
  podium:'Rangliste des Abends!',winner:n=>`👑 ${n} ist der Schüttelkönig!`,rematch:'REVANCHE!',exit:'Beenden',
  pack_title:'Komplett-Pack',pack_items:['⚔️ Duell-Modus: Wettkampf unter Freunden mit Rangliste','📊 Vollständiges Archiv aller Runden','🎁 Und alles, was noch kommt: neue Thermometer, Stimmen und Spielmodi, ohne Aufpreis'],
  buy:p=>`FREISCHALTEN FÜR ${p}`,buy_np:'FREISCHALTEN',restore:'Käufe wiederherstellen',later:'Jetzt nicht',pack_web:'Das Komplett-Pack gibt es in der Meneómetro-App für iPhone und Android.',pack_soon:'Käufe sind bald verfügbar.',thanks:'Danke! Pack freigeschaltet 🎉',none:'Keine Käufe zum Wiederherstellen in diesem Konto.',err:'Hat nicht geklappt. Bitte erneut versuchen.',
  more_locked:n=>`🔒 Du siehst deine letzten ${n} Runden. Schalte das ganze Archiv mit dem Pack frei.`},
-it:{full_title:'Archivio pieno!',full_text:n=>`La versione gratuita mostra le tue ultime ${n} sessioni. Le altre restano sotto chiave 🔒 Con il Pack le vedi tutte e sblocchi la Modalità Duello.`,full_cta:'VEDI IL PACK',duel_btn:'⚔️ Modalità Duello',duel_title:'Modalità Duello',duel_sub:'Più giocatori, un solo telefono. Vince chi ha più vigore.',player:n=>`Giocatore ${n}`,remove:'Rimuovi giocatore',add:'+ Aggiungi giocatore',go:'CHE IL DUELLO ABBIA INIZIO!',cancel:'Annulla',
+it:{skin_btn:'🌡️ Termometri',skin_title:'Scegli il tuo termometro',skin_soon:'Prossimamente',skin_ok:'Fatto!',full_title:'Archivio pieno!',full_text:n=>`La versione gratuita mostra le tue ultime ${n} sessioni. Le altre restano sotto chiave 🔒 Con il Pack le vedi tutte e sblocchi la Modalità Duello.`,full_cta:'VEDI IL PACK',duel_btn:'⚔️ Modalità Duello',duel_title:'Modalità Duello',duel_sub:'Più giocatori, un solo telefono. Vince chi ha più vigore.',player:n=>`Giocatore ${n}`,remove:'Rimuovi giocatore',add:'+ Aggiungi giocatore',go:'CHE IL DUELLO ABBIA INIZIO!',cancel:'Annulla',
  turn_of:'Tocca a',pass:n=>`Passa il telefono a ${n}. Quando è pronto, premi il pulsante e scuoti.`,ready:'PRONTO, SCUOTI!',go_name:n=>`Dai, ${n}!`,quit:'Abbandona il duello',last:(n,s)=>`${n}: ${s} di vigore`,
  podium:'La classifica della serata!',winner:n=>`👑 ${n} è il re della scossa!`,rematch:'RIVINCITA!',exit:'Esci',
  pack_title:'Pack Completo',pack_items:['⚔️ Modalità Duello: sfide tra amici con classifica della serata','📊 Archivio completo di tutte le sessioni','🎁 E tutto quello che arriverà: nuovi termometri, voci e modalità, senza pagare di più'],
@@ -724,7 +761,7 @@ document.querySelectorAll('[data-ta]').forEach(e=>{const v=T[e.dataset.ta];if(v)
 document.querySelectorAll('[data-talt]').forEach(e=>{const v=T[e.dataset.talt];if(v)e.alt=v});
 const liquid=$('liquid'),thermo=$('thermo'),msg=$('msg');
 // zona rellenable del termómetro (en % de la altura de la imagen)
-const TOP=13.0,BOTTOM=95.3;
+let TOP=13.0,BOTTOM=95.3; // cambian con la skin
 const PHRASES=[0,15,35,55,75,90].map((k,i)=>[k,T.phrases[i]]);
 const RANKS=[0,400,700,1000].map((k,i)=>[k,T.ranks[i]]);
 let state='idle',power=0,strokes=0,t0=0,last=0,peak=0,motionSeen=false;
@@ -943,7 +980,7 @@ function wrapText(c,txt,maxW){const w=txt.split(' ');const out=[];let line='';
 function rrect(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
 async function makeShareImage(r){
   try{await Promise.all([document.fonts.load("700 100px Fredoka"),document.fonts.load("600 30px Fredoka"),document.fonts.load("60px 'Caveat Brush'")])}catch(e){}
-  const [logo,th,mk]=await Promise.all([loadImg('logo.png'),loadImg('termometro.png'),loadImg('mascara.png')]);
+  const [logo,th,mk]=await Promise.all([loadImg('logo.png'),loadImg(SKIN.img),loadImg(SKIN.mask)]);
   const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
   // fondo con rayos
   let g=c.createRadialGradient(330,760,40,540,620,1000);g.addColorStop(0,'#6a2aa8');g.addColorStop(1,'#14061f');c.fillStyle=g;c.fillRect(0,0,W,H);
@@ -1190,6 +1227,39 @@ $('pkRestore').addEventListener('click',async()=>{
   }catch(e){$('pkNote').textContent=T2.err}
 });
 $('pkClose').addEventListener('click',()=>closePack(false));
+
+// ===== SKINS: elegir termómetro =====
+let SKIN=SKINS[0];
+function applySkin(sk){
+  SKIN=sk;TOP=sk.top;BOTTOM=sk.bottom;
+  thermo.querySelector('img').src=sk.img;
+  liquid.style.webkitMaskImage=liquid.style.maskImage=`url(${sk.mask})`;
+  setLevel(power);
+}
+{let id='clasico';try{id=localStorage.getItem('meneo_skin')||'clasico'}catch(e){}
+ const sk=SKINS.find(x=>x.id===id&&!x.soon);if(sk&&(PACK.on||sk.id==='clasico'))applySkin(sk)}
+const SN=SKIN_NAMES[LANG]||SKIN_NAMES.en;
+function renderSkins(){
+  const G=$('skGrid');G.textContent='';
+  SKINS.forEach(sk=>{
+    const b=document.createElement('button');b.className='sk'+(sk.soon?' soon':'')+(sk===SKIN?' sel':'');
+    const pv=document.createElement('div');pv.className='pv';
+    if(sk.soon)pv.textContent=sk.emoji;else{const im=document.createElement('img');im.src=sk.img;im.alt='';pv.append(im)}
+    const nm=document.createElement('span');nm.textContent=SN[sk.id]||sk.id;b.append(pv,nm);
+    if(sk.soon||(!PACK.on&&sk.id!=='clasico')){const t=document.createElement('span');t.className='tag';t.textContent=sk.soon?T2.skin_soon:'PACK';b.append(t)}
+    b.addEventListener('click',()=>{
+      if(sk.soon)return;
+      const pick=()=>{applySkin(sk);try{localStorage.setItem('meneo_skin',sk.id)}catch(e){};renderSkins()};
+      if(!PACK.on&&sk.id!=='clasico'){$('skins').classList.remove('on');return openPack(()=>{$('skins').classList.add('on');menuOpen=true;pick()})}
+      pick();
+    });
+    G.append(b);
+  });
+}
+function openSkins(){menuOpen=true;$('skTitle').textContent=T2.skin_title;$('skOk').textContent=T2.skin_ok;renderSkins();$('skins').classList.add('on')}
+$('skOk').addEventListener('click',()=>{$('skins').classList.remove('on');menuOpen=false});
+$('skinBtn').textContent=T2.skin_btn;
+$('skinBtn').addEventListener('click',openSkins);
 
 // ===== AVISO DE ARCHIVO LLENO (versión gratis) =====
 // Sale la primera vez que hay más meneos de los que se ven, y luego cada 5 partidas, para no dar la lata.

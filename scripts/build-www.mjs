@@ -1,6 +1,6 @@
 // Copia la web (los archivos de la raíz que sirve GitHub Pages) a www/,
 // que es la carpeta que Capacitor mete dentro de las apps de iOS y Android.
-import { rmSync, mkdirSync, copyFileSync, readFileSync, writeFileSync } from 'node:fs';
+import { rmSync, mkdirSync, copyFileSync, readFileSync, writeFileSync, existsSync, cpSync } from 'node:fs';
 
 const FILES = [
   'index.html', 'manifest.json', 'termometro.png', 'mascara.png',
@@ -12,6 +12,8 @@ const FILES = [
 rmSync('www', { recursive: true, force: true });
 mkdirSync('www/fonts', { recursive: true });
 for (const f of FILES) copyFileSync(f, `www/${f}`);
+// Skins del termómetro (dibujo + máscara de cada una)
+if (existsSync('skins')) cpSync('skins', 'www/skins', { recursive: true });
 // Solo para versiones de prueba: RC_TEST_KEY=test_xxx npm run build
 const testKey = process.env.RC_TEST_KEY || '';
 if (testKey) {

@@ -30,3 +30,7 @@ npm run ios       # abre Xcode
 - Con el Pack: Modo Duelo (2 a 8 jugadores en el mismo móvil, con ranking) y archivo completo. Lo que llegue después se suma al Pack.
 - Compras con [RevenueCat](https://www.revenuecat.com): en `index.html`, rellenar `RC_KEYS` con las claves públicas de iOS y Android. El *entitlement* se llama `pack` y la *offering* actual debe tener un paquete de pago único (1,99 €).
 - Mientras `RC_KEYS` esté vacío, el botón de compra avisa de que las compras llegarán pronto. En la web, el Pack remite a la app.
+
+## Skins del termómetro
+
+Lista `SKINS` en `index.html`. Cada skin lleva un dibujo y una máscara (PNG transparentes de 1040 × 2468 px, proporción 520:1234) en `skins/<id>/`, más la zona que se llena (`top` y `bottom`, en % de la altura). La clásica es gratis y las demás van con el Pack. Las marcadas `soon:true` salen como "Próximamente".
