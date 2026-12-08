@@ -26,7 +26,7 @@ npm run ios       # abre Xcode
 
 ## Pack Completo (compra única)
 
-- Gratis: modo clásico y los últimos 10 meneos del archivo.
+- Gratis: modo clásico y los últimos 3 meneos (los demás se guardan y aparecen al comprar el Pack; aviso de archivo lleno la 1.ª vez y luego cada 5 partidas) del archivo.
 - Con el Pack: Modo Duelo (2 a 8 jugadores en el mismo móvil, con ranking) y archivo completo. Lo que llegue después se suma al Pack.
 - Compras con [RevenueCat](https://www.revenuecat.com): en `index.html`, rellenar `RC_KEYS` con las claves públicas de iOS y Android. El *entitlement* se llama `pack` y la *offering* actual debe tener un paquete de pago único (1,99 €).
 - Mientras `RC_KEYS` esté vacío, el botón de compra avisa de que las compras llegarán pronto. En la web, el Pack remite a la app.

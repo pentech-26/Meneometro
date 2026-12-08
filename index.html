@@ -37,7 +37,7 @@
   }
   // Guardado: en la app, cada cambio de localStorage se copia también en el almacén nativo,
   // porque iOS puede vaciar el localStorage de las apps si falta espacio.
-  const KEYS=['meneo_best','meneo_archivo','meneo_mute','meneo_18','meneo_pack','meneo_duelo'];
+  const KEYS=['meneo_best','meneo_archivo','meneo_mute','meneo_18','meneo_pack','meneo_duelo','meneo_tope'];
   if(NATIVE){
     const set=Storage.prototype.setItem,rem=Storage.prototype.removeItem;
     Storage.prototype.setItem=function(k,v){set.call(this,k,v);if(this===localStorage&&KEYS.includes(k))call('Preferences','set',{key:k,value:String(v)}).catch(()=>{})};
@@ -404,7 +404,7 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:6}
 .duelb:active{transform:translateY(2px)}
 .duelb em{font-style:normal;font-size:11px;letter-spacing:.06em;background:var(--pink);color:#fff;border-radius:99px;padding:2px 7px}
 body.pack .duelb em{display:none}
-#pack,#duel,#turn,#podium{z-index:8;padding:calc(var(--sat) + 24px) 18px calc(var(--sab) + 18px)}
+#pack,#duel,#turn,#podium,#full{z-index:8;padding:calc(var(--sat) + 24px) 18px calc(var(--sab) + 18px)}
 #pack h2,#duel h2,#podium h2{font:clamp(40px,11vw,52px)/1 'Caveat Brush',cursive;color:var(--yel);transform:rotate(-3deg);text-shadow:0 4px 0 var(--pink)}
 .pitems{list-style:none;padding:0;display:flex;flex-direction:column;gap:10px;width:100%;max-width:380px;text-align:left}
 .pitems li{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 14px;font-size:16px;font-weight:600;line-height:1.35}
@@ -434,6 +434,13 @@ body.pack .duelb em{display:none}
   <button class="btn" id="pkBuy"></button>
   <p class="pnote" id="pkNote"></p>
   <div class="row2"><button class="btn ghost" id="pkRestore"></button><button class="btn ghost" id="pkClose"></button></div>
+</div>
+<div class="over" id="full" role="dialog">
+  <div class="b18" style="font-size:54px">🔒</div>
+  <h2 id="fuTitle" style="font:clamp(40px,11vw,52px)/1 'Caveat Brush',cursive;color:var(--yel);transform:rotate(-3deg);text-shadow:0 4px 0 var(--pink)"></h2>
+  <p class="dsub" id="fuText"></p>
+  <button class="btn" id="fuCta"></button>
+  <button class="lnk" id="fuLater"></button>
 </div>
 <div class="over" id="duel" role="dialog">
   <h2 id="dTitle"></h2>
@@ -667,37 +674,37 @@ const T=I18N[LANG];
 document.documentElement.lang=LANG;
 // ===== TEXTOS DEL PACK Y DEL MODO DUELO =====
 const PACK_I18N={
-es:{duel_btn:'⚔️ Modo Duelo',duel_title:'Modo Duelo',duel_sub:'Varios jugadores, un solo móvil. Quien saque más vigores, gana.',player:n=>`Jugador ${n}`,remove:'Quitar jugador',add:'+ Añadir jugador',go:'¡QUE EMPIECE EL DUELO!',cancel:'Cancelar',
+es:{full_title:'¡Archivo lleno!',full_text:n=>`La versión gratis te enseña tus últimos ${n} meneos. Los demás quedan guardados bajo llave 🔒 Con el Pack los ves todos, y además desbloqueas el Modo Duelo.`,full_cta:'VER EL PACK',duel_btn:'⚔️ Modo Duelo',duel_title:'Modo Duelo',duel_sub:'Varios jugadores, un solo móvil. Quien saque más vigores, gana.',player:n=>`Jugador ${n}`,remove:'Quitar jugador',add:'+ Añadir jugador',go:'¡QUE EMPIECE EL DUELO!',cancel:'Cancelar',
  turn_of:'Turno de',pass:n=>`Pásale el móvil a ${n}. Cuando esté listo, que pulse el botón y menee.`,ready:'¡LISTO, A MENEAR!',go_name:n=>`¡Dale, ${n}!`,quit:'Abandonar duelo',last:(n,s)=>`${n}: ${s} vigores`,
  podium:'¡Ranking de la noche!',winner:n=>`👑 ¡${n} es el rey del meneo!`,rematch:'¡REVANCHA!',exit:'Salir',
  pack_title:'Pack Completo',pack_items:['⚔️ Modo Duelo: piques entre amigos con ranking de la noche','📊 Archivo completo con todos tus meneos','🎁 Y todo lo que llegue: termómetros nuevos, voces y modos de juego, sin pagar más'],
  buy:p=>`DESBLOQUEAR POR ${p}`,buy_np:'DESBLOQUEAR',restore:'Restaurar compras',later:'Ahora no',pack_web:'El Pack Completo está en la app del Meneómetro para iPhone y Android.',pack_soon:'Las compras estarán disponibles muy pronto.',thanks:'¡Gracias! Pack desbloqueado 🎉',none:'No hay compras que restaurar en esta cuenta.',err:'No se ha podido completar. Inténtalo de nuevo.',
  more_locked:n=>`🔒 Aquí ves tus últimos ${n} meneos. Desbloquea el archivo completo con el Pack.`},
-ca:{duel_btn:'⚔️ Mode Duel',duel_title:'Mode Duel',duel_sub:'Diversos jugadors, un sol mòbil. Qui tregui més vigors, guanya.',player:n=>`Jugador ${n}`,remove:'Treure jugador',add:'+ Afegir jugador',go:'QUE COMENCI EL DUEL!',cancel:'Cancel·lar',
+ca:{full_title:'Arxiu ple!',full_text:n=>`La versió gratuïta et mostra les teves últimes ${n} sessions. Les altres queden guardades amb clau 🔒 Amb el Pack les veus totes, i a més desbloqueges el Mode Duel.`,full_cta:'VEURE EL PACK',duel_btn:'⚔️ Mode Duel',duel_title:'Mode Duel',duel_sub:'Diversos jugadors, un sol mòbil. Qui tregui més vigors, guanya.',player:n=>`Jugador ${n}`,remove:'Treure jugador',add:'+ Afegir jugador',go:'QUE COMENCI EL DUEL!',cancel:'Cancel·lar',
  turn_of:'Torn de',pass:n=>`Passa-li el mòbil a ${n}. Quan estigui a punt, que premi el botó i remeni.`,ready:'A PUNT, A REMENAR!',go_name:n=>`Som-hi, ${n}!`,quit:'Abandonar el duel',last:(n,s)=>`${n}: ${s} vigors`,
  podium:'Rànquing de la nit!',winner:n=>`👑 ${n} és el rei del remeneig!`,rematch:'REVENJA!',exit:'Sortir',
  pack_title:'Pack Complet',pack_items:['⚔️ Mode Duel: picades entre amics amb rànquing de la nit','📊 Arxiu complet amb totes les teves sessions','🎁 I tot el que arribi: termòmetres nous, veus i modes de joc, sense pagar més'],
  buy:p=>`DESBLOQUEJAR PER ${p}`,buy_np:'DESBLOQUEJAR',restore:'Restaurar compres',later:'Ara no',pack_web:'El Pack Complet és a l\'app del Meneómetro per a iPhone i Android.',pack_soon:'Les compres estaran disponibles molt aviat.',thanks:'Gràcies! Pack desbloquejat 🎉',none:'No hi ha compres per restaurar en aquest compte.',err:'No s\'ha pogut completar. Torna-ho a provar.',
  more_locked:n=>`🔒 Aquí veus les teves últimes ${n} sessions. Desbloqueja l'arxiu complet amb el Pack.`},
-en:{duel_btn:'⚔️ Duel Mode',duel_title:'Duel Mode',duel_sub:'Several players, one phone. Most vigour wins.',player:n=>`Player ${n}`,remove:'Remove player',add:'+ Add player',go:'LET THE DUEL BEGIN!',cancel:'Cancel',
+en:{full_title:'Archive full!',full_text:n=>`The free version shows your last ${n} sessions. The rest are kept under lock and key 🔒 With the Pack you see them all, and you unlock Duel Mode too.`,full_cta:'SEE THE PACK',duel_btn:'⚔️ Duel Mode',duel_title:'Duel Mode',duel_sub:'Several players, one phone. Most vigour wins.',player:n=>`Player ${n}`,remove:'Remove player',add:'+ Add player',go:'LET THE DUEL BEGIN!',cancel:'Cancel',
  turn_of:'Up next',pass:n=>`Hand the phone to ${n}. When ready, tap the button and shake.`,ready:'READY, SHAKE IT!',go_name:n=>`Go for it, ${n}!`,quit:'Quit duel',last:(n,s)=>`${n}: ${s} vigour`,
  podium:'Tonight\'s ranking!',winner:n=>`👑 ${n} is the shake king!`,rematch:'REMATCH!',exit:'Exit',
  pack_title:'Full Pack',pack_items:['⚔️ Duel Mode: face off with friends and rank the night','📊 Full archive with every session','🎁 Plus everything that comes next: new thermometers, voices and game modes, no extra cost'],
  buy:p=>`UNLOCK FOR ${p}`,buy_np:'UNLOCK',restore:'Restore purchases',later:'Not now',pack_web:'The Full Pack is in the Meneómetro app for iPhone and Android.',pack_soon:'Purchases will be available very soon.',thanks:'Thanks! Pack unlocked 🎉',none:'No purchases to restore on this account.',err:'Couldn\'t complete it. Please try again.',
  more_locked:n=>`🔒 You're seeing your last ${n} sessions. Unlock the full archive with the Pack.`},
-fr:{duel_btn:'⚔️ Mode Duel',duel_title:'Mode Duel',duel_sub:'Plusieurs joueurs, un seul téléphone. Le plus vigoureux gagne.',player:n=>`Joueur ${n}`,remove:'Retirer le joueur',add:'+ Ajouter un joueur',go:'QUE LE DUEL COMMENCE !',cancel:'Annuler',
+fr:{full_title:'Archive pleine !',full_text:n=>`La version gratuite affiche tes ${n} dernières sessions. Les autres sont gardées sous clé 🔒 Avec le Pack, tu les vois toutes et tu débloques le Mode Duel.`,full_cta:'VOIR LE PACK',duel_btn:'⚔️ Mode Duel',duel_title:'Mode Duel',duel_sub:'Plusieurs joueurs, un seul téléphone. Le plus vigoureux gagne.',player:n=>`Joueur ${n}`,remove:'Retirer le joueur',add:'+ Ajouter un joueur',go:'QUE LE DUEL COMMENCE !',cancel:'Annuler',
  turn_of:'Au tour de',pass:n=>`Passe le téléphone à ${n}. Quand c'est prêt, appuie sur le bouton et secoue.`,ready:'PRÊT, ON SECOUE !',go_name:n=>`Vas-y, ${n} !`,quit:'Abandonner le duel',last:(n,s)=>`${n} : ${s} de vigueur`,
  podium:'Le classement de la soirée !',winner:n=>`👑 ${n} est le roi de la secousse !`,rematch:'REVANCHE !',exit:'Quitter',
  pack_title:'Pack Complet',pack_items:['⚔️ Mode Duel : défis entre amis avec classement de la soirée','📊 Archive complète de toutes tes sessions','🎁 Et tout ce qui arrive : nouveaux thermomètres, voix et modes de jeu, sans rien payer de plus'],
  buy:p=>`DÉBLOQUER POUR ${p}`,buy_np:'DÉBLOQUER',restore:'Restaurer les achats',later:'Plus tard',pack_web:'Le Pack Complet est dans l\'app Meneómetro pour iPhone et Android.',pack_soon:'Les achats seront bientôt disponibles.',thanks:'Merci ! Pack débloqué 🎉',none:'Aucun achat à restaurer sur ce compte.',err:'Impossible de terminer. Réessaie.',
  more_locked:n=>`🔒 Tu vois tes ${n} dernières sessions. Débloque l'archive complète avec le Pack.`},
-de:{duel_btn:'⚔️ Duell-Modus',duel_title:'Duell-Modus',duel_sub:'Mehrere Spieler, ein Handy. Wer am meisten Power hat, gewinnt.',player:n=>`Spieler ${n}`,remove:'Spieler entfernen',add:'+ Spieler hinzufügen',go:'LASST DAS DUELL BEGINNEN!',cancel:'Abbrechen',
+de:{full_title:'Archiv voll!',full_text:n=>`Die Gratisversion zeigt deine letzten ${n} Runden. Der Rest bleibt unter Verschluss 🔒 Mit dem Pack siehst du alle und schaltest den Duell-Modus frei.`,full_cta:'ZUM PACK',duel_btn:'⚔️ Duell-Modus',duel_title:'Duell-Modus',duel_sub:'Mehrere Spieler, ein Handy. Wer am meisten Power hat, gewinnt.',player:n=>`Spieler ${n}`,remove:'Spieler entfernen',add:'+ Spieler hinzufügen',go:'LASST DAS DUELL BEGINNEN!',cancel:'Abbrechen',
  turn_of:'Jetzt ist dran',pass:n=>`Gib das Handy an ${n}. Wenn bereit, Knopf drücken und schütteln.`,ready:'BEREIT, SCHÜTTELN!',go_name:n=>`Los, ${n}!`,quit:'Duell abbrechen',last:(n,s)=>`${n}: ${s} Power`,
  podium:'Rangliste des Abends!',winner:n=>`👑 ${n} ist der Schüttelkönig!`,rematch:'REVANCHE!',exit:'Beenden',
  pack_title:'Komplett-Pack',pack_items:['⚔️ Duell-Modus: Wettkampf unter Freunden mit Rangliste','📊 Vollständiges Archiv aller Runden','🎁 Und alles, was noch kommt: neue Thermometer, Stimmen und Spielmodi, ohne Aufpreis'],
  buy:p=>`FREISCHALTEN FÜR ${p}`,buy_np:'FREISCHALTEN',restore:'Käufe wiederherstellen',later:'Jetzt nicht',pack_web:'Das Komplett-Pack gibt es in der Meneómetro-App für iPhone und Android.',pack_soon:'Käufe sind bald verfügbar.',thanks:'Danke! Pack freigeschaltet 🎉',none:'Keine Käufe zum Wiederherstellen in diesem Konto.',err:'Hat nicht geklappt. Bitte erneut versuchen.',
  more_locked:n=>`🔒 Du siehst deine letzten ${n} Runden. Schalte das ganze Archiv mit dem Pack frei.`},
-it:{duel_btn:'⚔️ Modalità Duello',duel_title:'Modalità Duello',duel_sub:'Più giocatori, un solo telefono. Vince chi ha più vigore.',player:n=>`Giocatore ${n}`,remove:'Rimuovi giocatore',add:'+ Aggiungi giocatore',go:'CHE IL DUELLO ABBIA INIZIO!',cancel:'Annulla',
+it:{full_title:'Archivio pieno!',full_text:n=>`La versione gratuita mostra le tue ultime ${n} sessioni. Le altre restano sotto chiave 🔒 Con il Pack le vedi tutte e sblocchi la Modalità Duello.`,full_cta:'VEDI IL PACK',duel_btn:'⚔️ Modalità Duello',duel_title:'Modalità Duello',duel_sub:'Più giocatori, un solo telefono. Vince chi ha più vigore.',player:n=>`Giocatore ${n}`,remove:'Rimuovi giocatore',add:'+ Aggiungi giocatore',go:'CHE IL DUELLO ABBIA INIZIO!',cancel:'Annulla',
  turn_of:'Tocca a',pass:n=>`Passa il telefono a ${n}. Quando è pronto, premi il pulsante e scuoti.`,ready:'PRONTO, SCUOTI!',go_name:n=>`Dai, ${n}!`,quit:'Abbandona il duello',last:(n,s)=>`${n}: ${s} di vigore`,
  podium:'La classifica della serata!',winner:n=>`👑 ${n} è il re della scossa!`,rematch:'RIVINCITA!',exit:'Esci',
  pack_title:'Pack Completo',pack_items:['⚔️ Modalità Duello: sfide tra amici con classifica della serata','📊 Archivio completo di tutte le sessioni','🎁 E tutto quello che arriverà: nuovi termometri, voci e modalità, senza pagare di più'],
@@ -867,7 +874,7 @@ function finish(now){
     document.body.classList.remove('playing','climax');
     // los resultados se quedan hasta que se pulse un botón: agitar no empieza otro meneo
     state='idle';power=0;setLevel(0);msg.textContent=T.again_main;
-    if(DUEL.active)DUEL.after(lastRes);else $('over').classList.add('on');
+    if(DUEL.active)DUEL.after(lastRes);else{$('over').classList.add('on');maybeFull()}
   },4500);
 }
 const TEASE=T.tease;
@@ -1131,7 +1138,7 @@ const RC_KEYS={ios:'',android:''};
 // en los APK de prueba; en el repo y en la versión publicada queda vacía.
 const RC_TEST='';
 const ENT='pack'; // nombre del "entitlement" en RevenueCat
-const FREE_LIST=10; // meneos que se ven en el archivo sin el Pack
+const FREE_LIST=3; // meneos que se ven en el archivo sin el Pack
 const T2=PACK_I18N[LANG]||PACK_I18N.en;
 const PACK={on:false,pkg:null,price:null,ready:false};
 try{PACK.on=localStorage.getItem('meneo_pack')==='1'}catch(e){}
@@ -1183,6 +1190,25 @@ $('pkRestore').addEventListener('click',async()=>{
   }catch(e){$('pkNote').textContent=T2.err}
 });
 $('pkClose').addEventListener('click',()=>closePack(false));
+
+// ===== AVISO DE ARCHIVO LLENO (versión gratis) =====
+// Sale la primera vez que hay más meneos de los que se ven, y luego cada 5 partidas, para no dar la lata.
+// El récord y todos los meneos se siguen guardando: al comprar el Pack aparecen todos.
+function maybeFull(){
+  if(PACK.on||archive.length<=FREE_LIST)return;
+  let n=0;try{n=+localStorage.getItem('meneo_tope')||0}catch(e){}
+  const show=n===0||n>=5;
+  try{localStorage.setItem('meneo_tope',String(show?1:n+1))}catch(e){}
+  if(!show)return;
+  setTimeout(()=>{
+    if(!$('over').classList.contains('on')||PACK.on)return;
+    $('fuTitle').textContent=T2.full_title;$('fuText').textContent=T2.full_text(FREE_LIST);
+    $('fuCta').textContent=T2.full_cta;$('fuLater').textContent=T2.later;
+    $('full').classList.add('on');
+  },1400);
+}
+$('fuCta').addEventListener('click',()=>{$('full').classList.remove('on');openPack()});
+$('fuLater').addEventListener('click',()=>$('full').classList.remove('on'));
 
 // ===== MODO DUELO: varios jugadores, un móvil =====
 const DUEL={active:false,players:[],i:0,res:[]};
