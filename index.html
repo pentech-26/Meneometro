@@ -193,6 +193,7 @@ body.climax .meters,body.climax .hudTop span{display:none}
 </style>
   <footer class="foot">
     <p class="msg" id="msg" data-t="tease0">¡Agárralo fuerte y dale!</p>
+    <button class="unlockb" id="unlockBtn"></button>
     <div class="prow2"><button class="duelb" id="duelBtn"></button><button class="duelb" id="skinBtn"></button></div>
     <p class="warn" id="warnTxt" data-t="warn">App de humor para mayores de 18. No nos hacemos responsables de pantallas rotas ni de miradas raras en el metro.</p>
     <p class="legalrow"><button id="legalBtn" data-t="legal">Aviso legal</button> · v1.0</p>
@@ -424,6 +425,26 @@ body.climax .thermo.fx-cool{transform-origin:50% 100%;animation:boing 1.3s cubic
   clip-path:polygon(50% 0,56% 44%,100% 50%,56% 56%,50% 100%,44% 56%,0 50%,44% 44%);filter:drop-shadow(0 0 8px #fff)}
 .thermo.fx-cool::before{animation:glint 1.2s ease-out .35s 2}
 @keyframes glint{0%{opacity:0;transform:scale(0) rotate(0)}30%{opacity:1;transform:scale(1.1) rotate(45deg)}100%{opacity:0;transform:scale(.2) rotate(120deg)}}
+.unlockb{display:inline-flex;align-items:center;justify-content:center;margin-top:2px;padding:11px 22px;border:0;border-radius:999px;background:linear-gradient(135deg,#ffd60a,#ff9f1c);color:#12051f;font:700 18px Fredoka,sans-serif;box-shadow:0 5px 0 #b37400,0 0 22px rgba(255,214,10,.45);cursor:pointer;animation:wiggle 2.8s ease-in-out infinite}
+.unlockb:active{transform:translateY(3px);box-shadow:0 2px 0 #b37400}
+@keyframes wiggle{0%,86%,100%{transform:none}89%{transform:rotate(-3deg) scale(1.04)}92%{transform:rotate(3deg) scale(1.04)}95%{transform:rotate(-2deg)}}
+body.pack .unlockb{display:none}body:not(.pack) .prow2{display:none}
+#pack{justify-content:space-between;gap:0;background:radial-gradient(120% 60% at 50% 0%,#6a2aa8,#1a0a2c 70%)}
+.pwscroll{flex:1;min-height:0;width:100%;max-width:420px;overflow-y:auto;display:flex;flex-direction:column;align-items:center;gap:12px;padding:6px 2px 10px}
+.pwscroll>*{flex-shrink:0}
+.pwsub{font-size:17px;font-weight:600;max-width:360px;line-height:1.35}
+.pwskins{display:flex;justify-content:center;align-items:flex-end;gap:6px;height:118px;width:100%}
+.pwskins img{height:100%;aspect-ratio:520/1234;object-fit:contain;filter:drop-shadow(0 4px 8px rgba(0,0,0,.5));animation:bob .9s ease-in-out infinite}
+.pwskins img:nth-child(2n){animation-delay:-.45s}
+.pwitems{list-style:none;padding:0;display:flex;flex-direction:column;gap:8px;width:100%;text-align:left}
+.pwitems li{display:grid;grid-template-columns:42px minmax(0,1fr);gap:10px;align-items:center;background:rgba(255,255,255,.07);border:2px solid rgba(139,92,246,.6);border-radius:16px;padding:10px 12px}
+.pwitems .ic{font-size:28px;text-align:center}
+.pwitems b{display:block;color:var(--yel);font-size:17px}
+.pwitems span{display:block;font-size:14px;line-height:1.35;opacity:.95}
+.pwfoot{width:100%;max-width:420px;display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:8px}
+.pwonce{font-size:14px;font-weight:700;color:#7CFF6B;letter-spacing:.02em}
+.btn.pwbuy{background:linear-gradient(135deg,#ffd60a,#ff9f1c);color:#12051f;box-shadow:0 6px 0 #b37400,0 0 30px rgba(255,214,10,.5)}
+.pwlinks{display:flex;justify-content:center;gap:18px}
 .prow2{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:2px}
 .prow2 .duelb{margin:0}
 #skins{z-index:8;padding:calc(var(--sat) + 24px) 18px calc(var(--sab) + 18px)}
@@ -463,11 +484,18 @@ body.pack .duelb em{display:none}
 .locked{background:rgba(255,214,10,.1);border:2px dashed var(--yel);border-radius:18px;padding:14px;font-size:15px;font-weight:600;line-height:1.4;text-align:center;cursor:pointer}
 </style>
 <div class="over" id="pack" role="dialog">
-  <h2 id="pkTitle"></h2>
-  <ul class="pitems" id="pkItems"></ul>
-  <button class="btn" id="pkBuy"></button>
-  <p class="pnote" id="pkNote"></p>
-  <div class="row2"><button class="btn ghost" id="pkRestore"></button><button class="btn ghost" id="pkClose"></button></div>
+  <div class="pwscroll">
+    <h2 id="pkTitle"></h2>
+    <p class="pwsub" id="pkSub"></p>
+    <div class="pwskins" id="pkSkins"></div>
+    <ul class="pwitems" id="pkItems"></ul>
+  </div>
+  <div class="pwfoot">
+    <p class="pwonce" id="pkOnce"></p>
+    <button class="btn pwbuy" id="pkBuy"></button>
+    <p class="pnote" id="pkNote"></p>
+    <div class="pwlinks"><button class="lnk" id="pkRestore"></button><button class="lnk" id="pkClose"></button></div>
+  </div>
 </div>
 <div class="over" id="full" role="dialog">
   <div class="b18" style="font-size:54px">🔒</div>
@@ -730,6 +758,27 @@ const SKIN_NAMES={
   fr:{clasico:'Classique',cava:'Sabrage',volcan:'Éruption',guindilla:'Le Piment',cohete:'Décollage',pepino:'Gros Cornichon'},
   de:{clasico:'Klassisch',cava:'Korkenknall',volcan:'Ausbruch',guindilla:'Scharfe Sache',cohete:'Abheben',pepino:'Gurkenkönig'},
   it:{clasico:'Classico',cava:'Stappata',volcan:'Eruzione',guindilla:'Il Piccante',cohete:'Decollo',pepino:'Cetriolone'}
+};
+// ===== PANTALLA DE VENTA (versión completa) =====
+const PW_I18N={
+es:{home_btn:'⭐ Desbloquear versión completa',hook:'¡Menéalo todo!',sub:'Un solo pago y el Meneómetro es tuyo entero. Para siempre.',
+ items:[['🌡️','5 termómetros molones','Cava, volcán, guindilla, cohete y pepino. Cada uno con su final explosivo.'],['📊','Archivo sin límites','Todos tus meneos y récords guardados. La versión gratis solo enseña los 3 últimos.'],['⚔️','Modo Duelo','Hasta 8 amigos con el mismo móvil y ranking de la noche.'],['🎁','Y todo lo que venga','Nuevos termómetros, voces y modos de juego, incluidos sin pagar ni un céntimo más.']],
+ once:'Pago único · Sin suscripciones · Para siempre',buy:p=>`¡LO QUIERO! · ${p}`,buy_np:'¡LO QUIERO!'},
+ca:{home_btn:'⭐ Desbloquejar versió completa',hook:'Remena-ho tot!',sub:'Un sol pagament i el Meneómetro és tot teu. Per sempre.',
+ items:[['🌡️','5 termòmetres molt guais','Cava, volcà, bitxo, coet i cogombre. Cadascun amb el seu final explosiu.'],['📊','Arxiu sense límits','Totes les teves sessions i rècords guardats. La versió gratuïta només mostra les 3 últimes.'],['⚔️','Mode Duel','Fins a 8 amics amb el mateix mòbil i rànquing de la nit.'],['🎁','I tot el que arribi','Termòmetres nous, veus i modes de joc, inclosos sense pagar ni un cèntim més.']],
+ once:'Pagament únic · Sense subscripcions · Per sempre',buy:p=>`EL VULL! · ${p}`,buy_np:'EL VULL!'},
+en:{home_btn:'⭐ Unlock the full version',hook:'Shake it all!',sub:'One payment and the whole Meneómetro is yours. Forever.',
+ items:[['🌡️','5 awesome thermometers','Bubbly, volcano, chilli, rocket and pickle. Each with its own explosive finish.'],['📊','Unlimited archive','Every session and record saved. The free version only shows your last 3.'],['⚔️','Duel Mode','Up to 8 friends on one phone, with a ranking of the night.'],['🎁','Everything that comes next','New thermometers, voices and game modes, included at no extra cost.']],
+ once:'One-time payment · No subscription · Forever',buy:p=>`I WANT IT! · ${p}`,buy_np:'I WANT IT!'},
+fr:{home_btn:'⭐ Débloquer la version complète',hook:'Secoue tout !',sub:'Un seul paiement et le Meneómetro est à toi en entier. Pour toujours.',
+ items:[['🌡️','5 thermomètres trop stylés','Champagne, volcan, piment, fusée et cornichon. Chacun avec sa fin explosive.'],['📊','Archive illimitée','Toutes tes sessions et records gardés. La version gratuite n\'affiche que les 3 dernières.'],['⚔️','Mode Duel','Jusqu\'à 8 amis sur le même téléphone, avec le classement de la soirée.'],['🎁','Et tout ce qui arrive','Nouveaux thermomètres, voix et modes de jeu, inclus sans payer un centime de plus.']],
+ once:'Paiement unique · Sans abonnement · Pour toujours',buy:p=>`JE LE VEUX ! · ${p}`,buy_np:'JE LE VEUX !'},
+de:{home_btn:'⭐ Vollversion freischalten',hook:'Schüttel alles!',sub:'Einmal zahlen und das ganze Meneómetro gehört dir. Für immer.',
+ items:[['🌡️','5 coole Thermometer','Sekt, Vulkan, Chili, Rakete und Gurke. Jedes mit eigenem explosivem Finale.'],['📊','Unbegrenztes Archiv','Alle Runden und Rekorde gespeichert. Die Gratisversion zeigt nur die letzten 3.'],['⚔️','Duell-Modus','Bis zu 8 Freunde an einem Handy, mit Rangliste des Abends.'],['🎁','Und alles, was noch kommt','Neue Thermometer, Stimmen und Spielmodi, ohne einen Cent mehr.']],
+ once:'Einmalzahlung · Kein Abo · Für immer',buy:p=>`HAB ICH WILL! · ${p}`,buy_np:'HAB ICH WILL!'},
+it:{home_btn:'⭐ Sblocca la versione completa',hook:'Scuoti tutto!',sub:'Un solo pagamento e il Meneómetro è tutto tuo. Per sempre.',
+ items:[['🌡️','5 termometri fighissimi','Spumante, vulcano, peperoncino, razzo e cetriolo. Ognuno con il suo finale esplosivo.'],['📊','Archivio senza limiti','Tutte le sessioni e i record salvati. La versione gratuita mostra solo le ultime 3.'],['⚔️','Modalità Duello','Fino a 8 amici con lo stesso telefono e la classifica della serata.'],['🎁','E tutto quello che arriverà','Nuovi termometri, voci e modalità di gioco, inclusi senza pagare un centesimo in più.']],
+ once:'Pagamento unico · Nessun abbonamento · Per sempre',buy:p=>`LO VOGLIO! · ${p}`,buy_np:'LO VOGLIO!'}
 };
 // ===== TEXTOS DEL PACK Y DEL MODO DUELO =====
 const PACK_I18N={
@@ -1259,15 +1308,22 @@ const hasPack=ci=>!!(ci&&ci.entitlements&&ci.entitlements.active&&ci.entitlement
   }catch(e){}
 })();
 let packThen=null,packPrev=false;
+const PW=PW_I18N[LANG]||PW_I18N.en;
 function openPack(then){
   packThen=then||null;packPrev=menuOpen;menuOpen=true;
-  $('pkTitle').textContent=T2.pack_title;
-  const ul=$('pkItems');ul.textContent='';T2.pack_items.forEach(s=>{const li=document.createElement('li');li.textContent=s;ul.append(li)});
+  $('pkTitle').textContent=PW.hook;$('pkSub').textContent=PW.sub;
+  const sk=$('pkSkins');sk.textContent='';
+  SKINS.filter(x=>!x.soon&&x.id!=='clasico').forEach(x=>{const im=document.createElement('img');im.src=x.img;im.alt=SN[x.id]||'';sk.append(im)});
+  const ul=$('pkItems');ul.textContent='';
+  PW.items.forEach(([ic,t,d])=>{const li=document.createElement('li');const a=document.createElement('div');a.className='ic';a.textContent=ic;
+    const b=document.createElement('div');const bt=document.createElement('b');bt.textContent=t;const sp=document.createElement('span');sp.textContent=d;b.append(bt,sp);li.append(a,b);ul.append(li)});
   const can=!!(PACK.ready&&PACK.pkg);
-  $('pkBuy').textContent=PACK.price?T2.buy(PACK.price):T2.buy_np;
+  $('pkOnce').textContent=PW.once;
+  $('pkBuy').textContent=PACK.price?PW.buy(PACK.price):PW.buy_np;
   $('pkBuy').style.display=MENEO.NATIVE?'':'none';$('pkRestore').style.display=MENEO.NATIVE?'':'none';
   $('pkNote').textContent=!MENEO.NATIVE?T2.pack_web:can?'':T2.pack_soon;
   $('pkRestore').textContent=T2.restore;$('pkClose').textContent=T2.later;
+  $('pack').querySelector('.pwscroll').scrollTop=0;
   $('pack').classList.add('on');
 }
 function closePack(ok){
@@ -1325,6 +1381,8 @@ function openSkins(){menuOpen=true;$('skTitle').textContent=T2.skin_title;$('skO
 $('skOk').addEventListener('click',()=>{$('skins').classList.remove('on');menuOpen=false});
 $('skinBtn').textContent=T2.skin_btn;
 $('skinBtn').addEventListener('click',openSkins);
+$('unlockBtn').textContent=PW.home_btn;
+$('unlockBtn').addEventListener('click',()=>openPack(openSkins));
 
 // ===== AVISO DE ARCHIVO LLENO (versión gratis) =====
 // Sale la primera vez que hay más meneos de los que se ven, y luego cada 5 partidas, para no dar la lata.
