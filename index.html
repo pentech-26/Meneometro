@@ -784,6 +784,11 @@ document.querySelectorAll('[data-talt]').forEach(e=>{const v=T[e.dataset.talt];i
 const liquid=$('liquid'),thermo=$('thermo'),msg=$('msg');
 // zona rellenable del termómetro (en % de la altura de la imagen)
 let TOP=13.0,BOTTOM=95.3; // cambian con la skin
+// Colores del líquido según el nivel (0 = vacío, 1 = éxtasis). Del 70 % arriba, rojo chillón.
+const LIQ=[[0,'#0f9a35'],[.18,'#2fbf45'],[.33,'#8fd71f'],[.47,'#ffd000'],[.6,'#ff6a00'],[.69,'#ff0000'],[1,'#e60000']];
+// posición de cada color medida desde abajo de la imagen, para que el degradado ocupe justo la zona que se llena
+const liqStops=()=>LIQ.map(([f,c])=>[(100-BOTTOM+f*(BOTTOM-TOP))/100,c]);
+function paintLiquid(){liquid.style.background='linear-gradient(to top,'+liqStops().map(([f,c])=>`${c} ${(f*100).toFixed(1)}%`).join(',')+')'}
 const PHRASES=[0,15,35,55,75,90].map((k,i)=>[k,T.phrases[i]]);
 const RANKS=[0,400,700,1000].map((k,i)=>[k,T.ranks[i]]);
 let state='idle',power=0,strokes=0,t0=0,last=0,peak=0,motionSeen=false;
@@ -796,6 +801,7 @@ const saveArchive=()=>{try{localStorage.setItem('meneo_archivo',JSON.stringify(a
 let menuOpen=false,cool=false;
 const fmt=n=>n.toFixed(1).replace('.',T.dec);
 
+paintLiquid();
 function setLevel(p){
   liquid.style.clipPath=p<=0?'inset(100% 0 0 0)':`inset(${BOTTOM-(BOTTOM-TOP)*p/100}% 0 0 0)`;
   $('sPow').textContent=$('hPow').textContent=Math.round(p)+'%';
@@ -1017,7 +1023,7 @@ async function makeShareImage(r){
   c.save();c.shadowColor='rgba(255,214,10,.85)';c.shadowBlur=60;c.drawImage(th,tx,ty,th_w,th_h);c.restore();
   const off=document.createElement('canvas');off.width=th.width;off.height=th.height;const o=off.getContext('2d');
   const lg=o.createLinearGradient(0,th.height,0,0);
-  [[0,'#0f9a35'],[.22,'#2fbf45'],[.4,'#8fd71f'],[.58,'#ffd000'],[.76,'#ff7a00'],[.9,'#f01f1f'],[1,'#d6004a']].forEach(([s,col])=>lg.addColorStop(s,col));
+  liqStops().forEach(([s,col])=>lg.addColorStop(Math.min(1,Math.max(0,s)),col));
   o.fillStyle=lg;o.fillRect(0,0,th.width,th.height);o.globalCompositeOperation='destination-in';o.drawImage(mk,0,0);
   c.save();c.globalCompositeOperation='hard-light';c.drawImage(off,tx,ty,th_w,th_h);c.restore();
   // columna derecha
@@ -1289,7 +1295,7 @@ $('pkClose').addEventListener('click',()=>closePack(false));
 // ===== SKINS: elegir termómetro =====
 let SKIN=SKINS[0];
 function applySkin(sk){
-  SKIN=sk;TOP=sk.top;BOTTOM=sk.bottom;
+  SKIN=sk;TOP=sk.top;BOTTOM=sk.bottom;paintLiquid();
   thermo.querySelector('img').src=sk.img;
   const ck=$('cork');ck.classList.remove('pop');if(sk.cork){ck.src=sk.cork;ck.hidden=false}else ck.hidden=true;
   liquid.style.webkitMaskImage=liquid.style.maskImage=`url(${sk.mask})`;
