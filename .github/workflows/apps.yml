@@ -1,6 +1,6 @@
 # Compila las apps de Android e iOS en la nube (sin necesidad de Android Studio ni de Mac).
 # - Android: siempre genera un APK de prueba. Si existen los secretos de firma, también el .aab para Google Play.
-# - iOS: comprueba que compila en el simulador. La subida a TestFlight se añadirá cuando exista la cuenta de Apple.
+# - iOS: compila para el simulador y hace una captura. La subida a TestFlight está en testflight.yml (se lanza a mano).
 name: Apps iOS y Android
 
 on:
