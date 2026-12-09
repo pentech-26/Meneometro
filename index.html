@@ -331,6 +331,7 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:6}
 .lscroll{flex:1;min-height:0;width:100%;max-width:440px;overflow-y:auto;text-align:left;padding:4px 2px 16px}
 .lscroll h4{font-size:17px;color:var(--yel);margin:16px 0 4px}
 .lscroll p{font-size:15px;line-height:1.5;opacity:.95}
+.privl{color:var(--yel);font-weight:700}
 .lver{font-size:13px;opacity:.7;margin-top:18px;text-align:center}
 #legal .btn{max-width:440px;margin-bottom:calc(var(--sab) + 18px);flex:none}
 </style>
@@ -344,9 +345,10 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:6}
     <h4 data-t="lg2h">Mediciones</h4>
     <p data-t="lg2p">Los vigores, la técnica, la constancia y demás datos se calculan con los sensores del móvil y son orientativos y de broma. No tienen ningún valor científico.</p>
     <h4 data-t="lg3h">Tus datos</h4>
-    <p data-t="lg3p">El Meneómetro no pide registro ni recoge datos personales. Los sensores de movimiento solo se usan en tu dispositivo, mientras juegas. El archivo de meneos, el récord y tus ajustes se guardan solo en el navegador de este móvil y no se envían a ningún servidor; puedes borrarlos desde el archivo o eliminando la webapp. Las tipografías se cargan desde Google Fonts, lo que supone una conexión con los servidores de Google.</p>
+    <p data-t="lg3p">El Meneómetro no pide registro. Los sensores de movimiento solo se usan en tu móvil mientras juegas. El archivo de meneos, el récord y tus ajustes se guardan solo en este móvil y no se envían a ningún servidor; puedes borrarlos desde el archivo o eliminando la app. Si compras el Pack, el pago lo hace Apple o Google y RevenueCat lo verifica con un identificador anónimo. Sin anuncios ni seguimiento.</p>
     <h4 data-t="lg4h">Propiedad</h4>
     <p data-t="lg4p">El nombre, el diseño, las ilustraciones y el código del Meneómetro pertenecen a sus autores. No se permite copiarlos ni distribuirlos sin permiso.</p>
+    <p><a id="privLink" class="privl" href="https://pentech-26.github.io/Meneometro/privacidad.html" target="_blank" rel="noopener">Política de privacidad</a></p>
     <p class="lver">Meneómetro v1.0 · © 2026</p>
   </div>
   <button class="btn" id="legalClose" data-t="close">Cerrar</button>
@@ -565,7 +567,7 @@ es:{share_btn:"Compartir",dare:"¿Te atreves a superarlo?",share_msg:(s,u)=>`He 
  lg:[['Qué es el Meneómetro','Una aplicación de entretenimiento y humor de doble sentido, pensada exclusivamente para mayores de 18 años. No tiene ningún fin sexual, médico ni deportivo: es una broma.'],
   ['Uso responsable','Sujeta bien el móvil y úsalo en un lugar seguro, lejos de personas, mascotas y objetos frágiles. No nos hacemos responsables de móviles caídos o rotos, lesiones, desperfectos, ni de miradas raras en el metro.'],
   ['Mediciones','Los vigores, la técnica, la constancia y demás datos se calculan con los sensores del móvil y son orientativos y de broma. No tienen ningún valor científico.'],
-  ['Tus datos','El Meneómetro no pide registro ni recoge datos personales. Los sensores de movimiento solo se usan en tu dispositivo, mientras juegas. El archivo de meneos, el récord y tus ajustes se guardan solo en el navegador de este móvil y no se envían a ningún servidor; puedes borrarlos desde el archivo o eliminando la webapp. Las tipografías se cargan desde Google Fonts, lo que supone una conexión con los servidores de Google.'],
+  ['Tus datos','El Meneómetro no pide registro. Los sensores de movimiento solo se usan en tu móvil mientras juegas. El archivo de meneos, el récord y tus ajustes se guardan solo en este móvil y no se envían a ningún servidor; puedes borrarlos desde el archivo o eliminando la app. Si compras el Pack, el pago lo hace Apple o Google y RevenueCat lo verifica con un identificador anónimo. Sin anuncios ni seguimiento.'],
   ['Propiedad','El nombre, el diseño, las ilustraciones y el código del Meneómetro pertenecen a sus autores. No se permite copiarlos ni distribuirlos sin permiso.']],
  ok:'¡Entendido!',age_title:'Solo para adultos',age_text:'Esta app es humor de doble sentido para mayores de 18 años. ¿Eres mayor de edad?',age_yes:'SÍ, SOY MAYOR DE 18',age_no:'No',
  ageno_title:'¡Vuelve cuando seas mayor!',ageno_text:'El Meneómetro es solo para mayores de 18 años. Mientras tanto, a guardar la muñeca 😉',
@@ -598,7 +600,7 @@ ca:{share_btn:"Compartir",dare:"T'atreveixes a superar-ho?",share_msg:(s,u)=>`He
  lg:[['Què és el Meneómetro','Una aplicació d\'entreteniment i humor de doble sentit, pensada exclusivament per a majors de 18 anys. No té cap finalitat sexual, mèdica ni esportiva: és una broma.'],
   ['Ús responsable','Subjecta bé el mòbil i fes-lo servir en un lloc segur, lluny de persones, mascotes i objectes fràgils. No ens fem responsables de mòbils caiguts o trencats, lesions, desperfectes ni de mirades estranyes al metro.'],
   ['Mesures','Els vigors, la tècnica, la constància i la resta de dades es calculen amb els sensors del mòbil i són orientatius i de broma. No tenen cap valor científic.'],
-  ['Les teves dades','El Meneómetro no demana registre ni recull dades personals. Els sensors de moviment només s\'utilitzen al teu dispositiu, mentre jugues. L\'arxiu de meneigs, el rècord i els teus ajustos es desen només al navegador d\'aquest mòbil i no s\'envien a cap servidor; pots esborrar-los des de l\'arxiu o eliminant la webapp. Les tipografies es carreguen des de Google Fonts, cosa que suposa una connexió amb els servidors de Google.'],
+  ['Les teves dades','El Meneómetro no demana registre. Els sensors de moviment només s\'utilitzen al teu mòbil mentre jugues. L\'arxiu de meneigs, el rècord i els teus ajustos es desen només en aquest mòbil i no s\'envien a cap servidor; pots esborrar-los des de l\'arxiu o eliminant l\'app. Si compres el Pack, el pagament el fa Apple o Google i RevenueCat el verifica amb un identificador anònim. Sense anuncis ni seguiment.'],
   ['Propietat','El nom, el disseny, les il·lustracions i el codi del Meneómetro pertanyen als seus autors. No es permet copiar-los ni distribuir-los sense permís.']],
  ok:'Entesos!',age_title:'Només per a adults',age_text:'Aquesta app és humor de doble sentit per a majors de 18 anys. Ets major d\'edat?',age_yes:'SÍ, SÓC MAJOR DE 18',age_no:'No',
  ageno_title:'Torna quan siguis gran!',ageno_text:'El Meneómetro és només per a majors de 18 anys. Mentrestant, a guardar el canell 😉',
@@ -631,7 +633,7 @@ en:{share_btn:"Share",dare:"Think you can beat it?",share_msg:(s,u)=>`I scored $
  lg:[['What the Meneómetro is','An entertainment app full of innuendo, designed exclusively for adults over 18. It has no sexual, medical or sporting purpose: it\'s a joke.'],
   ['Responsible use','Hold your phone firmly and use it somewhere safe, away from people, pets and fragile objects. We\'re not responsible for dropped or broken phones, injuries, damage, or funny looks on the bus.'],
   ['Measurements','Vigor, technique, consistency and the other stats are calculated with your phone\'s sensors and are approximate and just for fun. They have no scientific value.'],
-  ['Your data','The Meneómetro requires no sign-up and collects no personal data. The motion sensors are only used on your device while you play. The shake archive, the record and your settings are stored only in this phone\'s browser and are never sent to any server; you can delete them from the archive or by removing the web app. Fonts are loaded from Google Fonts, which involves a connection to Google\'s servers.'],
+  ['Your data','The Meneómetro requires no sign-up. The motion sensors are only used on your phone while you play. The shake archive, the record and your settings are stored only on this phone and never sent to any server; you can delete them from the archive or by removing the app. If you buy the Pack, Apple or Google handles the payment and RevenueCat verifies it with an anonymous ID. No ads, no tracking.'],
   ['Ownership','The name, design, illustrations and code of the Meneómetro belong to their authors. Copying or distributing them without permission is not allowed.']],
  ok:'Got it!',age_title:'Adults only',age_text:'This app is cheeky humour for adults over 18. Are you of legal age?',age_yes:'YES, I\'M OVER 18',age_no:'No',
  ageno_title:'Come back when you\'re older!',ageno_text:'The Meneómetro is for adults over 18 only. Until then, rest that wrist 😉',
@@ -664,7 +666,7 @@ fr:{share_btn:"Partager",dare:"Tu oses le battre ?",share_msg:(s,u)=>`J'ai fait 
  lg:[['Qu\'est-ce que le Meneómetro','Une application de divertissement et d\'humour à double sens, conçue exclusivement pour les plus de 18 ans. Elle n\'a aucune finalité sexuelle, médicale ni sportive : c\'est une blague.'],
   ['Utilisation responsable','Tiens bien ton téléphone et utilise-le dans un endroit sûr, loin des personnes, des animaux et des objets fragiles. Nous ne sommes pas responsables des téléphones tombés ou cassés, des blessures, des dégâts ni des regards bizarres dans le métro.'],
   ['Mesures','La vigueur, la technique, la régularité et les autres données sont calculées avec les capteurs du téléphone ; elles sont approximatives et pour rire. Elles n\'ont aucune valeur scientifique.'],
-  ['Tes données','Le Meneómetro ne demande aucune inscription et ne collecte aucune donnée personnelle. Les capteurs de mouvement ne sont utilisés que sur ton appareil, pendant que tu joues. L\'archive des séances, le record et tes réglages sont enregistrés uniquement dans le navigateur de ce téléphone et ne sont envoyés à aucun serveur ; tu peux les effacer depuis l\'archive ou en supprimant la webapp. Les polices sont chargées depuis Google Fonts, ce qui implique une connexion aux serveurs de Google.'],
+  ['Tes données','Le Meneómetro ne demande aucune inscription. Les capteurs de mouvement ne sont utilisés que sur ton téléphone pendant que tu joues. L\'archive des séances, le record et tes réglages restent uniquement sur ce téléphone et ne sont envoyés à aucun serveur ; tu peux les effacer depuis l\'archive ou en supprimant l\'app. Si tu achètes le Pack, Apple ou Google gère le paiement et RevenueCat le vérifie avec un identifiant anonyme. Ni pub ni pistage.'],
   ['Propriété','Le nom, le design, les illustrations et le code du Meneómetro appartiennent à leurs auteurs. Il est interdit de les copier ou de les diffuser sans autorisation.']],
  ok:'Compris !',age_title:'Réservé aux adultes',age_text:'Cette appli est de l\'humour à double sens pour les plus de 18 ans. Es-tu majeur ?',age_yes:'OUI, J\'AI PLUS DE 18 ANS',age_no:'Non',
  ageno_title:'Reviens quand tu seras grand !',ageno_text:'Le Meneómetro est réservé aux plus de 18 ans. En attendant, repose ton poignet 😉',
@@ -697,7 +699,7 @@ de:{share_btn:"Teilen",dare:"Traust du dich, das zu schlagen?",share_msg:(s,u)=>
  lg:[['Was ist das Meneómetro','Eine Unterhaltungs-App mit zweideutigem Humor, ausschließlich für Erwachsene ab 18 Jahren. Sie hat keinen sexuellen, medizinischen oder sportlichen Zweck: Sie ist ein Witz.'],
   ['Verantwortungsvolle Nutzung','Halte dein Handy gut fest und nutze die App an einem sicheren Ort, fern von Menschen, Haustieren und zerbrechlichen Gegenständen. Wir haften nicht für heruntergefallene oder kaputte Handys, Verletzungen, Schäden oder komische Blicke in der U-Bahn.'],
   ['Messungen','Power, Technik, Konstanz und die übrigen Werte werden mit den Sensoren des Handys berechnet und sind nur ungefähr und zum Spaß. Sie haben keinerlei wissenschaftlichen Wert.'],
-  ['Deine Daten','Das Meneómetro verlangt keine Registrierung und sammelt keine personenbezogenen Daten. Die Bewegungssensoren werden nur auf deinem Gerät genutzt, während du spielst. Das Runden-Archiv, der Rekord und deine Einstellungen werden nur im Browser dieses Handys gespeichert und an keinen Server gesendet; du kannst sie im Archiv oder durch Entfernen der Web-App löschen. Die Schriften werden von Google Fonts geladen, was eine Verbindung zu Servern von Google bedeutet.'],
+  ['Deine Daten','Das Meneómetro verlangt keine Registrierung. Die Bewegungssensoren werden nur auf deinem Handy genutzt, während du spielst. Das Runden-Archiv, der Rekord und deine Einstellungen bleiben nur auf diesem Handy und werden an keinen Server gesendet; du kannst sie im Archiv oder durch Löschen der App entfernen. Wenn du das Paket kaufst, wickelt Apple oder Google die Zahlung ab und RevenueCat prüft sie mit einer anonymen ID. Keine Werbung, kein Tracking.'],
   ['Eigentum','Name, Design, Illustrationen und Code des Meneómetro gehören ihren Urhebern. Kopieren oder Verbreiten ohne Erlaubnis ist nicht gestattet.']],
  ok:'Verstanden!',age_title:'Nur für Erwachsene',age_text:'Diese App ist zweideutiger Humor für Erwachsene ab 18. Bist du volljährig?',age_yes:'JA, ICH BIN ÜBER 18',age_no:'Nein',
  ageno_title:'Komm wieder, wenn du groß bist!',ageno_text:'Das Meneómetro ist nur für Erwachsene ab 18. Bis dahin: Handgelenk schonen 😉',
@@ -730,7 +732,7 @@ it:{share_btn:"Condividi",dare:"Hai il coraggio di batterlo?",share_msg:(s,u)=>`
  lg:[['Che cos\'è il Meneómetro','Un\'applicazione di intrattenimento e umorismo a doppio senso, pensata esclusivamente per maggiori di 18 anni. Non ha alcuno scopo sessuale, medico né sportivo: è uno scherzo.'],
   ['Uso responsabile','Tieni bene il telefono e usalo in un luogo sicuro, lontano da persone, animali e oggetti fragili. Non siamo responsabili di telefoni caduti o rotti, lesioni, danni né di sguardi strani in metropolitana.'],
   ['Misurazioni','Il vigore, la tecnica, la costanza e gli altri dati sono calcolati con i sensori del telefono e sono indicativi e per scherzo. Non hanno alcun valore scientifico.'],
-  ['I tuoi dati','Il Meneómetro non richiede registrazione né raccoglie dati personali. I sensori di movimento sono usati solo sul tuo dispositivo, mentre giochi. L\'archivio delle sessioni, il record e le tue impostazioni sono salvati solo nel browser di questo telefono e non vengono inviati a nessun server; puoi cancellarli dall\'archivio o eliminando la webapp. I caratteri vengono caricati da Google Fonts, il che comporta una connessione ai server di Google.'],
+  ['I tuoi dati','Il Meneómetro non richiede registrazione. I sensori di movimento sono usati solo sul tuo telefono mentre giochi. L\'archivio delle sessioni, il record e le tue impostazioni restano solo su questo telefono e non vengono inviati a nessun server; puoi cancellarli dall\'archivio o eliminando l\'app. Se acquisti il Pack, il pagamento lo gestisce Apple o Google e RevenueCat lo verifica con un identificativo anonimo. Niente pubblicità né tracciamento.'],
   ['Proprietà','Il nome, il design, le illustrazioni e il codice del Meneómetro appartengono ai loro autori. Non è consentito copiarli né distribuirli senza permesso.']],
  ok:'Capito!',age_title:'Solo per adulti',age_text:'Questa app è umorismo a doppio senso per maggiori di 18 anni. Sei maggiorenne?',age_yes:'SÌ, HO PIÙ DI 18 ANNI',age_no:'No',
  ageno_title:'Torna quando sarai grande!',ageno_text:'Il Meneómetro è solo per maggiori di 18 anni. Nel frattempo, riposa il polso 😉',
@@ -1374,6 +1376,7 @@ const FIU={
 const fiuTxt=()=>(FIU[SKIN.id]||{})[LANG]||T.fiu;
 function sayFiu(){const h=$('hPow');h.textContent='';h.dataset.fx=SKIN.fx||'';[...fiuTxt()].forEach((c,i)=>{const e=document.createElement('span');e.className='gl';e.style.setProperty('--i',i);e.textContent=c===' '?'\u00a0':c;h.appendChild(e)})}
 let SKIN=SKINS[0];
+$('privLink').textContent={es:'Política de privacidad',ca:'Política de privadesa',en:'Privacy policy',fr:'Politique de confidentialité',de:'Datenschutzerklärung',it:'Informativa sulla privacy'}[LANG]||'Privacy policy';
 function applySkin(sk){
   SKIN=sk;TOP=sk.top;BOTTOM=sk.bottom;paintLiquid();
   thermo.querySelector('img').src=sk.img;
