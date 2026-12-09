@@ -59,10 +59,30 @@ jobs:
       - uses: actions/setup-node@v7
         with: { node-version: 24, cache: npm }
       - run: npm ci
-      - run: npm run build && npx cap sync ios
+      - name: Preparar web (con clave de prueba de RevenueCat)
+        env:
+          RC_TEST_KEY: test_orpHGjOXWOGwuywwpRSuCeOXCAn
+        run: npm run build && npx cap sync ios
       - name: Compilar para el simulador (sin firmar)
         run: |
           xcodebuild -version
           xcodebuild -project ios/App/App.xcodeproj -scheme App \
             -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
-            -configuration Debug CODE_SIGNING_ALLOWED=NO build | tail -40
+            -configuration Debug -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -40
+      - name: Abrir en el simulador y hacer capturas
+        run: |
+          mkdir -p capturas
+          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print(next(x['udid'] for k,v in d.items() if 'iOS' in k for x in v if x['name'].startswith('iPhone') and 'Pro' in x['name']))")
+          echo "Simulador: $UDID"
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b
+          APP=$(ls -d build/Build/Products/Debug-iphonesimulator/App.app)
+          xcrun simctl install "$UDID" "$APP"
+          xcrun simctl launch "$UDID" com.meneometro.app
+          sleep 12
+          xcrun simctl io "$UDID" screenshot capturas/ios-arranque.png
+          (cd build/Build/Products/Debug-iphonesimulator && zip -qr "$GITHUB_WORKSPACE/capturas/Meneometro-simulador.app.zip" App.app)
+      - uses: actions/upload-artifact@v7
+        with:
+          name: meneometro-ios-simulador
+          path: capturas/
