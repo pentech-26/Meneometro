@@ -452,6 +452,13 @@ body.pack .unlockb{display:none}body:not(.pack) .prow2{display:none}
 .pwskins{display:flex;justify-content:center;align-items:flex-end;gap:6px;height:118px;width:100%}
 .pwskins img{height:100%;aspect-ratio:520/1234;object-fit:contain;filter:drop-shadow(0 4px 8px rgba(0,0,0,.5));animation:bob .9s ease-in-out infinite}
 .pwskins img:nth-child(2n){animation-delay:-.45s}
+.cens{position:relative;display:block;height:100%;overflow:hidden}
+.pwskins .cens{aspect-ratio:520/1234;height:100%}
+.cens img{filter:blur(7px) saturate(1.3)}
+.cens::after{content:'🔞';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-12deg);font-size:26px;background:#111;color:#fff;padding:2px 6px;border-radius:6px;box-shadow:0 0 0 2px #ffd000}
+.pwskins .cens::after{font-size:15px;padding:1px 4px}
+.sk .pv.cens::after{font-size:20px}
+html.native:not(.skinok) .thermo img{visibility:hidden}
 .pwitems{list-style:none;padding:0;display:flex;flex-direction:column;gap:8px;width:100%;text-align:left}
 .pwitems li{display:grid;grid-template-columns:42px minmax(0,1fr);gap:10px;align-items:center;background:rgba(255,255,255,.07);border:2px solid rgba(139,92,246,.6);border-radius:16px;padding:10px 12px}
 .pwitems .ic{font-size:28px;text-align:center}
@@ -768,32 +775,32 @@ const SKINS=[
   {id:'pepino',img:'skins/pepino/dibujo.webp',mask:'skins/pepino/mascara.png',fx:'cool',top:23.4,bottom:93.5}
 ];
 const SKIN_NAMES={
-  es:{clasico:'Clásico',cava:'Descorche',volcan:'Erupción',guindilla:'La Picante',cohete:'Despegue',pepino:'Pepinazo'},
-  ca:{clasico:'Clàssic',cava:'Destap',volcan:'Erupció',guindilla:'La Picant',cohete:'Enlairament',pepino:'Cogombrot'},
-  en:{clasico:'Classic',cava:'Pop the Cork',volcan:'Eruption',guindilla:'Hot Stuff',cohete:'Lift-off',pepino:'Big Pickle'},
-  fr:{clasico:'Classique',cava:'Sabrage',volcan:'Éruption',guindilla:'Le Piment',cohete:'Décollage',pepino:'Gros Cornichon'},
-  de:{clasico:'Klassisch',cava:'Korkenknall',volcan:'Ausbruch',guindilla:'Scharfe Sache',cohete:'Abheben',pepino:'Gurkenkönig'},
-  it:{clasico:'Classico',cava:'Stappata',volcan:'Eruzione',guindilla:'Il Piccante',cohete:'Decollo',pepino:'Cetriolone'}
+  es:{clasico:'El Original',cava:'Descorche',volcan:'Erupción',guindilla:'La Picante',cohete:'Despegue',pepino:'Pepinazo'},
+  ca:{clasico:'L\'Original',cava:'Destap',volcan:'Erupció',guindilla:'La Picant',cohete:'Enlairament',pepino:'Cogombrot'},
+  en:{clasico:'The Original',cava:'Pop the Cork',volcan:'Eruption',guindilla:'Hot Stuff',cohete:'Lift-off',pepino:'Big Pickle'},
+  fr:{clasico:'L\'Original',cava:'Sabrage',volcan:'Éruption',guindilla:'Le Piment',cohete:'Décollage',pepino:'Gros Cornichon'},
+  de:{clasico:'Das Original',cava:'Korkenknall',volcan:'Ausbruch',guindilla:'Scharfe Sache',cohete:'Abheben',pepino:'Gurkenkönig'},
+  it:{clasico:'L\'Originale',cava:'Stappata',volcan:'Eruzione',guindilla:'Il Piccante',cohete:'Decollo',pepino:'Cetriolone'}
 };
 // ===== PANTALLA DE VENTA (versión completa) =====
 const PW_I18N={
 es:{home_btn:'⭐ Desbloquear versión completa',hook:'¡Menéalo todo!',sub:'Un solo pago y el Meneómetro es tuyo entero. Para siempre.',
- items:[['🌡️','5 termómetros molones','Cava, volcán, guindilla, cohete y pepino. Cada uno con su final explosivo.'],['📊','Archivo sin límites','Todos tus meneos y récords guardados. La versión gratis solo enseña los 3 últimos.'],['⚔️','Modo Duelo','Hasta 8 amigos con el mismo móvil y ranking de la noche.'],['🎁','Y todo lo que venga','Nuevos termómetros, voces y modos de juego, incluidos sin pagar ni un céntimo más.']],
+ items:[['🌡️','El Original y 4 termómetros más','El termómetro de toda la vida, sin censura 🔞, más cava, volcán, guindilla y cohete. Cada uno con su final explosivo.'],['📊','Archivo sin límites','Todos tus meneos y récords guardados. La versión gratis solo enseña los 3 últimos.'],['⚔️','Modo Duelo','Hasta 8 amigos con el mismo móvil y ranking de la noche.'],['🎁','Y todo lo que venga','Nuevos termómetros, voces y modos de juego, incluidos sin pagar ni un céntimo más.']],
  once:'Pago único · Sin suscripciones · Para siempre',buy:p=>`¡LO QUIERO! · ${p}`,buy_np:'¡LO QUIERO!'},
 ca:{home_btn:'⭐ Desbloquejar versió completa',hook:'Remena-ho tot!',sub:'Un sol pagament i el Meneómetro és tot teu. Per sempre.',
- items:[['🌡️','5 termòmetres molt guais','Cava, volcà, bitxo, coet i cogombre. Cadascun amb el seu final explosiu.'],['📊','Arxiu sense límits','Totes les teves sessions i rècords guardats. La versió gratuïta només mostra les 3 últimes.'],['⚔️','Mode Duel','Fins a 8 amics amb el mateix mòbil i rànquing de la nit.'],['🎁','I tot el que arribi','Termòmetres nous, veus i modes de joc, inclosos sense pagar ni un cèntim més.']],
+ items:[['🌡️','L\'Original i 4 termòmetres més','El termòmetre de tota la vida, sense censura 🔞, més cava, volcà, bitxo i coet. Cadascun amb el seu final explosiu.'],['📊','Arxiu sense límits','Totes les teves sessions i rècords guardats. La versió gratuïta només mostra les 3 últimes.'],['⚔️','Mode Duel','Fins a 8 amics amb el mateix mòbil i rànquing de la nit.'],['🎁','I tot el que arribi','Termòmetres nous, veus i modes de joc, inclosos sense pagar ni un cèntim més.']],
  once:'Pagament únic · Sense subscripcions · Per sempre',buy:p=>`EL VULL! · ${p}`,buy_np:'EL VULL!'},
 en:{home_btn:'⭐ Unlock the full version',hook:'Shake it all!',sub:'One payment and the whole Meneómetro is yours. Forever.',
- items:[['🌡️','5 awesome thermometers','Bubbly, volcano, chilli, rocket and pickle. Each with its own explosive finish.'],['📊','Unlimited archive','Every session and record saved. The free version only shows your last 3.'],['⚔️','Duel Mode','Up to 8 friends on one phone, with a ranking of the night.'],['🎁','Everything that comes next','New thermometers, voices and game modes, included at no extra cost.']],
+ items:[['🌡️','The Original + 4 more thermometers','The one and only classic, uncensored 🔞, plus bubbly, volcano, chilli and rocket. Each with its own explosive finish.'],['📊','Unlimited archive','Every session and record saved. The free version only shows your last 3.'],['⚔️','Duel Mode','Up to 8 friends on one phone, with a ranking of the night.'],['🎁','Everything that comes next','New thermometers, voices and game modes, included at no extra cost.']],
  once:'One-time payment · No subscription · Forever',buy:p=>`I WANT IT! · ${p}`,buy_np:'I WANT IT!'},
 fr:{home_btn:'⭐ Débloquer la version complète',hook:'Secoue tout !',sub:'Un seul paiement et le Meneómetro est à toi en entier. Pour toujours.',
- items:[['🌡️','5 thermomètres trop stylés','Champagne, volcan, piment, fusée et cornichon. Chacun avec sa fin explosive.'],['📊','Archive illimitée','Toutes tes sessions et records gardés. La version gratuite n\'affiche que les 3 dernières.'],['⚔️','Mode Duel','Jusqu\'à 8 amis sur le même téléphone, avec le classement de la soirée.'],['🎁','Et tout ce qui arrive','Nouveaux thermomètres, voix et modes de jeu, inclus sans payer un centime de plus.']],
+ items:[['🌡️','L\'Original + 4 autres thermomètres','Le classique de toujours, sans censure 🔞, plus champagne, volcan, piment et fusée. Chacun avec sa fin explosive.'],['📊','Archive illimitée','Toutes tes sessions et records gardés. La version gratuite n\'affiche que les 3 dernières.'],['⚔️','Mode Duel','Jusqu\'à 8 amis sur le même téléphone, avec le classement de la soirée.'],['🎁','Et tout ce qui arrive','Nouveaux thermomètres, voix et modes de jeu, inclus sans payer un centime de plus.']],
  once:'Paiement unique · Sans abonnement · Pour toujours',buy:p=>`JE LE VEUX ! · ${p}`,buy_np:'JE LE VEUX !'},
 de:{home_btn:'⭐ Vollversion freischalten',hook:'Schüttel alles!',sub:'Einmal zahlen und das ganze Meneómetro gehört dir. Für immer.',
- items:[['🌡️','5 coole Thermometer','Sekt, Vulkan, Chili, Rakete und Gurke. Jedes mit eigenem explosivem Finale.'],['📊','Unbegrenztes Archiv','Alle Runden und Rekorde gespeichert. Die Gratisversion zeigt nur die letzten 3.'],['⚔️','Duell-Modus','Bis zu 8 Freunde an einem Handy, mit Rangliste des Abends.'],['🎁','Und alles, was noch kommt','Neue Thermometer, Stimmen und Spielmodi, ohne einen Cent mehr.']],
+ items:[['🌡️','Das Original + 4 weitere Thermometer','Der Klassiker schlechthin, unzensiert 🔞, dazu Sekt, Vulkan, Chili und Rakete. Jedes mit eigenem explosivem Finale.'],['📊','Unbegrenztes Archiv','Alle Runden und Rekorde gespeichert. Die Gratisversion zeigt nur die letzten 3.'],['⚔️','Duell-Modus','Bis zu 8 Freunde an einem Handy, mit Rangliste des Abends.'],['🎁','Und alles, was noch kommt','Neue Thermometer, Stimmen und Spielmodi, ohne einen Cent mehr.']],
  once:'Einmalzahlung · Kein Abo · Für immer',buy:p=>`HAB ICH WILL! · ${p}`,buy_np:'HAB ICH WILL!'},
 it:{home_btn:'⭐ Sblocca la versione completa',hook:'Scuoti tutto!',sub:'Un solo pagamento e il Meneómetro è tutto tuo. Per sempre.',
- items:[['🌡️','5 termometri fighissimi','Spumante, vulcano, peperoncino, razzo e cetriolo. Ognuno con il suo finale esplosivo.'],['📊','Archivio senza limiti','Tutte le sessioni e i record salvati. La versione gratuita mostra solo le ultime 3.'],['⚔️','Modalità Duello','Fino a 8 amici con lo stesso telefono e la classifica della serata.'],['🎁','E tutto quello che arriverà','Nuovi termometri, voci e modalità di gioco, inclusi senza pagare un centesimo in più.']],
+ items:[['🌡️','L\'Originale + altri 4 termometri','Il classico di sempre, senza censura 🔞, più spumante, vulcano, peperoncino e razzo. Ognuno con il suo finale esplosivo.'],['📊','Archivio senza limiti','Tutte le sessioni e i record salvati. La versione gratuita mostra solo le ultime 3.'],['⚔️','Modalità Duello','Fino a 8 amici con lo stesso telefono e la classifica della serata.'],['🎁','E tutto quello che arriverà','Nuovi termometri, voci e modalità di gioco, inclusi senza pagare un centesimo in più.']],
  once:'Pagamento unico · Nessun abbonamento · Per sempre',buy:p=>`LO VOGLIO! · ${p}`,buy_np:'LO VOGLIO!'}
 };
 // ===== TEXTOS DEL PACK Y DEL MODO DUELO =====
@@ -1329,7 +1336,7 @@ function openPack(then){
   packThen=then||null;packPrev=menuOpen;menuOpen=true;
   $('pkTitle').textContent=PW.hook;$('pkSub').textContent=PW.sub;
   const sk=$('pkSkins');sk.textContent='';
-  SKINS.filter(x=>!x.soon&&x.id!=='clasico').forEach(x=>{const im=document.createElement('img');im.src=x.img;im.alt=SN[x.id]||'';sk.append(im)});
+  SKINS.filter(x=>!x.soon&&x.id!==FREE_SKIN).forEach(x=>{const im=document.createElement('img');im.src=x.img;im.alt=SN[x.id]||'';if(x.id==='clasico'){const w=document.createElement('span');w.className='cens';w.append(im);sk.append(w)}else sk.append(im)});
   const ul=$('pkItems');ul.textContent='';
   PW.items.forEach(([ic,t,d])=>{const li=document.createElement('li');const a=document.createElement('div');a.className='ic';a.textContent=ic;
     const b=document.createElement('div');const bt=document.createElement('b');bt.textContent=t;const sp=document.createElement('span');sp.textContent=d;b.append(bt,sp);li.append(a,b);ul.append(li)});
@@ -1375,30 +1382,33 @@ const FIU={
 };
 const fiuTxt=()=>(FIU[SKIN.id]||{})[LANG]||T.fiu;
 function sayFiu(){const h=$('hPow');h.textContent='';h.dataset.fx=SKIN.fx||'';[...fiuTxt()].forEach((c,i)=>{const e=document.createElement('span');e.className='gl';e.style.setProperty('--i',i);e.textContent=c===' '?'\u00a0':c;h.appendChild(e)})}
+const FREE_SKIN=MENEO.NATIVE?'pepino':'clasico';
+const skinFree=sk=>PACK.on||sk.id===FREE_SKIN;
 let SKIN=SKINS[0];
 $('privLink').textContent={es:'Política de privacidad',ca:'Política de privadesa',en:'Privacy policy',fr:'Politique de confidentialité',de:'Datenschutzerklärung',it:'Informativa sulla privacy'}[LANG]||'Privacy policy';
 function applySkin(sk){
+  document.documentElement.classList.add('skinok');
   SKIN=sk;TOP=sk.top;BOTTOM=sk.bottom;paintLiquid();
   thermo.querySelector('img').src=sk.img;
   const ck=$('cork');ck.classList.remove('pop');if(sk.cork){ck.src=sk.cork;ck.hidden=false}else ck.hidden=true;
   liquid.style.webkitMaskImage=liquid.style.maskImage=`url(${sk.mask})`;
   setLevel(power);
 }
-{let id='clasico';try{id=localStorage.getItem('meneo_skin')||'clasico'}catch(e){}
- const sk=SKINS.find(x=>x.id===id&&!x.soon);if(sk&&(PACK.on||sk.id==='clasico'))applySkin(sk)}
+{let id=FREE_SKIN;try{id=localStorage.getItem('meneo_skin')||FREE_SKIN}catch(e){}
+ let sk=SKINS.find(x=>x.id===id&&!x.soon);if(!sk||!skinFree(sk))sk=SKINS.find(x=>x.id===FREE_SKIN);applySkin(sk)}
 const SN=SKIN_NAMES[LANG]||SKIN_NAMES.en;
 function renderSkins(){
   const G=$('skGrid');G.textContent='';
-  SKINS.forEach(sk=>{
+  [...SKINS].sort((a,b)=>(b.id===FREE_SKIN)-(a.id===FREE_SKIN)).forEach(sk=>{
     const b=document.createElement('button');b.className='sk'+(sk.soon?' soon':'')+(sk===SKIN?' sel':'');
-    const pv=document.createElement('div');pv.className='pv';
+    const pv=document.createElement('div');pv.className='pv'+(sk.id==='clasico'&&!skinFree(sk)?' cens':'');
     if(sk.soon)pv.textContent=sk.emoji;else[sk.img,sk.cork].filter(Boolean).forEach(src=>{const im=document.createElement('img');im.src=src;im.alt='';pv.append(im)});
     const nm=document.createElement('span');nm.textContent=SN[sk.id]||sk.id;b.append(pv,nm);
-    if(sk.soon||(!PACK.on&&sk.id!=='clasico')){const t=document.createElement('span');t.className='tag';t.textContent=sk.soon?T2.skin_soon:'PACK';b.append(t)}
+    if(sk.soon||!skinFree(sk)){const t=document.createElement('span');t.className='tag';t.textContent=sk.soon?T2.skin_soon:'PACK';b.append(t)}
     b.addEventListener('click',()=>{
       if(sk.soon)return;
       const pick=()=>{applySkin(sk);try{localStorage.setItem('meneo_skin',sk.id)}catch(e){};renderSkins()};
-      if(!PACK.on&&sk.id!=='clasico'){$('skins').classList.remove('on');return openPack(()=>{$('skins').classList.add('on');menuOpen=true;pick()})}
+      if(!skinFree(sk)){$('skins').classList.remove('on');return openPack(()=>{$('skins').classList.add('on');menuOpen=true;pick()})}
       pick();
     });
     G.append(b);
