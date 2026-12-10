@@ -1003,7 +1003,7 @@ function finish(now){
   $('fRank').textContent=r+(record?T.newrec:'');
   lastRes={score,secs,strokes,peak,f:Math.round(mF*100),q:Math.round(mT*100),c:Math.round(mC*100),rank:r,record};prepareShare(lastRes);
   // éxtasis a pantalla completa
-  document.body.classList.add('climax');sayFiu();$('hMsg').textContent=T.ext;
+  document.body.classList.add('climax');sayFiu();$('hMsg').textContent=extTxt();
   MENEO.vib([500,120,300,120,900])
   skinFx();
   sndClimax();if(!SKIN.fx){burst();setTimeout(burst,1600)}
@@ -1381,6 +1381,9 @@ const FIU={
  pepino:{es:'¡CHOOOF!',ca:'XOOOF!',en:'SPLAAASH!',fr:'SPLAAASH !',de:'PLATSCH!',it:'SPLAAASH!'}
 };
 const fiuTxt=()=>(FIU[SKIN.id]||{})[LANG]||T.fiu;
+// App de tienda: sin el Pack el grito es limpio; con el Pack vuelve el ÉXTASIS. La web siempre usa T.ext
+const EXT_FREE={es:'¡¡VAMOOOOS!!',ca:'SOM-HIIII!!',en:'LET\'S GOOOO!!',fr:'ALLEZZZ !!',de:'LOOOOS!!',it:'VAIIII!!'};
+const extTxt=()=>MENEO.NATIVE&&!PACK.on?(EXT_FREE[LANG]||EXT_FREE.en):T.ext;
 function sayFiu(){const h=$('hPow');h.textContent='';h.dataset.fx=SKIN.fx||'';[...fiuTxt()].forEach((c,i)=>{const e=document.createElement('span');e.className='gl';e.style.setProperty('--i',i);e.textContent=c===' '?'\u00a0':c;h.appendChild(e)})}
 const FREE_SKIN=MENEO.NATIVE?'pepino':'clasico';
 const skinFree=sk=>PACK.on||sk.id===FREE_SKIN;
