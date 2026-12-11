@@ -1391,11 +1391,11 @@ const FIU={
  pepino:{es:'¡CHOOOF!',ca:'XOOOF!',en:'SPLAAASH!',fr:'SPLAAASH !',de:'PLATSCH!',it:'SPLAAASH!'}
 };
 const fiuTxt=()=>(FIU[SKIN.id]||{})[LANG]||T.fiu;
-// App de tienda: sin el Pack el grito es limpio; con el Pack vuelve el ÉXTASIS. La web siempre usa T.ext
+// Sin el Pack el grito es limpio (app y web); con el Pack vuelve el ÉXTASIS
 const EXT_FREE={es:'¡¡VAMOOOOS!!',ca:'SOM-HIIII!!',en:'LET\'S GOOOO!!',fr:'ALLEZZZ !!',de:'LOOOOS!!',it:'VAIIII!!'};
-const extTxt=()=>MENEO.NATIVE&&!PACK.on?(EXT_FREE[LANG]||EXT_FREE.en):T.ext;
+const extTxt=()=>!PACK.on?(EXT_FREE[LANG]||EXT_FREE.en):T.ext;
 function sayFiu(){const h=$('hPow');h.textContent='';h.dataset.fx=SKIN.fx||'';[...fiuTxt()].forEach((c,i)=>{const e=document.createElement('span');e.className='gl';e.style.setProperty('--i',i);e.textContent=c===' '?'\u00a0':c;h.appendChild(e)})}
-const FREE_SKIN=MENEO.NATIVE?'pepino':'clasico';
+const FREE_SKIN='pepino';
 const skinFree=sk=>PACK.on||sk.id===FREE_SKIN;
 let SKIN=SKINS[0];
 $('privLink').textContent={es:'Política de privacidad',ca:'Política de privadesa',en:'Privacy policy',fr:'Politique de confidentialité',de:'Datenschutzerklärung',it:'Informativa sulla privacy'}[LANG]||'Privacy policy';
