@@ -40,4 +40,4 @@ npm run ios       # abre Xcode
 
 ## Skins del termómetro
 
-Lista `SKINS` en `index.html`. Cada skin lleva un dibujo y una máscara (PNG transparentes de 1040 × 2468 px, proporción 520:1234) en `skins/<id>/`, más la zona que se llena (`top` y `bottom`, en % de la altura). La clásica es gratis y las demás van con el Pack. Las marcadas `soon:true` salen como "Próximamente".
+Lista `SKINS` en `index.html`. Cada skin lleva un dibujo y una máscara (PNG transparentes de 1040 × 2468 px, proporción 520:1234) en `skins/<id>/`, más la zona que se llena (`top` y `bottom`, en % de la altura). El Pepinazo (`FREE_SKIN`) es gratis en la app y en la web; las demás, incluida El Original (la clásica), van con el Pack. Las marcadas `soon:true` salen como "Próximamente".
