@@ -5,6 +5,7 @@
   "description": "Meneómetro: web (GitHub Pages) y apps de iOS y Android con Capacitor",
   "scripts": {
     "build": "node scripts/build-www.mjs",
+    "build:web": "node scripts/build-www.mjs --web",
     "sync": "npm run build && npx cap sync",
     "android": "npm run sync && npx cap open android",
     "ios": "npm run sync && npx cap open ios"

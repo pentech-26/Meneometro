@@ -7,3 +7,4 @@ www/
 *.p8
 *.p12
 *.mobileprovision
+_site/

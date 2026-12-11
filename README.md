@@ -2,7 +2,7 @@
 
 Webapp de humor +18 (GitHub Pages) y apps de iOS y Android con [Capacitor](https://capacitorjs.com).
 
-- **La web** sigue siendo `index.html` + imágenes en la raíz, tal cual. GitHub Pages la sirve igual que siempre.
+- **La web** sigue siendo `index.html` + imágenes en la raíz. `.github/workflows/pages.yml` la publica en GitHub Pages en cada push a `main` (requisito, una sola vez: *Settings > Pages > Source: GitHub Actions*).
 - **Las apps** envuelven esa misma web. `npm run build` copia los archivos de la web a `www/` y `npx cap sync` los mete en `android/` e `ios/`.
 
 ## Comandos (en un Mac con Node 24)
@@ -12,6 +12,13 @@ npm ci
 npm run android   # abre Android Studio
 npm run ios       # abre Xcode
 ```
+
+## Web (GitHub Pages)
+
+- `npm run build:web` genera `_site/`: el juego, `skins/`, `fonts/`, `privacidad.html` y `soporte.html` (copias de `docs/`) y `sw.js`.
+- `sw.js` es el service worker: guarda todo para jugar sin conexión y hace la web instalable. La versión de la caché cambia sola cuando cambia algún archivo.
+- En la web el Pack no se vende (no hay compras de tienda): se ve como escaparate y el botón lleva a la app. Rellenar `STORE_LINKS` en `index.html` con los enlaces de App Store y Google Play cuando estén publicadas; mientras estén vacíos, pone "Muy pronto en la app".
+- URL: https://pentech-26.github.io/Meneometro/ (privacidad en `/privacidad.html`, soporte en `/soporte.html`).
 
 ## Compilación en la nube
 

@@ -58,6 +58,9 @@
     const f=await call('Filesystem','writeFile',{path:'meneometro.png',data:b64,directory:'CACHE'});
     await call('Share','share',{text,files:[f.uri]});
   }
+  // Web: service worker para que funcione sin conexión y se pueda instalar (solo en https, nunca en la app)
+  if(!NATIVE&&'serviceWorker' in navigator&&location.protocol==='https:')
+    addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
   window.MENEO={NATIVE,SHARE_URL,vib,thump,shareNative,call};
 })();
 </script>
@@ -809,37 +812,37 @@ es:{skin_btn:'🌡️ Termómetros',skin_title:'Elige tu termómetro',skin_soon:
  turn_of:'Turno de',pass:n=>`Pásale el móvil a ${n}. Cuando esté listo, que pulse el botón y menee.`,ready:'¡LISTO, A MENEAR!',go_name:n=>`¡Dale, ${n}!`,quit:'Abandonar duelo',last:(n,s)=>`${n}: ${s} vigores`,
  podium:'¡Ranking de la noche!',winner:n=>`👑 ¡${n} es el rey del meneo!`,rematch:'¡REVANCHA!',exit:'Salir',
  pack_title:'Pack Completo',pack_items:['⚔️ Modo Duelo: piques entre amigos con ranking de la noche','📊 Archivo completo con todos tus meneos','🎁 Y todo lo que llegue: termómetros nuevos, voces y modos de juego, sin pagar más'],
- buy:p=>`DESBLOQUEAR POR ${p}`,buy_np:'DESBLOQUEAR',restore:'Restaurar compras',later:'Ahora no',pack_web:'El Pack Completo está en la app del Meneómetro para iPhone y Android.',pack_soon:'Las compras estarán disponibles muy pronto.',thanks:'¡Gracias! Pack desbloqueado 🎉',none:'No hay compras que restaurar en esta cuenta.',err:'No se ha podido completar. Inténtalo de nuevo.',
+ buy:p=>`DESBLOQUEAR POR ${p}`,buy_np:'DESBLOQUEAR',restore:'Restaurar compras',later:'Ahora no',get_app:'CONSÍGUELO EN LA APP',pack_web_soon:'Muy pronto en la app del Meneómetro para iPhone y Android.',pack_web:'El Pack Completo está en la app del Meneómetro para iPhone y Android.',pack_soon:'Las compras estarán disponibles muy pronto.',thanks:'¡Gracias! Pack desbloqueado 🎉',none:'No hay compras que restaurar en esta cuenta.',err:'No se ha podido completar. Inténtalo de nuevo.',
  more_locked:n=>`🔒 Aquí ves tus últimos ${n} meneos. Desbloquea el archivo completo con el Pack.`},
 ca:{skin_btn:'🌡️ Termòmetres',skin_title:'Tria el teu termòmetre',skin_soon:'Aviat',skin_ok:'Fet!',full_title:'Arxiu ple!',full_text:n=>`La versió gratuïta et mostra les teves últimes ${n} sessions. Les altres queden guardades amb clau 🔒 Amb el Pack les veus totes, i a més desbloqueges el Mode Duel.`,full_cta:'VEURE EL PACK',duel_btn:'⚔️ Mode Duel',duel_title:'Mode Duel',duel_sub:'Diversos jugadors, un sol mòbil. Qui tregui més vigors, guanya.',player:n=>`Jugador ${n}`,remove:'Treure jugador',add:'+ Afegir jugador',go:'QUE COMENCI EL DUEL!',cancel:'Cancel·lar',
  turn_of:'Torn de',pass:n=>`Passa-li el mòbil a ${n}. Quan estigui a punt, que premi el botó i remeni.`,ready:'A PUNT, A REMENAR!',go_name:n=>`Som-hi, ${n}!`,quit:'Abandonar el duel',last:(n,s)=>`${n}: ${s} vigors`,
  podium:'Rànquing de la nit!',winner:n=>`👑 ${n} és el rei del remeneig!`,rematch:'REVENJA!',exit:'Sortir',
  pack_title:'Pack Complet',pack_items:['⚔️ Mode Duel: picades entre amics amb rànquing de la nit','📊 Arxiu complet amb totes les teves sessions','🎁 I tot el que arribi: termòmetres nous, veus i modes de joc, sense pagar més'],
- buy:p=>`DESBLOQUEJAR PER ${p}`,buy_np:'DESBLOQUEJAR',restore:'Restaurar compres',later:'Ara no',pack_web:'El Pack Complet és a l\'app del Meneómetro per a iPhone i Android.',pack_soon:'Les compres estaran disponibles molt aviat.',thanks:'Gràcies! Pack desbloquejat 🎉',none:'No hi ha compres per restaurar en aquest compte.',err:'No s\'ha pogut completar. Torna-ho a provar.',
+ buy:p=>`DESBLOQUEJAR PER ${p}`,buy_np:'DESBLOQUEJAR',restore:'Restaurar compres',later:'Ara no',get_app:'ACONSEGUEIX-LO A L\'APP',pack_web_soon:'Molt aviat a l\'app del Meneómetro per a iPhone i Android.',pack_web:'El Pack Complet és a l\'app del Meneómetro per a iPhone i Android.',pack_soon:'Les compres estaran disponibles molt aviat.',thanks:'Gràcies! Pack desbloquejat 🎉',none:'No hi ha compres per restaurar en aquest compte.',err:'No s\'ha pogut completar. Torna-ho a provar.',
  more_locked:n=>`🔒 Aquí veus les teves últimes ${n} sessions. Desbloqueja l'arxiu complet amb el Pack.`},
 en:{skin_btn:'🌡️ Thermometers',skin_title:'Pick your thermometer',skin_soon:'Coming soon',skin_ok:'Done!',full_title:'Archive full!',full_text:n=>`The free version shows your last ${n} sessions. The rest are kept under lock and key 🔒 With the Pack you see them all, and you unlock Duel Mode too.`,full_cta:'SEE THE PACK',duel_btn:'⚔️ Duel Mode',duel_title:'Duel Mode',duel_sub:'Several players, one phone. Most vigour wins.',player:n=>`Player ${n}`,remove:'Remove player',add:'+ Add player',go:'LET THE DUEL BEGIN!',cancel:'Cancel',
  turn_of:'Up next',pass:n=>`Hand the phone to ${n}. When ready, tap the button and shake.`,ready:'READY, SHAKE IT!',go_name:n=>`Go for it, ${n}!`,quit:'Quit duel',last:(n,s)=>`${n}: ${s} vigour`,
  podium:'Tonight\'s ranking!',winner:n=>`👑 ${n} is the shake king!`,rematch:'REMATCH!',exit:'Exit',
  pack_title:'Full Pack',pack_items:['⚔️ Duel Mode: face off with friends and rank the night','📊 Full archive with every session','🎁 Plus everything that comes next: new thermometers, voices and game modes, no extra cost'],
- buy:p=>`UNLOCK FOR ${p}`,buy_np:'UNLOCK',restore:'Restore purchases',later:'Not now',pack_web:'The Full Pack is in the Meneómetro app for iPhone and Android.',pack_soon:'Purchases will be available very soon.',thanks:'Thanks! Pack unlocked 🎉',none:'No purchases to restore on this account.',err:'Couldn\'t complete it. Please try again.',
+ buy:p=>`UNLOCK FOR ${p}`,buy_np:'UNLOCK',restore:'Restore purchases',later:'Not now',get_app:'GET IT IN THE APP',pack_web_soon:'Coming soon to the Meneómetro app for iPhone and Android.',pack_web:'The Full Pack is in the Meneómetro app for iPhone and Android.',pack_soon:'Purchases will be available very soon.',thanks:'Thanks! Pack unlocked 🎉',none:'No purchases to restore on this account.',err:'Couldn\'t complete it. Please try again.',
  more_locked:n=>`🔒 You're seeing your last ${n} sessions. Unlock the full archive with the Pack.`},
 fr:{skin_btn:'🌡️ Thermomètres',skin_title:'Choisis ton thermomètre',skin_soon:'Bientôt',skin_ok:'C\'est bon !',full_title:'Archive pleine !',full_text:n=>`La version gratuite affiche tes ${n} dernières sessions. Les autres sont gardées sous clé 🔒 Avec le Pack, tu les vois toutes et tu débloques le Mode Duel.`,full_cta:'VOIR LE PACK',duel_btn:'⚔️ Mode Duel',duel_title:'Mode Duel',duel_sub:'Plusieurs joueurs, un seul téléphone. Le plus vigoureux gagne.',player:n=>`Joueur ${n}`,remove:'Retirer le joueur',add:'+ Ajouter un joueur',go:'QUE LE DUEL COMMENCE !',cancel:'Annuler',
  turn_of:'Au tour de',pass:n=>`Passe le téléphone à ${n}. Quand c'est prêt, appuie sur le bouton et secoue.`,ready:'PRÊT, ON SECOUE !',go_name:n=>`Vas-y, ${n} !`,quit:'Abandonner le duel',last:(n,s)=>`${n} : ${s} de vigueur`,
  podium:'Le classement de la soirée !',winner:n=>`👑 ${n} est le roi de la secousse !`,rematch:'REVANCHE !',exit:'Quitter',
  pack_title:'Pack Complet',pack_items:['⚔️ Mode Duel : défis entre amis avec classement de la soirée','📊 Archive complète de toutes tes sessions','🎁 Et tout ce qui arrive : nouveaux thermomètres, voix et modes de jeu, sans rien payer de plus'],
- buy:p=>`DÉBLOQUER POUR ${p}`,buy_np:'DÉBLOQUER',restore:'Restaurer les achats',later:'Plus tard',pack_web:'Le Pack Complet est dans l\'app Meneómetro pour iPhone et Android.',pack_soon:'Les achats seront bientôt disponibles.',thanks:'Merci ! Pack débloqué 🎉',none:'Aucun achat à restaurer sur ce compte.',err:'Impossible de terminer. Réessaie.',
+ buy:p=>`DÉBLOQUER POUR ${p}`,buy_np:'DÉBLOQUER',restore:'Restaurer les achats',later:'Plus tard',get_app:'OBTENIR DANS L\'APP',pack_web_soon:'Bientôt dans l\'app Meneómetro pour iPhone et Android.',pack_web:'Le Pack Complet est dans l\'app Meneómetro pour iPhone et Android.',pack_soon:'Les achats seront bientôt disponibles.',thanks:'Merci ! Pack débloqué 🎉',none:'Aucun achat à restaurer sur ce compte.',err:'Impossible de terminer. Réessaie.',
  more_locked:n=>`🔒 Tu vois tes ${n} dernières sessions. Débloque l'archive complète avec le Pack.`},
 de:{skin_btn:'🌡️ Thermometer',skin_title:'Wähle dein Thermometer',skin_soon:'Demnächst',skin_ok:'Fertig!',full_title:'Archiv voll!',full_text:n=>`Die Gratisversion zeigt deine letzten ${n} Runden. Der Rest bleibt unter Verschluss 🔒 Mit dem Pack siehst du alle und schaltest den Duell-Modus frei.`,full_cta:'ZUM PACK',duel_btn:'⚔️ Duell-Modus',duel_title:'Duell-Modus',duel_sub:'Mehrere Spieler, ein Handy. Wer am meisten Power hat, gewinnt.',player:n=>`Spieler ${n}`,remove:'Spieler entfernen',add:'+ Spieler hinzufügen',go:'LASST DAS DUELL BEGINNEN!',cancel:'Abbrechen',
  turn_of:'Jetzt ist dran',pass:n=>`Gib das Handy an ${n}. Wenn bereit, Knopf drücken und schütteln.`,ready:'BEREIT, SCHÜTTELN!',go_name:n=>`Los, ${n}!`,quit:'Duell abbrechen',last:(n,s)=>`${n}: ${s} Power`,
  podium:'Rangliste des Abends!',winner:n=>`👑 ${n} ist der Schüttelkönig!`,rematch:'REVANCHE!',exit:'Beenden',
  pack_title:'Komplett-Pack',pack_items:['⚔️ Duell-Modus: Wettkampf unter Freunden mit Rangliste','📊 Vollständiges Archiv aller Runden','🎁 Und alles, was noch kommt: neue Thermometer, Stimmen und Spielmodi, ohne Aufpreis'],
- buy:p=>`FREISCHALTEN FÜR ${p}`,buy_np:'FREISCHALTEN',restore:'Käufe wiederherstellen',later:'Jetzt nicht',pack_web:'Das Komplett-Pack gibt es in der Meneómetro-App für iPhone und Android.',pack_soon:'Käufe sind bald verfügbar.',thanks:'Danke! Pack freigeschaltet 🎉',none:'Keine Käufe zum Wiederherstellen in diesem Konto.',err:'Hat nicht geklappt. Bitte erneut versuchen.',
+ buy:p=>`FREISCHALTEN FÜR ${p}`,buy_np:'FREISCHALTEN',restore:'Käufe wiederherstellen',later:'Jetzt nicht',get_app:'IN DER APP HOLEN',pack_web_soon:'Bald in der Meneómetro-App für iPhone und Android.',pack_web:'Das Komplett-Pack gibt es in der Meneómetro-App für iPhone und Android.',pack_soon:'Käufe sind bald verfügbar.',thanks:'Danke! Pack freigeschaltet 🎉',none:'Keine Käufe zum Wiederherstellen in diesem Konto.',err:'Hat nicht geklappt. Bitte erneut versuchen.',
  more_locked:n=>`🔒 Du siehst deine letzten ${n} Runden. Schalte das ganze Archiv mit dem Pack frei.`},
 it:{skin_btn:'🌡️ Termometri',skin_title:'Scegli il tuo termometro',skin_soon:'Prossimamente',skin_ok:'Fatto!',full_title:'Archivio pieno!',full_text:n=>`La versione gratuita mostra le tue ultime ${n} sessioni. Le altre restano sotto chiave 🔒 Con il Pack le vedi tutte e sblocchi la Modalità Duello.`,full_cta:'VEDI IL PACK',duel_btn:'⚔️ Modalità Duello',duel_title:'Modalità Duello',duel_sub:'Più giocatori, un solo telefono. Vince chi ha più vigore.',player:n=>`Giocatore ${n}`,remove:'Rimuovi giocatore',add:'+ Aggiungi giocatore',go:'CHE IL DUELLO ABBIA INIZIO!',cancel:'Annulla',
  turn_of:'Tocca a',pass:n=>`Passa il telefono a ${n}. Quando è pronto, premi il pulsante e scuoti.`,ready:'PRONTO, SCUOTI!',go_name:n=>`Dai, ${n}!`,quit:'Abbandona il duello',last:(n,s)=>`${n}: ${s} di vigore`,
  podium:'La classifica della serata!',winner:n=>`👑 ${n} è il re della scossa!`,rematch:'RIVINCITA!',exit:'Esci',
  pack_title:'Pack Completo',pack_items:['⚔️ Modalità Duello: sfide tra amici con classifica della serata','📊 Archivio completo di tutte le sessioni','🎁 E tutto quello che arriverà: nuovi termometri, voci e modalità, senza pagare di più'],
- buy:p=>`SBLOCCA A ${p}`,buy_np:'SBLOCCA',restore:'Ripristina acquisti',later:'Non ora',pack_web:'Il Pack Completo è nell\'app Meneómetro per iPhone e Android.',pack_soon:'Gli acquisti saranno disponibili a breve.',thanks:'Grazie! Pack sbloccato 🎉',none:'Nessun acquisto da ripristinare su questo account.',err:'Non è stato possibile completare. Riprova.',
+ buy:p=>`SBLOCCA A ${p}`,buy_np:'SBLOCCA',restore:'Ripristina acquisti',later:'Non ora',get_app:'OTTIENILO NELL\'APP',pack_web_soon:'Presto nell\'app Meneómetro per iPhone e Android.',pack_web:'Il Pack Completo è nell\'app Meneómetro per iPhone e Android.',pack_soon:'Gli acquisti saranno disponibili a breve.',thanks:'Grazie! Pack sbloccato 🎉',none:'Nessun acquisto da ripristinare su questo account.',err:'Non è stato possibile completare. Riprova.',
  more_locked:n=>`🔒 Vedi le tue ultime ${n} sessioni. Sblocca l'archivio completo con il Pack.`}
 };
 
@@ -1314,7 +1317,8 @@ const ENT='pack'; // nombre del "entitlement" en RevenueCat
 const FREE_LIST=3; // meneos que se ven en el archivo sin el Pack
 const T2=PACK_I18N[LANG]||PACK_I18N.en;
 const PACK={on:false,pkg:null,price:null,ready:false};
-try{PACK.on=localStorage.getItem('meneo_pack')==='1'}catch(e){}
+// En la web no se vende el Pack: siempre parte bloqueado (no se puede activar tocando localStorage)
+if(MENEO.NATIVE)try{PACK.on=localStorage.getItem('meneo_pack')==='1'}catch(e){}
 function setPack(on){PACK.on=!!on;document.body.classList.toggle('pack',PACK.on);try{on?localStorage.setItem('meneo_pack','1'):localStorage.removeItem('meneo_pack')}catch(e){}}
 setPack(PACK.on);
 const rcKey=MENEO.NATIVE?(RC_TEST||RC_KEYS[window.Capacitor.getPlatform()]):'';
@@ -1330,6 +1334,10 @@ const hasPack=ci=>!!(ci&&ci.entitlements&&ci.entitlements.active&&ci.entitlement
     PACK.ready=true;
   }catch(e){}
 })();
+// Web: enlaces a las fichas de las tiendas (rellenar cuando estén publicadas). Vacíos = "muy pronto".
+const STORE_LINKS={ios:'',android:''};
+const storeLink=()=>{const ua=navigator.userAgent,ios=/iPhone|iPad|iPod|Macintosh/.test(ua)&&!/Android/.test(ua);
+  return (ios?STORE_LINKS.ios:/Android/.test(ua)?STORE_LINKS.android:'')||STORE_LINKS.ios||STORE_LINKS.android};
 let packThen=null,packPrev=false;
 const PW=PW_I18N[LANG]||PW_I18N.en;
 function openPack(then){
@@ -1342,9 +1350,10 @@ function openPack(then){
     const b=document.createElement('div');const bt=document.createElement('b');bt.textContent=t;const sp=document.createElement('span');sp.textContent=d;b.append(bt,sp);li.append(a,b);ul.append(li)});
   const can=!!(PACK.ready&&PACK.pkg);
   $('pkOnce').textContent=PW.once;
-  $('pkBuy').textContent=PACK.price?PW.buy(PACK.price):PW.buy_np;
-  $('pkBuy').style.display=MENEO.NATIVE?'':'none';$('pkRestore').style.display=MENEO.NATIVE?'':'none';
-  $('pkNote').textContent=!MENEO.NATIVE?T2.pack_web:can?'':T2.pack_soon;
+  const web=!MENEO.NATIVE,link=web&&storeLink();
+  $('pkBuy').textContent=web?T2.get_app:PACK.price?PW.buy(PACK.price):PW.buy_np;
+  $('pkBuy').style.display=!web||link?'':'none';$('pkRestore').style.display=web?'none':'';
+  $('pkNote').textContent=web?(link?T2.pack_web:T2.pack_web_soon):can?'':T2.pack_soon;
   $('pkRestore').textContent=T2.restore;$('pkClose').textContent=T2.later;
   $('pack').querySelector('.pwscroll').scrollTop=0;
   $('pack').classList.add('on');
@@ -1355,6 +1364,7 @@ function closePack(ok){
 }
 const isCancel=e=>{const s=String(e&&(e.code||'')+' '+(e.message||e));return /cancel/i.test(s)||(e&&(e.userCancelled||String(e.code)==='1'))};
 $('pkBuy').addEventListener('click',async()=>{
+  if(!MENEO.NATIVE){const l=storeLink();if(l)window.open(l,'_blank','noopener');return}
   if(!PACK.pkg){$('pkNote').textContent=T2.pack_soon;return}
   $('pkBuy').disabled=true;
   try{const r=await MENEO.call('Purchases','purchasePackage',{aPackage:PACK.pkg});
