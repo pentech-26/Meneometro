@@ -1,0 +1,88 @@
+# Compila las apps de Android e iOS en la nube (sin necesidad de Android Studio ni de Mac).
+# - Android: siempre genera un APK de prueba. Si existen los secretos de firma, también el .aab para Google Play.
+# - iOS: compila para el simulador y hace una captura. La subida a TestFlight está en testflight.yml (se lanza a mano).
+name: Apps iOS y Android
+
+on:
+  push:
+    branches: [main, 'claude/**']
+    paths-ignore: ['**.md']
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    env:
+      HAS_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: 21, cache: gradle }
+      - run: npm ci
+      - name: Web con la clave de prueba de RevenueCat (solo para el APK de prueba)
+        env:
+          # Clave pública de la Test Store: compras de mentira. Nunca va en la versión publicada.
+          RC_TEST_KEY: test_orpHGjOXWOGwuywwpRSuCeOXCAn
+        run: npm run build && npx cap sync android
+      - name: APK de prueba
+        working-directory: android
+        run: ./gradlew assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v7
+        with:
+          name: meneometro-android-debug
+          path: android/app/build/outputs/apk/debug/*.apk
+      - name: AAB firmado para Google Play
+        if: env.HAS_KEYSTORE == 'true'
+        env:
+          KS: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        working-directory: android
+        run: |
+          (cd .. && npm run build && npx cap copy android)  # sin la clave de prueba
+          echo "$KS" | base64 -d > "$RUNNER_TEMP/upload.jks"
+          ANDROID_KEYSTORE_FILE="$RUNNER_TEMP/upload.jks" ./gradlew bundleRelease --no-daemon
+      - uses: actions/upload-artifact@v7
+        if: ${{ hashFiles('android/app/build/outputs/bundle/release/*.aab') != '' }}
+        with:
+          name: meneometro-android-release
+          path: android/app/build/outputs/bundle/release/*.aab
+
+  ios:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - name: Preparar web (con clave de prueba de RevenueCat)
+        env:
+          RC_TEST_KEY: test_orpHGjOXWOGwuywwpRSuCeOXCAn
+        run: npm run build && npx cap sync ios
+      - name: Compilar para el simulador (sin firmar)
+        run: |
+          xcodebuild -version
+          xcodebuild -project ios/App/App.xcodeproj -scheme App \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -configuration Debug -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -40
+      - name: Abrir en el simulador y hacer capturas
+        run: |
+          mkdir -p capturas
+          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print(next(x['udid'] for k,v in d.items() if 'iOS' in k for x in v if x['name'].startswith('iPhone') and 'Pro' in x['name']))")
+          echo "Simulador: $UDID"
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b
+          APP=$(ls -d build/Build/Products/Debug-iphonesimulator/App.app)
+          xcrun simctl install "$UDID" "$APP"
+          xcrun simctl launch "$UDID" com.meneometro.app
+          sleep 12
+          xcrun simctl io "$UDID" screenshot capturas/ios-arranque.png
+          (cd build/Build/Products/Debug-iphonesimulator && zip -qr "$GITHUB_WORKSPACE/capturas/Meneometro-simulador.app.zip" App.app)
+      - uses: actions/upload-artifact@v7
+        with:
+          name: meneometro-ios-simulador
+          path: capturas/

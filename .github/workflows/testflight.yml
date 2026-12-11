@@ -1,0 +1,80 @@
+# Firma la app de iOS y la sube a TestFlight desde un Mac de GitHub (no hace falta Mac propio).
+# Se lanza a mano (Actions › "Subir iOS a TestFlight" › Run workflow, cuando esté en main)
+# o subiendo una etiqueta ios-v1.0.0, que vale desde cualquier rama.
+#
+# Necesita estos secretos del repo (Settings › Secrets and variables › Actions):
+#   APPLE_TEAM_ID   ID de equipo de 10 caracteres (developer.apple.com › Membership)
+#   ASC_KEY_ID      ID de la clave API de App Store Connect (rol Admin, para la firma en la nube)
+#   ASC_ISSUER_ID   Issuer ID que aparece encima de la lista de claves
+#   ASC_KEY_P8      Contenido completo del archivo AuthKey_XXXX.p8
+# Y que la app com.meneometro.app exista ya en App Store Connect (Apps › +).
+name: Subir iOS a TestFlight
+
+on:
+  push:
+    tags: ['ios-v*']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Versión visible (p. ej. 1.0.0)'
+        default: '1.0.0'
+
+jobs:
+  testflight:
+    runs-on: macos-latest
+    env:
+      TEAM: ${{ secrets.APPLE_TEAM_ID }}
+      KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ISSUER: ${{ secrets.ASC_ISSUER_ID }}
+      KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+    steps:
+      - name: Comprobar secretos
+        run: |
+          for v in TEAM KEY_ID ISSUER KEY_P8; do
+            if [ -z "${!v}" ]; then echo "::error::Falta el secreto para $v. Mira la cabecera de este workflow."; exit 1; fi
+          done
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      # Versión de tienda: SIN la clave de prueba de RevenueCat.
+      - run: npm run build && npx cap sync ios
+      - name: Clave API de App Store Connect
+        run: |
+          mkdir -p ~/private_keys
+          printf '%s' "$KEY_P8" > ~/private_keys/AuthKey_$KEY_ID.p8
+      - name: Archivar (firma automática en la nube)
+        run: |
+          set -o pipefail
+          VER='${{ inputs.version }}'; [ -z "$VER" ] && VER="${GITHUB_REF_NAME#ios-v}"
+          echo "Versión $VER, build ${{ github.run_number }}"
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath build/App.xcarchive \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath ~/private_keys/AuthKey_$KEY_ID.p8 \
+            -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER" \
+            DEVELOPMENT_TEAM="$TEAM" CODE_SIGN_STYLE=Automatic \
+            MARKETING_VERSION="$VER" CURRENT_PROJECT_VERSION="${{ github.run_number }}" \
+            archive | tail -40
+      - name: Exportar y subir a TestFlight
+        run: |
+          set -o pipefail
+          cat > build/ExportOptions.plist <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>teamID</key><string>$TEAM</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+          </dict></plist>
+          PLIST
+          xcodebuild -exportArchive -archivePath build/App.xcarchive \
+            -exportOptionsPlist build/ExportOptions.plist -exportPath build/export \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath ~/private_keys/AuthKey_$KEY_ID.p8 \
+            -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER" | tail -40
+      - name: Borrar la clave
+        if: always()
+        run: rm -rf ~/private_keys

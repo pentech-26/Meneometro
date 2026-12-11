@@ -1,0 +1,10 @@
+node_modules/
+www/
+.DS_Store
+# Claves de firma: NUNCA al repo
+*.keystore
+*.jks
+*.p8
+*.p12
+*.mobileprovision
+_site/
